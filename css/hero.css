@@ -267,14 +267,12 @@
    while the pointer is inside the sphere hit area; reduced motion never sets
    them, so no grab cursor is advertised when the interaction is off). */
 .lh-hero.is-globe-hover,
-.lh-hero.is-globe-hover .lh-copy,
-.lh-hero.is-globe-hover .lh-foot {
+.lh-hero.is-globe-hover .lh-copy {
   cursor: grab;
 }
 
 .lh-hero.is-globe-grabbing,
-.lh-hero.is-globe-grabbing .lh-copy,
-.lh-hero.is-globe-grabbing .lh-foot {
+.lh-hero.is-globe-grabbing .lh-copy {
   cursor: grabbing;
 }
 
@@ -365,8 +363,7 @@
 .lh-inner {
   pointer-events: none;
 }
-.lh-copy,
-.lh-foot {
+.lh-copy {
   pointer-events: auto;
 }
 
@@ -428,72 +425,6 @@
 }
 
 
-/* ---------------------------------------------------------------- hero footer */
-.lh-foot {
-  position: relative;
-  z-index: 3;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 30px;
-  margin-top: clamp(10px, 1.5vw, 18px);
-}
-
-.lh-scroll {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font: 500 0.61rem var(--font-mono);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(247, 243, 231, 0.6);
-  white-space: nowrap;
-}
-
-.lh-scroll__wheel {
-  position: relative;
-  display: block;
-  width: 17px;
-  height: 26px;
-  border: 1.5px solid rgba(255, 210, 60, 0.46);
-  border-radius: 10px;
-}
-
-.lh-scroll__wheel i {
-  position: absolute;
-  left: 50%;
-  top: 5px;
-  width: 3px;
-  height: 6px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--accent);
-  animation: lh-wheel 1.9s var(--ease-snap) infinite;
-}
-
-@keyframes lh-wheel {
-  0% { transform: translateY(0); opacity: 1; }
-  65% { transform: translateY(8px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
-}
-
-.lh-foot__tags {
-  position: absolute;
-  right: 24px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font: 500 0.59rem var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(247, 243, 231, 0.46);
-  white-space: nowrap;
-}
-
 /* ---------------------------------------------------------------- responsive */
 @media (max-width: 860px) {
   .lh-hero {
@@ -527,15 +458,6 @@
 
   .lh-copy__text {
     max-width: 48ch;
-  }
-
-  .lh-foot__tags {
-    display: none;
-  }
-
-  .lh-foot {
-    margin-top: 18px;
-    padding-bottom: 14px;
   }
 }
 
@@ -576,15 +498,6 @@
     font-size: 0.89rem;
     line-height: 1.62;
   }
-
-  .lh-foot {
-    margin-top: 14px;
-  }
-
-  .lh-scroll {
-    font-size: 0.57rem;
-    letter-spacing: 0.17em;
-  }
 }
 
 @media (max-width: 370px) {
@@ -609,8 +522,7 @@
   .lh-aurora,
   .lh-stars,
   .lh-hex,
-  .lh-hex__in,
-  .lh-scroll__wheel i {
+  .lh-hex__in {
     animation: none !important;
   }
 

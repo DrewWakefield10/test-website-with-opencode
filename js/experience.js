@@ -3,7 +3,8 @@
    1. Lumina Console  — hero light motion study: glowing wireframe globe,
       flowing ribbon fins, floating hex tiles, 3 states on an 8.4s loop.
    2. Lumina Reel     — 9.0s canvas ident (ignite / type / rings / build / mark)
-      with play-pause, restart and a scrubbable timeline.
+      with play-pause, an automatic replay after a short rest, and a
+      scrubbable timeline.
    3. Big numbers     — "Brilliant by the numbers" count-up grid.
    4. Newsletter      — footer signup micro-interaction.
    Each effect owns one clock, pauses offscreen/hidden, and ships a
@@ -1871,6 +1872,7 @@
       pauseThreshold: 0.2,
       absenceResetMs: 45000,
       restRevisitMs: 1500,
+      autoRestartMs: 4000,
       resetFadeMs: 300,
       blockAutoplay: false
     };
@@ -1885,6 +1887,8 @@
     var pausedByUser = false;
     var autoplayBlocked = false;
     var resetTimer = 0;
+    var restartTimer = 0;
+    var announcedComplete = false;
     var rafId = 0;
     var lastTs = 0;
     var attemptSeq = 0;
@@ -1919,7 +1923,7 @@
     }
     function assistSpec() {
       if (reduced) return { mode: 'static', text: 'Static', aria: 'Reel held static (reduced motion)', disabled: true };
-      if (state === ST.COMPLETED) return { mode: 'restart', text: 'Restart', aria: 'Restart reel', disabled: false };
+      if (state === ST.COMPLETED) return { mode: 'pause', text: 'Pause', aria: 'Pause reel', disabled: false };
       if (state === ST.PLAYING || state === ST.RESETTING) return { mode: 'pause', text: 'Pause', aria: 'Pause reel', disabled: false };
       if (autoplayBlocked) return { mode: 'play', text: 'Play', aria: 'Play reel (autoplay blocked)', disabled: false };
       return { mode: 'play', text: 'Play', aria: 'Play reel', disabled: false };
@@ -2011,9 +2015,12 @@
       if (destroyed) return;
       if (ev.detail && ev.detail.open) {
         if (state === ST.PLAYING) { holdPausedLoop = true; cancelLoop(); }
+        else if (state === ST.COMPLETED) clearRestartTimer();
       } else if (holdPausedLoop) {
         holdPausedLoop = false;
         if (state === ST.PLAYING && !reduced && !tabHidden) startLoop();
+      } else if (state === ST.COMPLETED) {
+        scheduleAutoRestart();
       }
     });
     function finish() {
@@ -2023,7 +2030,11 @@
       drawReel(t);
       drawWebGL(t);
       setState(ST.COMPLETED, 'completed');
-      announce('Reel complete. Now resting on the final frame.');
+      scheduleAutoRestart();
+      if (!announcedComplete) {
+        announcedComplete = true;
+        announce('Reel complete. It will replay automatically after a short rest.');
+      }
     }
 
     function rejectOrResolve(manual) {
@@ -2043,6 +2054,7 @@
         if (autoplayBlocked) { autoplayBlocked = false; section.classList.remove('is-autoplay-blocked'); }
         setState(ST.PLAYING, reason);
         startLoop();
+        if (manual) announce('Reel playing.');
         return true;
       }).catch(function () {
         if (destroyed || reduced || seq !== attemptSeq) return false;
@@ -2064,6 +2076,7 @@
       if (state === ST.IDLE) return;
       attemptSeq++;
       cancelLoop();
+      clearRestartTimer();
       if (state === ST.RESETTING) { clearResetTimer(); t = 0; drawReel(0); }
       autoPaused = false; autoPausedAt = 0; pausedByUser = true;
       if (autoplayBlocked) { autoplayBlocked = false; section.classList.remove('is-autoplay-blocked'); }
@@ -2074,14 +2087,27 @@
     function clearResetTimer() {
       if (resetTimer) { window.clearTimeout(resetTimer); resetTimer = 0; }
     }
+    function clearRestartTimer() {
+      if (restartTimer) { window.clearTimeout(restartTimer); restartTimer = 0; }
+    }
+    function scheduleAutoRestart() {
+      clearRestartTimer();
+      if (destroyed || reduced || tabHidden || pausedByUser || pageHeld) return;
+      if (state !== ST.COMPLETED) return;
+      restartTimer = window.setTimeout(function () {
+        restartTimer = 0;
+        if (destroyed || reduced || tabHidden || pausedByUser || pageHeld) return;
+        if (state !== ST.COMPLETED || !canAutoPlay()) return;
+        resetAndPlay('auto-loop');
+      }, Math.max(0, config.autoRestartMs));
+    }
     function finishReset(reason) {
       resetTimer = 0;
       if (destroyed || state !== ST.RESETTING || reduced) return;
       t = 0;
       drawReel(0);
       updateUI(true);
-      var manual = reason === 'manual-restart' || reason === 'manual-replay';
-      if (manual || canAutoPlay()) { attemptPlay(reason, manual); return; }
+      if (canAutoPlay()) { attemptPlay(reason, false); return; }
       autoPaused = true; autoPausedAt = now(); pausedByUser = false;
       setState(ST.PAUSED, 'reset-held');
     }
@@ -2089,6 +2115,7 @@
       if (destroyed || reduced) return;
       attemptSeq++;
       clearResetTimer();
+      clearRestartTimer();
       cancelLoop();
       autoPaused = false; autoPausedAt = 0; pausedByUser = false;
       if (autoplayBlocked) { autoplayBlocked = false; section.classList.remove('is-autoplay-blocked'); }
@@ -2098,18 +2125,21 @@
     }
     function onAssist() {
       if (destroyed || reduced) return;
-      if (state === ST.COMPLETED) { resetAndPlay('manual-restart'); return; }
+      if (state === ST.COMPLETED) { pauseByUser(); return; }
       if (state === ST.PLAYING || state === ST.RESETTING) { pauseByUser(); return; }
       autoPaused = false; autoPausedAt = 0; pausedByUser = false;
+      // Paused on the final frame: Play replays from the start.
+      if (t >= config.restTime - 1e-3) { t = 0; drawReel(0); }
       attemptPlay('manual-play', true);
     }
 
     function onSufficientReturn(awayMs) {
       if (destroyed || reduced || tabHidden) return;
       if (state === ST.COMPLETED) {
-        // Only an intentional revisit restarts: the stage must have been
-        // mostly out of view for at least restRevisitMs.
+        // Returning after a real absence replays at once; otherwise let the
+        // automatic loop timer finish its rest.
         if (awayMs != null && awayMs >= config.restRevisitMs) resetAndPlay('revisit');
+        else scheduleAutoRestart();
         return;
       }
       if (state === ST.PLAYING || state === ST.RESETTING) return;
@@ -2143,6 +2173,7 @@
     function onInsufficient() {
       if (destroyed || reduced) return;
       if (state === ST.PLAYING) pauseAuto('offscreen');
+      else if (state === ST.COMPLETED) clearRestartTimer();
     }
     function onIntersect(entries) {
       if (destroyed) return;
@@ -2191,6 +2222,7 @@
       if (tabHidden) {
         hiddenAt = now();
         if (state === ST.PLAYING) pauseAuto('hidden');
+        else if (state === ST.COMPLETED) clearRestartTimer();
         return;
       }
       var away = hiddenAt ? now() - hiddenAt : 0;
@@ -2202,10 +2234,18 @@
         else { autoPaused = false; autoPausedAt = 0; attemptPlay('tab-visible', false); }
       } else if (state === ST.IDLE) {
         attemptPlay('tab-visible', false);
+      } else if (state === ST.COMPLETED) {
+        scheduleAutoRestart();
       }
     }
-    function onPageHide() { cancelLoop(); }
-    function onPageShow() { if (state === ST.PLAYING && canAutoPlay()) startLoop(); }
+    function onPageHide() {
+      cancelLoop();
+      if (state === ST.COMPLETED) clearRestartTimer();
+    }
+    function onPageShow() {
+      if (state === ST.PLAYING && canAutoPlay()) startLoop();
+      else if (state === ST.COMPLETED) scheduleAutoRestart();
+    }
 
     /* ---- resize / DPR / contain fit ---------------------------------- */
     function resizeCanvas() {
@@ -2237,7 +2277,7 @@
     /* ---- reduced motion ---------------------------------------------- */
     function enterReduced() {
       ensureGem();
-      attemptSeq++; clearResetTimer(); cancelLoop(); destroyWebGL();
+      attemptSeq++; clearResetTimer(); clearRestartTimer(); cancelLoop(); destroyWebGL();
       autoPaused = false; autoPausedAt = 0; pausedByUser = false; autoplayBlocked = false;
       section.classList.remove('is-autoplay-blocked');
       t = config.restTime;
@@ -2343,6 +2383,7 @@
       destroyed = true;
       attemptSeq++;
       clearResetTimer();
+      clearRestartTimer();
       cancelLoop();
       if (resizeRaf) { window.cancelAnimationFrame(resizeRaf); resizeRaf = 0; }
       if (parRaf) { window.cancelAnimationFrame(parRaf); parRaf = 0; }
@@ -2397,6 +2438,7 @@
         ensureGem();
         attemptSeq++;
         cancelLoop();
+        clearRestartTimer();
         t = clamp(Number(v) || 0, 0, config.duration);
         if (state === ST.COMPLETED) {
           state = ST.PAUSED; autoPaused = false; pausedByUser = true;

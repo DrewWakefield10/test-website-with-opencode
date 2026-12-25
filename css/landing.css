@@ -901,10 +901,6 @@
   box-shadow: 0 0 0 1px rgba(255, 210, 60, 0.18), 0 0 26px -8px rgba(255, 200, 60, 0.55);
 }
 
-.lx-reel.is-completed .lx-reel__assist:not(:disabled) {
-  border-color: rgba(255, 210, 60, 0.5);
-}
-
 .lx-assist-icon {
   flex: none;
   width: 11px;
@@ -915,7 +911,6 @@
 }
 
 .lx-reel__assist[data-mode="play"] .lx-assist-icon,
-.lx-reel__assist[data-mode="restart"] .lx-assist-icon,
 .lx-reel__assist[data-mode="static"] .lx-assist-icon {
   width: 0;
   height: 0;
@@ -923,10 +918,6 @@
   border-style: solid;
   border-width: 5.5px 0 5.5px 9px;
   border-color: transparent transparent transparent currentColor;
-}
-
-.lx-reel__assist[data-mode="restart"] .lx-assist-icon {
-  border-left-color: currentColor;
 }
 
 .lx-reel__assist[data-mode="static"] .lx-assist-icon {
