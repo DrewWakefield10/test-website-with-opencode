@@ -1,0 +1,250 @@
+2026-12-19T16:15:32+00:00 T1 add Create project structure: index.html, css/, js/, assets/
+2026-12-19T16:15:32+00:00 T2 add Build premium hero section with advanced entry animation
+2026-12-19T16:15:32+00:00 T3 add Build scroll-driven parallax and reveal sections
+2026-12-19T16:15:33+00:00 T4 add Add cursor-reactive interactions
+2026-12-19T16:15:33+00:00 T5 add Add canvas particle system with fallback
+2026-12-19T16:15:33+00:00 T6 add Implement reduced motion support and accessibility
+2026-12-19T16:15:33+00:00 T7 add Verify with lint/typecheck and final review
+2026-12-19T16:18:38+00:00 T1 start 
+2026-12-19T16:18:38+00:00 T1 done Created index.html, css/styles.css, js/main.js, assets/ directory
+2026-12-19T16:18:41+00:00 T2 start 
+2026-12-19T16:18:41+00:00 T2 done Hero section with kinetic type word-by-word entry animation, parallax layers, hero scroll indicator
+2026-12-19T16:18:44+00:00 T3 start 
+2026-12-19T16:18:44+00:00 T3 done Scroll-driven parallax layers via CSS scroll timelines, IntersectionObserver reveal animations for all sections
+2026-12-19T16:18:48+00:00 T4 start 
+2026-12-19T16:18:48+00:00 T4 done Cursor spotlight (CUR06) with lerp smoothing, magnetic buttons (CUR02) on fine pointers
+2026-12-19T16:18:52+00:00 T5 start 
+2026-12-19T16:18:53+00:00 T5 done Canvas particle system (M44/S08) with attraction, connections, visibility pause, canvas fallback when reduced motion
+2026-12-19T16:18:56+00:00 T6 start 
+2026-12-19T16:18:56+00:00 T6 done prefers-reduced-motion gate on all animations, skip links, focus-visible outlines, WCAG AA contrast, semantic HTML, reduced-motion media queries throughout CSS and JS
+2026-12-19T16:19:00+00:00 T7 start 
+2026-12-19T16:19:00+00:00 T7 done JS syntax verified with node --check. All files present: index.html (6KB), css/styles.css (12.8KB), js/main.js (13KB). Workflow state initialized and tracked via persistent-workflow state.py.
+2026-12-19T16:25:55+00:00 T8 add Add Three.js 3D hero scene (icosahedron, cursor-reactive, WebGL fallback)
+2026-12-19T16:25:55+00:00 T8 start 
+2026-12-19T16:25:55+00:00 T8 done Created js/three-hero.js, added import map and hero-3d container to index.html, added .hero-3d CSS. HTML parses OK.
+2026-12-19T16:26:00+00:00 T9 add Verify 3D integration: HTML valid, server running, reduced-motion gate, WebGL fallback
+2026-12-19T16:26:00+00:00 T9 start 
+2026-12-19T16:26:00+00:00 T9 done index.html valid HTML, server on localhost:8000, prefers-reduced-motion hides 3D canvas, CSS gradient fallback preserves hero background, Three.js scene disposes on teardown/tab hide.
+2026-12-19T16:31:31+00:00 T10 add Typography animation module: kinetic type v2, variable font, scroll-linked reveals
+2026-12-19T16:31:31+00:00 T11 add Visual design polish: glassmorphism, depth, hover states, staggered reveals, mobile refinement
+2026-12-19T16:31:31+00:00 T12 add New sections: case studies, process, testimonials, working contact form
+2026-12-19T16:31:31+00:00 T13 add Page/section transitions: View Transition API, shared-element, smooth nav
+2026-12-19T16:31:31+00:00 T14 add Final integration, QA, reduced-motion audit, performance check
+2026-12-19T16:52:08+00:00 T10 start 
+2026-12-19T17:06:47+00:00 T10 note Core T10/T11/T12/T13 contracts written: index.html full page, css/styles.css design system, js/main.js motion engine, three-hero.js upgraded. Awaiting swarm member (js/effects.js) then QA T14.
+2026-12-19T17:08:10+00:00 T10 decide Fonts: Fraunces variable display + Inter variable body + JetBrains Mono labels via Google Fonts; hero grapheme-masked reveal then wght 340->560 settle; section h2 via typography-animations [data-typ13]; footer wordmark [data-typ17].
+2026-12-19T17:15:42+00:00 T10 done kinetic v2 grapheme-mask title + wght 340->560 settle + scramble badge + [data-typ13]/[data-typ17] wired; verified headless: kw-char=24 split, typ17 footer chars, section h2 typ13, counters 0->final in ~3s.
+2026-12-19T17:15:42+00:00 T11 start 
+2026-12-19T17:15:42+00:00 T11 done grain+orbs atmosphere, glass pill nav hide-on-scroll, cursor dot/glow, unified pointer rAF clock, magnetic w/ radial highlight, 3D tilt on cards, Three.js hero (shell+starfield+breathe+off-screen IO pause); QA#3/#5/#6/#8/#14 fixed.
+2026-12-19T17:15:42+00:00 T12 start 
+2026-12-19T17:15:42+00:00 T12 done full sections: marquee, 4 case studies, sticky capabilities, scroll-progress process, stat counters, quote rotator w/ autoplay+aria, inquiry form w/ per-field validation+success choreography, rich footer w/ local time.
+2026-12-19T17:15:42+00:00 T13 start 
+2026-12-19T17:15:43+00:00 T13 done floating pill nav w/ active indicator + hide-on-scroll, mobile overlay menu (unreachable-menu HIGH fixed at 1024px), command palette Cmd/Ctrl+K w/ inert focus trap + aria-activedescendant, smooth anchors + back-to-top; probe: palette opens/6 items/Enter navigates/closes.
+2026-12-19T17:16:27+00:00 T14 start 
+2026-12-19T17:16:27+00:00 T14 decide QA fixes: timeline read-then-write, three off-screen IO pause + cached rect + dead-write removed, typ17 scroll rAF-coalesced, palette inert+aria-activedescendant, quote dots role=group, form per-field is-invalid, header skip-hide on menu open, live RM checks counters/timeline + change listeners magnetic/tilt. premium.css/premium-ui.js superseded, unlinked.
+2026-12-19T17:17:01+00:00 T14 done All 6 assets serve 200; CDP probes pass: quote dots/aria, local time, palette open/nav/close, reduced-motion (chars unmasked, counters immediate, canvas hidden, 1 visible quote), back-to-top, counters done ~3s, timeline 96.5% deep-scroll, no doc overflow @390px. node --check clean. Tilt/magnetic unverified headless (pointer:fine false) - review-verified.
+2026-12-19T17:21:56+00:00 T15 add Polish wave 2: page-load curtain wipe, hero scroll-exit choreography, footer wordmark masked scroll reveal, back-top scroll-progress ring
+2026-12-19T17:21:56+00:00 T16 add Completeness: favicon + OG/Twitter meta + JSON-LD, content-visibility perf hints, final reduced-motion audit
+2026-12-19T17:21:56+00:00 T17 add Verify wave 2: CDP probes for new effects, regression pass, close queue
+2026-12-19T17:22:12+00:00 T15 start 
+2026-12-20T04:16:18+00:00 T15 note Resumed; rendered audit found partial wave-2 code broken: polish.js undefined lerp + duplicate ring rAF, three-hero.js undefined stars/trail vars (rAF exception wall), main/effects duplicate particle loops + missing tau, wi-helios/vantage/mono invalid blank backgrounds, footer wordmark IO never fires, caption grid misplacement. Repairing before verification.
+2026-12-20T04:16:24+00:00 T18 add Motion + type upgrade: fix 3D hero scene, section-2 h2 reveal, capability accordion, cinematic work-card motion graphics, quote/footer polish, particle cleanup
+2026-12-20T04:42:55+00:00 T15 done Wave-2 polish verified end-to-end in headless Chromium; see notes + /tmp/opencode/d2,d3,d4,d5 screenshots.
+2026-12-20T04:42:55+00:00 T16 start 
+2026-12-20T04:43:08+00:00 T16 note Generated assets/og-image.png 1200x630 and assets/apple-touch-icon.png 180x180 via Playwright HTML render; visually checked; wired og/twitter image, og:url/locale/alt, apple-touch-icon, expanded JSON-LD.
+2026-12-20T04:43:08+00:00 T16 note Reduced-motion audit: curtain removed, particle canvas display none, mg animations none, footer clip none/opacity 1, typ13 unsplit, hero-3d hidden, no page errors.
+2026-12-20T04:46:44+00:00 T16 decide OG/social assets are local rendered PNGs (assets/og-image.png 1200x630, apple-touch-icon.png 180x180) generated from designed HTML; meta + JSON-LD reference them by absolute lumina.studio URL.
+2026-12-20T04:46:44+00:00 T16 note Final static checks clean: 0 duplicate ids, 0 missing anchors, 0 missing local files, 1 h1, skip link present, lang=en, favicon data URI + JSON-LD.
+2026-12-20T04:46:44+00:00 T16 done Completeness verified: local OG + touch icon assets rendered and wired, reduced-motion audit clean, static HTML integrity checks pass.
+2026-12-20T04:46:44+00:00 T17 start 
+2026-12-20T04:46:44+00:00 T17 note Found + fixed command palette opened with empty list (doOpen never called render): now shows 6 items, ArrowDown moves active, filter 'con' -> Contact, Enter navigates + closes, Escape restores focus.
+2026-12-20T04:46:44+00:00 T17 note Final smoke (desktop 1440x900, mobile 390x844, reduced-motion): 0 console/page/request errors in all three; desktop 2 canvases, badge settled, 4 motion-graphic cards, 9 h2 words, 6 footer inner spans, 0 unrevealed [data-animate], footer clip inset(-10% 0%), ring 0.
+2026-12-20T04:46:44+00:00 T17 decide Command palette doOpen must render('') before focus so the initial item list is populated; verified open/close, inert toggling, filter, Enter nav, Esc focus return.
+2026-12-20T04:46:44+00:00 T17 done Regression pass complete across desktop/mobile/reduced-motion plus static checks; all probes pass, screenshots reviewed.
+2026-12-20T04:46:44+00:00 T18 start 
+2026-12-20T04:46:44+00:00 T18 note Delivered under T15/T16: rebuilt three-hero.js deterministic crystal scene, section-2 h2 typ13 word reveal with punctuation glue, capability accordion, 4 bespoke work-card motion graphics, quote pager/blocks polish, footer wordmark scroll reveal, single seeded particle system.
+2026-12-20T04:46:44+00:00 T18 done Motion + type upgrade verified in rendered desktop/mobile/reduced-motion passes (0 errors), see T15/T17 notes.
+2026-12-20T04:47:54+00:00 T19 add Final depth polish: hero 3D scroll parallax, single-open capability accordion, polish verification
+2026-12-20T04:47:54+00:00 T19 start 
+2026-12-20T04:51:54+00:00 T19 note Added hero depth parallax in polish.js (crystal sinks 104px, scales 1.04, dims to .45 while copy exits; resets at top/reduced-motion) and single-open capability accordion (click/Space/Enter verified: only chosen row open).
+2026-12-20T04:51:54+00:00 T19 note Responsive audit found + fixed tablet/landscape-phone hero legibility: portrait tablets (<=1024px portrait) and short landscape viewports use quiet crystal + CSS scrim; 768x1024, 820x1180, 900x900, 844x390, 1024x768, 1920x1080 all docW==innerW, 0 errors.
+2026-12-20T04:51:54+00:00 T19 decide Hero exit runs two depths on one clock: copy rises/fades/blurs faster, 3D stage sinks/dims slower; short landscape viewports (<520px tall) take the quiet centered rig so the crystal never sits under the headline.
+2026-12-20T04:51:54+00:00 T19 note Final smoke after all edits: desktop/mobile/reduced 0 errors; desktop 2 canvases, badge settled, 6 palette items, Esc closes + focus returns, 0 unrevealed reveals, footer clip inset(-10% 0%), ring 0; mobile menu 390x844; reduced motion freezes all.
+2026-12-20T04:51:54+00:00 T19 done Verified in rendered probes (probe-t19, probe-responsive, probe-tablet, probe-phoneL, smoke2) + screenshots d8-d11.
+2026-12-20T04:53:22+00:00 T20 add Closing visual sweep: mobile quotes/process/contact/footer, final ledger + smoke re-check
+2026-12-20T04:53:22+00:00 T20 start 
+2026-12-20T04:53:22+00:00 T20 note Closing mobile visual sweep: process timeline, contact info + form, footer (wordmark, link columns, live Lisbon clock, back-top ring) and quotes carousel all render cleanly at 390x844; quotes pager advances 01->02->03 via tap, 44px tap targets, docW=390, 0 errors; only wide elements are clipped hero canvas + marquee track.
+2026-12-20T04:53:22+00:00 T20 decide Static site is dependency-light: only runtime remote import is Three 0.158.0 via import map (aborted in offline QA -> CSS fallback shape? no: 3D canvas skipped gracefully); fonts loaded from Google Fonts with system fallbacks.
+2026-12-20T04:53:23+00:00 T20 note Served locally at http://127.0.0.1:8000/index.html; index.html, assets/og-image.png and assets/apple-touch-icon.png all return 200. Final smoke2: desktop/mobile/reduced errors all empty.
+2026-12-20T04:53:23+00:00 T20 done All 20 tasks verified; closing notes recorded.
+2026-12-20T04:54:51+00:00 T21 add 3D hero offline/CDN-failure fallback: classic-script safety net adds .is-fallback when module/Three import fails; nudged fallback gem right
+2026-12-20T04:54:51+00:00 T21 start 
+2026-12-20T04:57:30+00:00 T21 note Verified with unpkg aborted: .hero-3d gets .is-fallback, static faceted gem renders (360px, right 4%) clear of headline, 0 page errors; online run still boots WebGL canvas without fallback class. Gem nudged right 11%->4% and resized 28vw/420 -> 25vw/390 to mirror 3D placement.
+2026-12-20T04:57:30+00:00 T21 decide Hero 3D degrades in two layers: inline classic script listens for module error + 3s post-load canvas check and adds .is-fallback; the module itself removes .is-fallback if it later boots. Reduced-motion is excluded from the fallback.
+2026-12-20T04:57:30+00:00 T21 done Offline fallback + online upgrade both verified in probe-offline; smoke3 (desktop/mobile/reduced) 0 errors.
+2026-12-20T04:57:31+00:00 T22 add Mobile hero fold fit: compress stacked hero stats into a three-across grid row
+2026-12-20T04:57:31+00:00 T22 start 
+2026-12-20T04:57:31+00:00 T22 note Replaced stacked column hero stats at <=768px with a 3-column auto grid, tighter labels (clamp .5-.6rem, ls .08em), 1.45rem numerals. Verified: hero height 905 -> 844 (exact viewport fit at 390x844), single row at 320/360/390/430/768, docW == width at every size, screenshot d14-mobile-hero.png reviewed.
+2026-12-20T04:57:31+00:00 T22 decide Mobile hero stats use display:grid repeat(3, auto) with fluid label size so even 320px keeps one row without horizontal overflow.
+2026-12-20T04:57:31+00:00 T22 done Verified in probe-stats (320-768) + mobile-hero screenshot.
+2026-12-20T05:20:01+00:00 T23 add Reference recon: luminatedata.com structure + GIF motion-graphic frame + hover/number-copy specs
+2026-12-20T05:20:01+00:00 T23 start 
+2026-12-20T05:20:01+00:00 T23 done Recon captured; implementation tasks T24-T30 queued.
+2026-12-20T05:20:01+00:00 T24 add Source copyright-free light images (Unsplash via Picsum), analyse, contact-sheet pick, download locally + credits
+2026-12-20T05:20:01+00:00 T25 add Landing restructure toward reference (70%): nav, feature rows, console section, reel section, numbers, CTA panels, footer newsletter
+2026-12-20T05:20:01+00:00 T26 add 'Brilliant by the numbers': animated counter grid + Field Notes cards (99% copy of counter animation)
+2026-12-20T05:20:01+00:00 T27 add CTA hover panels 'Work with us!' / 'Get our newsletters!' (99% copy of hover)
+2026-12-20T05:20:01+00:00 T28 add GIF-referenced motion graphic: luminous wireframe globe console w/ hex tiles + rings (yellow accents kept)
+2026-12-20T05:20:01+00:00 T29 add 9s cinematic motion graphic ident: canvas timeline w/ play/pause/scrub, reduced-motion final frame
+2026-12-20T05:20:02+00:00 T30 add Responsive + reduced-motion + interaction QA, screenshots, ledger close
+2026-12-20T05:20:02+00:00 T24 start 
+2026-12-20T05:35:28+00:00 T24 done 11 Unsplash-licensed light photos saved locally under assets/img with CREDITS.md.
+2026-12-20T05:35:28+00:00 T25 start 
+2026-12-20T05:35:28+00:00 T25 done Landing restructured: features, light console, 9s reel, numbers+notes, CTA panels, footer newsletter wired in index.html.
+2026-12-20T05:46:50+00:00 T26 start 
+2026-12-20T05:46:50+00:00 T26 decide Count-up grid runs one rAF clock: 1.7s easeOutQuart with 110ms stagger, unit pops at 80%, gold bar scales to 1; IO re-arms when grid leaves viewport; reduced-motion shows final values.
+2026-12-20T05:46:50+00:00 T26 note Verified desktop 60/120/3.4/48/99.9/24 final values; reduced-motion final values immediate.
+2026-12-20T05:46:50+00:00 T26 done Numbers grid + 6 Field Notes cards implemented and verified.
+2026-12-20T05:46:50+00:00 T27 start 
+2026-12-20T05:46:50+00:00 T27 decide CTA panels copy the reference mechanism: photo background under a dark tint; hover/focus swaps tint to brand gold, scales photo to 1.03, lifts title, draws underline, inverts arrow; touch and reduced-motion fallbacks included.
+2026-12-20T05:46:51+00:00 T27 note Verified 1440 hover rest-to-hover computed style changes on both panels; panel 2 anchor scrolls to #newsletter.
+2026-12-20T05:46:51+00:00 T27 done Work with us / Get our newsletters hover panels implemented and verified.
+2026-12-20T05:46:51+00:00 T28 start 
+2026-12-20T05:46:51+00:00 T28 decide GIF-referenced console: light field, 7 rotating purple-blue gradient arcs, indigo card with Home/Explore, 560-dot canvas globe with 3 ribbon fins and sparkles, 5 hex tiles; 3 views x 2.6s = 7.8s loop with dot controls; single active hex fixed; halo keeps heading legible.
+2026-12-20T05:46:51+00:00 T28 note Auto-cycle advanced to view 2 with matching dot and hex; canvas non-blank; 320-1920 no overflow; mobile orbit tag repositioned.
+2026-12-20T05:46:51+00:00 T28 done Light console motion study implemented and verified.
+2026-12-20T05:46:51+00:00 T29 start 
+2026-12-20T05:46:51+00:00 T29 decide 9.0s canvas reel with 5 chapters (ignite, type, rings, build, mark), one master clock, pause/restart/scrub transport, reduced-motion static end frame with disabled controls.
+2026-12-20T05:46:51+00:00 T29 note Verified duration 9.0, pause holds clock, scrub-change resumes, restart resets, 5 chapter frames reviewed.
+2026-12-20T05:46:51+00:00 T29 done Nine-second brand motion graphic implemented and verified.
+2026-12-20T05:46:51+00:00 T30 start 
+2026-12-20T05:46:51+00:00 T30 note QA: 0 console/page errors, docW==innerWidth at 320-1920, all anchors/ids valid, 11 images load, reduced-motion checks pass, palette lists 11 targets.
+2026-12-20T05:46:51+00:00 T30 done Responsive, reduced-motion, interaction QA complete; new landing verified.
+2026-12-20T06:08:48+00:00 T31 add Switch site typography to new fonts (Sora display + Manrope body) and tune global type scale
+2026-12-20T06:08:48+00:00 T32 add Replace top hero with Light-in-Motion console hero; retire old 3D hero and mid-page console section; update links
+2026-12-20T06:08:48+00:00 T33 add Hero CSS: GIF-faithful lavender stage, concentric gradient rings, deep-space console card, outer heading arrangement, responsive
+2026-12-20T06:08:49+00:00 T34 add Hero canvas engine: hi-res particle/wireframe globe, flowing 3D ribbons, comets, hex tiles, slide transitions, pointer parallax
+2026-12-20T06:08:49+00:00 T35 add Iterative 1-hour polish: motion graphics, reel, text composition passes with screenshot reviews
+2026-12-20T06:08:49+00:00 T36 add Final responsive, reduced-motion, interaction QA + ledger close
+2026-12-20T06:08:49+00:00 T31 start 
+2026-12-20T06:08:49+00:00 T31 decide User direction: Light-in-Motion console replaces the top hero, raised to 99%-style GIF fidelity with the cosmic/space theme kept; fonts change from Fraunces/Inter to Sora/Manrope; 1-hour ECO solo improvement window from 06:06 UTC.
+2026-12-20T07:59:08+00:00 T37 add Extend 1-hour ECO window (07:58-09:00 UTC): verify heading removal, re-render reel under Space Grotesk, responsive + interaction QA, ledger close
+2026-12-20T08:03:01+00:00 T31 done Space Grotesk/Manrope/Instrument Serif verified site-wide, Sora stripped, 'Light, in motion' heading removed per user direction; 320-1920 sweep clean.
+2026-12-20T08:03:03+00:00 T32 start 
+2026-12-20T08:03:03+00:00 T32 done Console hero live: old 3D hero + mid-page console section retired, 3-view loop, Home/Explore tabs, yellow CTA verified.
+2026-12-20T08:03:03+00:00 T33 start 
+2026-12-20T08:03:04+00:00 T33 done Stage, ringfield, deep-space card verified responsive 320-1920, no h-overflow; widened card fits mobile 390.
+2026-12-20T08:03:04+00:00 T34 start 
+2026-12-20T08:03:04+00:00 T34 done Canvas engine verified: globe/ribbons/comets/hex tiles, breathe, 72 ticks, bloom; zero JS errors.
+2026-12-20T08:03:04+00:00 T35 start 
+2026-12-20T08:03:04+00:00 T35 done Polish verified: reel re-rendered under Space Grotesk, section sheets clean, mobile fit improved.
+2026-12-20T08:03:08+00:00 T36 start 
+2026-12-20T08:03:08+00:00 T36 note Final QA verified (qa-t37.cjs): dot clicks sync state, keyboard roving tabindex, reduced-motion static end frame, 320-1920 sweep, zero console/page errors.
+2026-12-20T08:03:08+00:00 T36 done All interaction, responsive and reduced-motion QA pass; no errors in any context.
+2026-12-20T08:03:08+00:00 T37 start 
+2026-12-20T08:03:08+00:00 T37 done Window scope verified: heading removed, reel re-rendered under Space Grotesk, desktop/mobile hero shots clean, ledger closed 37/37.
+2026-12-20T08:06:41+00:00 T38 add ECO tail: remove dead .lx-console CSS + js/three-hero.js, add staggered copy-settle on console slide swaps
+2026-12-20T08:06:41+00:00 T38 start 
+2026-12-20T08:06:41+00:00 T38 done Removed dead lx-console/rings/card/globe/hex/slide/dot CSS + three-hero.js (braces 152/152, zero errors); added 0/55/110ms staggered settle to .lh-copy swaps (verified computed, slides 1-3 clean, reduced-motion intact).
+2026-12-20T08:10:55+00:00 T39 add Light sweep: soft screen-blended beam crossing the console card on initial reveal + every slide swap
+2026-12-20T08:10:55+00:00 T39 start 
+2026-12-20T08:10:58+00:00 T39 done lh-card__sweep screen-blended skewed beam + lh-sweep 1.15s keyframes; retriggered on each setSlide via reflow + 400ms first-reveal sweep; hidden under reduced-motion; forced mid-frame + mobile 390px clean, zero errors
+2026-12-20T08:13:07+00:00 T40 add Flare: ambient screen-blended light wash over the stage pulsing on each console slide swap + first reveal
+2026-12-20T08:13:07+00:00 T40 start 
+2026-12-20T08:13:07+00:00 T40 done lh-stage__flare (z3, screen, blur26, opacity0 base) + lh-flare 1.5s keyframes; co-triggered with sweep in setSlide + 550ms first reveal; display:none under reduced-motion; forced-peak opacity 0.9 verified, both hidden in reduced context, zero errors
+2026-12-20T08:18:12+00:00 T41 add Restore hero to original layout: light orbital field (globe+hexes) top-right, centered text, strip console-card chrome so top is only orbital field + centered copy
+2026-12-20T08:18:12+00:00 T41 start 
+2026-12-20T08:31:43+00:00 T41 done Hero restored: top-right orbital panel + centered copy, card chrome stripped, 11 viewports verified clean, reduced-motion OK
+2026-12-20T08:37:22+00:00 T42 add Hero retheme: black bg like rest of site, yellow globe, drop panel box so globe+hexes float as background
+2026-12-20T08:37:22+00:00 T42 start 
+2026-12-20T08:42:06+00:00 T42 done Hero rethemed black (var(--ink)) with yellow globe, gold arcs/stars, hexes as gold tiles on black, panel box removed so globe floats as background; copy light on dark; 11-viewport sweep clean, 0 errors
+2026-12-20T08:55:14+00:00 T43 add Hero: fewer stars, remove globe shine, hexes hover-not-auto, globe enlarged to Helios-sun presence
+2026-12-20T08:55:14+00:00 T43 start 
+2026-12-20T08:55:21+00:00 T43 done Hero calmed + enlarged: canvas stars 88->36, CSS star layers 4->2, rim specular arcs + halo + sweep + flare removed, hex auto-cycle deleted and replaced with CSS :hover (pointer-events fixed on lh-inner), stage 340/28vw/520 -> 440/36vw/680 (globe ~280px vs sun ~100px); 12-viewport sweep + hover test clean, 0 errors
+2026-12-20T09:24:23+00:00 T44 add Hero: grow globe until its circumference reaches the outer edge of the golden ring behind it, then delete that ring
+2026-12-20T09:24:23+00:00 T44 start 
+2026-12-20T09:39:33+00:00 T44 done globe rim matched to TR ring outer edge then ring deleted: stage width calc(1.7703*clamp(660px,74vw,1060px)) centered on former ring center, TR ringfield div+CSS removed, BL ring kept, hexes scaled to 13% width, mobile in-flow tiers untouched; verified rim match 962/812/671px at 1280/1080/861, 12-viewport sweep 0 errors, no hscroll
+
+2026-12-21T14:05:00+00:00 T45 add Restore corrupted hero CSS + verify/repair all 6 requested interactions (globe follow, search expand, hold-to-confirm, reverse magnetic text, origin-aware menu, 7 scroll text reveals)
+2026-12-21T14:05:00+00:00 T45 start 
+2026-12-21T14:05:00+00:00 T45 done Hero restored to T44 minus BL ringfield (markup + CSS + reduced-motion selectors deleted; 0 ringfield/arc nodes; screenshots 1440x900 + 390x844 clean, 0 errors, no hscroll). Hold-to-confirm rebuilt as dedicated [data-hold-confirm] (500ms hold, --hold fill, 260ms drain, 420ms confirm settle, click never navigates, Enter/Space hold, mobile .nav-cta inside open overlay; .press class + fade-only entrance so confirm lift/color works; reduced-motion static). Palette search-expand: panel scales/translates from trigger centre, icon unrolls, underline bar scaleX unroll on focus / retract on blur. Origin-aware menu desktop: fixed overlay clip-path circle from clicked link centre (460ms) then navigates; backdrop/Escape/brand cancel; mobile hamburger overlay from toggle centre. Reverse magnetic: 501 .rm-word spans across section copy (em preserved; typed/typ13/flex containers skipped), repelled away from pointer then reset on leave. 62 [data-text-anim] reveals gated by IO (.ta-on + .ta-<type>), typed 18 / sync-text 17 / blurry-reveal 11 / cinematic-tracking 6 / bounce-in 5 / flicker 4 / wiggle 1; work overlay replays on hover/focus; fixed typography-animations makeController.reset for mid-session reduced-motion toggle. QA: desktop interactive 35/35, desktop scroll/text/rm 21/21, mobile 21/21, reduced-motion 16/16; 0 console/page errors, sw==iw at 1280/390 and through full-page scroll.
+2026-12-21T14:27:08+00:00 T46 add Re-verify T45 QA fixes in files + browser (ECO): flex-skip no clipping 320/390/768, mobile nav-cta confirm style, mid-session reduce reset no error, reduced hold/menu animations off
+2026-12-21T14:27:08+00:00 T47 add Deep hold-to-confirm QA: touch hold via CDP, drag-off/leave drain, pointercancel, blur, Space key, assistive click, rapid re-hold, reduced; fix defects
+2026-12-21T14:27:08+00:00 T48 add Deep menu + palette QA: scrollbar-lock shift, modified/rapid clicks, resize mid-overlay, Escape/focus return, palette keyboard nav, no-results, Ctrl-K; fix defects
+2026-12-21T14:27:08+00:00 T49 add Deep text reveal QA: 62 elements, deep-link load, tall/short viewports, resize, 320px typed wrapping, overlay replay, timing, inline elements; fix defects
+2026-12-21T14:27:08+00:00 T50 add Reverse magnetic + hero deep QA: 320-1920 sweep, clipping/overflow, pointerleave/blur, reduced toggle, jank, globe follow + hex hover; fix defects
+2026-12-21T14:27:08+00:00 T51 add Final multi-viewport regression 320-1920 + reduced-motion + screenshots + zero console/page errors, ledger close
+2026-12-21T14:27:32+00:00 T46 start 
+2026-12-21T14:30:35+00:00 T46 note Verified in files+browser: flex-skip .lx-panel__sub unsplit, wraps, sw<=cw at 320/390/768; nav-cta menu-cta-in backwards + press + hold scale .9705 + confirm scale 1.059/dark fill/accent label -> #contact; reduce toggle 0 errors all settled, toggle back re-reveals 62/62; reduced hold tr none fill tracks, menu links/CTA anim none; qa-t46 24/24
+2026-12-21T14:30:35+00:00 T46 done All 4 T45 QA fixes re-verified in actual files + Chromium (qa-t46.mjs 24/24): no clipping at 320/390/768, mobile confirm styling + transform fix, mid-session reduce reset clean both directions, reduced hold/menu CSS effective; 0 console/page errors
+2026-12-21T14:30:35+00:00 T47 start 
+2026-12-21T14:44:54+00:00 T47 done 35/35 x2 verified: mouse/keyboard hold+early release, blur/tab-hidden/element-blur cancel, right/ctrl ignored, rapid re-hold, key repeat, assistive click desktop+mobile, touch tap/early/full/cancel/drag, scroll lock, reduced touch; 0 errors
+2026-12-21T14:44:54+00:00 T48 start 
+2026-12-21T15:08:02+00:00 T48 note Verified qa-t48.mjs 58/58 x2: origin overlay coords/clip, early backdrop swallowed, Escape/brand/palette cancel+refocus, 2nd-link immediate, modified skip, resize cancel; mobile 320-1024 lock+no shift; palette Ctrl-K/arrows/no-results/Tab trap/focus return/rapid reopen/blur underline; 0 errors
+2026-12-21T15:08:10+00:00 T48 decide setMenuLock measures the scrollbar into --menu-sbw before locking (0 on overlay platforms, ~15px classic); CSS pads html and fixed header by it so locking never shifts content.
+2026-12-21T15:08:10+00:00 T48 decide Origin overlay swallows backdrop pointerdown/click in capture during clip growth so page visuals never react; Escape/backdrop/brand/palette/resize cancel it. Palette restores trigger focus, traps Tab, cancels close fade on rapid Ctrl+K, pushState before scroll.
+2026-12-21T15:08:10+00:00 T48 done 58/58 x2 verified in browser (qa-t48.mjs); existing suites regression: T46 24/24, mobile 21/21, desktop 35/35, scroll 21/21, reduced 16/16; 0 console/page errors.
+2026-12-21T15:08:11+00:00 T49 start 
+2026-12-22T04:50:01+00:00 T49 note Found+fixed: .footer-col span & .section-kicker span leaked into typed glyph spans (footer h4 stacked vertically 227px, quotes glyphs gold); scoped to direct children; typed block box kept via p/h/div.ta-typed block + .tw-ch resets; .ta-typed added pre-reveal so zero layout shift; reduced motion no longer splits typed DOM. qa-t49 85/85 x2, 0 errors.
+2026-12-22T04:50:01+00:00 T49 decide Typed reveal prep now runs before IO setup only when motion is allowed; .ta-typed is added during prep so hidden/revealed boxes match. CSS keeps p/h/div.ta-typed as block (no inline-block baseline growth or flex gaps), resets glyph font/letter-spacing/padding/color to inherit, and scopes footer/section-kicker span rules to direct children.
+2026-12-22T04:50:01+00:00 T49 done qa-t49.mjs 85/85 x2 (0 console/page errors): 62 elements, 7 types timing+settle, typed mid-flight+caret+delays, deep links at 1280/390, tall 1280x2200 & short 1280x360 viewports, resize both ways, 320px wrapping + identical pre/post layout boxes, footer fix, work overlay hover/re-enter/focus replay, reduced initial + mid-session toggle both ways.
+2026-12-22T04:50:01+00:00 T50 start 
+2026-12-22T05:56:28+00:00 T50 note Fixed reverse-magnetic edge clipping (per-word clamp to viewport+overflow ancestors, EDGE=4) and hex hover lift (scale instead of transform, which lh-float owned). qa-t50.mjs 126/126 twice, 0 errors.
+2026-12-22T05:56:28+00:00 T50 decide Reverse-magnetic words clamp inside viewport/clipping ancestors so extreme pushes never clip; hex hover lift uses the independent scale property so the paused float animation keeps owning transform.
+2026-12-22T05:56:28+00:00 T50 done qa-t50.mjs 126/126 x2, 0 errors: 501 words/42 blocks integrity, radial repulsion, real exit/blur/pointerleave/scroll/resize reset, reduced toggle both ways, touch bypass, 11-width sweep, edge-push clip 0px, no jank delta, hero theme/T44 geometry/canvas/globe follow/hex gold hover at 320-1920 + reduced.
+2026-12-22T05:56:34+00:00 T51 start 
+2026-12-22T07:10:11+00:00 T51 note T51 harness-only fixes (no site code changes): topReset waits for header settle, in-page hold recorder, WAAPI seek for origin clip, rAF-paced reveal sweep. qa-t51.mjs 281/281 twice, T49 85/85, T50 126/126 alone, 17 screenshots 0 errors.
+2026-12-22T07:10:21+00:00 T51 decide No site code changed in T51: all remaining failures were QA-probe timing artifacts (header slide, mobile fold, headless frame pacing at 1440-1920), so the final regression leaves the T50 codebase as shipped.
+2026-12-22T07:10:21+00:00 T51 done qa-t51.mjs 281/281 x2, 0 errors: 13 viewports 320-1920 + reduced 320/768/1280/1920 hero/T44/canvas/globe, search-expand palette, hold-to-confirm (short/early/full), origin menu growth+cancel, 7 reveals/62 blocks/footer single-line, hex hover; T49 85/85, T50 126/126, 17 screenshots reviewed.
+2026-12-23T03:01:20+00:00 T52 add Globe spin physics (grab/stop/directional spin/momentum), typed reveals on ~40% headings + ~30% body copy, reverse-magnetic perf rewrite + QA
+2026-12-23T03:01:20+00:00 T52 start 
+2026-12-23T03:01:20+00:00 T52 note Scope: experience.js globe interaction, index.html typed selections, main.js reverse-magnetic cache rewrite; solo ECO, verify with Playwright Chromium
+2026-12-23T03:23:04+00:00 T52 note T52 implemented+verified: globe grab/stop/drag/momentum physics (experience.js, hero.css cursors+touch-action pan-y); typed 15/38 headings + 10/30 paras; reverse-magnetic cached-geometry rewrite (gBCR 1190->12, layout 13.8->5.5ms/3s sweep); QA qa-globe 24/24, qa-text 36/36, qa-mobile 12/12, qa-regress 17/17, 0 errors.
+2026-12-23T03:23:04+00:00 T52 decide Globe: sphere hit-test grab; contact zeroes spin; drag yaw -= dx/radius (right cursor = right spin), pitch += dy*0.6/radius; release momentum caps 7 rad/s and decays to 0.25 ambient; grabMix damps parallax/tilt; slideYaw folds into spin only while free; touch-action pan-y pinch-zoom; reduced resets grab; no hover translate.
+2026-12-23T03:23:04+00:00 T52 decide Typed reveals: 15/38 headings (39.5%) + 10/30 paragraphs (33%) via data-text-anim=typed; existing mechanism kept; typed blocks skipped by reverse-magnetic wrapping; caret uses margin-right -0.17em so typing never widens or re-centres boxes.
+2026-12-23T03:23:04+00:00 T52 decide Reverse-magnetic keeps full coverage: word/clip geometry cached in document coords via lazy IO measure, refreshed on resize/fonts.ready/animationend; per-frame pure math (no gBCR), rAF only near pointer or animating, stops when settled, transform written on change >0.005px; sweep gBCR 1190->12, layout 13.8->5.5ms.
+2026-12-23T03:23:04+00:00 T52 done Playwright: qa-globe 24/24 (idle, hit, stop, drag direction/magnitude, momentum decay, pitch, leave/blur/scroll, no translate); qa-text 36/36 (counts, 38 typed blocks reveal/settle/stable box, reduced, rm behavior+perf); qa-mobile 12/12 (390 touch); qa-regress 17/17 (4 viewports, 67 reveals); 0 errors.
+2026-12-23T03:48:59+00:00 T53 add Globe render perf for low-end machines + menu two-phase horizontal-then-vertical slower reveal
+2026-12-23T03:48:59+00:00 T53 start 
+2026-12-23T03:48:59+00:00 T53 note Scope: js/experience.js globe draw/sizing/hit cache, css/styles.css + js/main.js menu origin reveal; verify perf + visuals + menu timing.
+2026-12-23T04:22:32+00:00 T53 note T53: globe static layer cached + unit-sphere grid + backing store capped 1280/960/720 (<=2x DPR) + low-power tier + adaptive frame guard + cached hit rect; menu circle clip -> 2-stage inset reveal (horizontal band + gold hairline to 52%, then vertical), mobile 1000ms/desktop 860ms, NAV_DELAY 1000ms.
+2026-12-23T04:22:32+00:00 T53 decide T53 decide: globe caps 1280/960/720, DPR<=2; low-power starts tier1; guard samples after 2.2s in 0.6s windows, steps down if avg>28ms, never up. Menu inset() 52% horizontal then 48% vertical; links enter in vertical phase; hairline off under reduced motion; desktop auto-nav held 1000ms.
+2026-12-23T04:22:32+00:00 T53 done T53 verified: qa-globe 24/24, qa-globe-quality 9/9, qa-mobile 12/12, qa-text 36/36, qa-regress 17/17, qa-menu 37/37 (3 clean runs) + boundary 320-1920 + mobile DPR 1-3; perf 3s task 1529->414ms (DPR1), 2299->560ms & frames 11->25 (DPR2); globe marginal 1299->175ms; 0 errors.
+2026-12-23T04:46:50+00:00 T54 add Color scheme refresh: yellow light-inspired design system across all sections (tokens, 3 directions, implement, verify)
+2026-12-23T04:53:50+00:00 T54 start 
+2026-12-24T03:49:55+00:00 T54 decide Daybreak: split-complementary yellow x ivory x eclipse indigo; burnished accent on day, sun for fills/glows; OKLCH after HEX
+2026-12-24T03:49:55+00:00 T54 note Tokens + themes in styles.css; refactored landing/hero/polish/motion-graphics; theme classes in index.html; JS palettes aligned; inactive steps opacity .82 + --dim for AA
+2026-12-24T03:49:55+00:00 T54 done Verified: qa-color 139/139 at 320-1920 + reduced motion, 0 errors; contrast 71/72 + 18/18 (1 autoplay artifact); heights 12279/15277; load CLS 0.0013; JS syntax ok
+2026-12-24T04:16:59+00:00 T55 add Search Expand: Menu pill morphs into Jump-To panel (FLIP from trigger rect), icon unrolls/slides, label + staggered items, reverse close, rapid clicks, Escape, mobile, reduced motion; QA
+2026-12-24T04:16:59+00:00 T56 add Reel to frameless edge-to-edge 3D light stage: 3 layers (WebGL light-field + reel canvas atmosphere + CSS 3D geometry/foreground), feathered seams into day sections, responsive; QA
+2026-12-24T04:16:59+00:00 T57 add Intelligent reel playback state machine (idle/playing/paused/completed/resetting, IO hysteresis, visibility API, 45s absence, revisit, autoplay fallback, reduced motion) + lightweight animated resting state; QA
+2026-12-24T04:16:59+00:00 T58 add Content audit (AI-assisted refs), regression QA across 320-1920 + reduced motion + perf, ledger close
+2026-12-24T04:17:00+00:00 T55 start 
+2026-12-24T04:24:19+00:00 T55 decide Search Expand: panel morphs from measured Menu pill via FLIP vars --pal-x/y/sx/sy (620ms open, 380ms+150ms reverse); Menu icon fades into glyph tile that unrolls from hairline and slides left, Jump-to label clip-wipes at 320ms, items stagger 300ms+38ms*i, reverse retract bottom-first; mid-close reopens reverse in place; keyboard filter rows instant
+2026-12-24T04:24:20+00:00 T55 note Changed index.html (trigger icon, palette glyph/label/copy), css/styles.css (toggle morph + palette block + reduced rules), js/effects.js initPalette (FLIP, timings, mid-close reversal, Console->#hero fix).
+2026-12-24T04:24:20+00:00 T55 done qa-search-expand 32/32: origin/expansion/mid/final, label/icon/items stagger, Escape reverse+focus, Ctrl+K mid-close reverse, filter+Enter nav, arrows/backdrop, hidden-header origin, 390x844 tap, reduced; 0 errors. Frames reviewed.
+2026-12-24T04:24:20+00:00 T56 start 
+2026-12-24T04:49:19+00:00 T56 note Rewrote initReel in js/experience.js: transparent feathered film canvas (vignette + destination-out edges + chapter washes), contain-fit DPR-capped buffer, optional WebGL light field w/ CSS rays fallback, --px/--py parallax, dock UI, QA API.
+2026-12-24T04:49:19+00:00 T56 note Tone pass: deeper vignette, lower washes; warmed top dawn band; fixed .lx-geo animation shorthand overriding paused.
+2026-12-24T04:49:19+00:00 T56 decide Frameless stage: no frame/border/radius/player chrome; canvas is feathered transparent film; 3 depth layers (WebGL behind, reel plane, CSS geo/fore); WebGL optional w/ CSS fallback; reduced motion = static final frame.
+2026-12-24T04:49:19+00:00 T56 done Verified: node --check OK; screenshots reviewed 1440 seam/section/rest/mobile 390+320; no hscroll; dock clears bottom dawn; WebGL true on desktop, fallback verified; 0 errors.
+2026-12-24T04:49:25+00:00 T57 start 
+2026-12-24T04:49:25+00:00 T57 decide Playback state machine: idle/playing/paused/completed/resetting; IO thresholds line at 0.60 play / 0.20 pause hysteresis; absenceResetMs 45s; restRevisitMs 1.5s completed-revisit gate; manual pause sticky; blocked autoplay -> paused + Play; reduced motion static; seq-guarded promises; destroy() cleanup.
+2026-12-24T04:49:25+00:00 T57 note Resting overlay animations run only under .is-completed.is-visible:not(.is-tab-hidden):not(.is-reduced); geo/fore/aurora/motes pause except while playing; WebGL stops on complete; dock shows Resting - Mark, 00:09.0, Restart.
+2026-12-24T04:49:25+00:00 T57 done qa-reel.mjs 58/58 passed, 0 errors: autoplay>=60%, hysteresis, pause<20%, resume, manual pause sticky, completion resting, no restart on small scroll/brief absence, revisit reset, absence reset, tab hidden/visible, blocked autoplay, reduced+runtime toggles, WebGL fallback, configure/seek/restart, destroy.
+2026-12-24T04:49:29+00:00 T58 start 
+2026-12-24T05:02:17+00:00 T58 decide Anchor arrival: tightened reel header spacing (pad-top clamp(72px,6vw,96px), head mb clamp(18px,2.2vw,32px)) and gave #reel scroll-margin-top calc(-96px - 8vh) (11vh under 820px height) on >=900px so CTA/palette/nav jumps land with >=71% stage visible and autoplay; content copy 'generative 3D' -> 'real-time 3D' in Helios card.
+2026-12-24T05:02:17+00:00 T58 note Verified scroll-margin landing across 320-2560: stage visible share 0.71-1.0 and state playing; palette->Reel jump autoplays at 0.83 visible.
+2026-12-24T05:02:17+00:00 T58 note Re-ran palette motion deterministically per-frame (qa-palette-motion 14/14: starts at trigger 112px, mid-frame 338/518px, final 560, item0 fading at 521ms, close holds then shrinks 484/223px, hides ~700ms, focus restored). Original T55 wall-clock harness flaky under load (30-32/32; samples land late when desktop rAF drops to ~7fps).
+2026-12-24T05:02:17+00:00 T58 done qa-final 87/87 across 320x700..1920x1080 + reduced 1440/390: frameless full-bleed, no legacy chrome, autoplay, dock insets/tap size, rest state, no overflow, CLS 0.0003-0.009, 0 errors; qa-reel 58/58; adaptive quality q2->q1->q0 w/ WebGL->rays fallback verified; content grep clean; node --check all JS OK.
+2026-12-24T05:16:48+00:00 T59 add Menu→Jump-To staged morph: panel widens horizontally first, then unfolds vertically; content reveals after vertical opens; reverse close; rapid-click/reduced/mobile safe; QA
+2026-12-24T05:16:48+00:00 T60 add Blender-authored 3D golden gemstone replacing 2D canvas crystal + CSS prism rocks in reel/stage; sprite sequence + stills; fallback/perf; visual QA
+2026-12-24T05:16:49+00:00 T59 start 
+2026-12-25T10:47:56+00:00 T59 decide Staged palette: outer .palette-panel X 520ms 0ms; inner .palette-panel__box Y 600ms 420ms; close Y 380ms 120ms then X 480ms 360ms; hide 980ms; reveal 760ms+stagger; ambient hold; both layers pinned closed.
+2026-12-25T10:47:56+00:00 T59 note QA: qa-palette-staged 33/33, qa-search-expand 33/33; open staged X-then-Y, WAAPI-seek close Y-then-X, rapid no-snap, mobile, reduced.
+2026-12-25T10:47:56+00:00 T59 done Staged Menu→Jump-To verified: X-first Y-second open, Y-first X-second close, no-snap reversal, hidden content until unfold, holder release; 66 palette checks.
+2026-12-25T10:47:56+00:00 T60 start 
+2026-12-25T10:47:56+00:00 T60 note Rendered 30-frame 432px atlas + 3 stills via Blender 4.5.18 Cycles; integrated reel Build/Mark + CSS accents.
+2026-12-25T10:52:39+00:00 T60 decide Gemstone: Blender 4.5.18 Cycles procedural 8-fold brilliant (table/star/girdle/pavilion/culet), flat-shaded gold glass + 5 area lights + glints, transparent film, 30 frames 480x560; pack to 6x5 atlas of 432px square crops (gem-spin.webp 324KB) + gem-a/b/c stills.
+2026-12-25T10:52:39+00:00 T60 note Integrated in drawFilm Build 5.72-8.04 (sprite spin, sweep, shards, glint) and Mark logo; CSS .lx-geo--prism -> gem stills; lazy atlas via ensureGem + vector fallback.
+2026-12-25T10:52:39+00:00 T60 done 3D gemstone verified: 30-frame atlas + 3 stills 368KB total; Blender source/scripts kept; reduced-motion rest frame shows gem mark; fallback crystal works on atlas failure; mobile + desktop screenshots OK.

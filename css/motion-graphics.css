@@ -1,0 +1,819 @@
+/* Lumina — motion-graphics artwork + editorial polish.
+   Loaded after polish.css. All continuous loops freeze under reduced motion. */
+
+/* ----------------------------------------------------------------
+   Shared artwork labels
+------------------------------------------------------------------ */
+.mg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.mg-tag {
+  position: absolute;
+  z-index: 3;
+  font: 500 0.6rem/1.4 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 231, 0.66);
+  white-space: nowrap;
+}
+
+.mg-tag--tl { top: 22px; left: 24px; }
+.mg-tag--br { bottom: 22px; right: 24px; }
+.mg-tag--bl { bottom: 22px; left: 24px; }
+
+/* ----------------------------------------------------------------
+   01 — Helios: a live solar system
+------------------------------------------------------------------ */
+.wi-helios {
+  background-color: #150e07;
+  background-image:
+    radial-gradient(ellipse 80% 100% at 70% 48%, rgba(255, 168, 56, 0.26), transparent 64%),
+    conic-gradient(from 205deg at 66% 48%, #1a110a, #2b1b0d, #1b120b, #25180c, #150e07);
+}
+
+.mg-helios {
+  background: radial-gradient(ellipse 70% 90% at 68% 48%, rgba(255, 160, 50, 0.14), transparent 68%);
+}
+
+.mg-helios__ghost {
+  position: absolute;
+  left: 4%;
+  top: 52%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: clamp(13rem, 25vw, 23rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 0.8;
+  color: rgba(255, 210, 60, 0.055);
+  user-select: none;
+}
+
+.mg-helios__stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle 1.2px at 12% 22%, rgba(255, 246, 220, 0.8), transparent 100%),
+    radial-gradient(circle 1px at 28% 72%, rgba(255, 246, 220, 0.55), transparent 100%),
+    radial-gradient(circle 1.4px at 41% 18%, rgba(255, 210, 60, 0.7), transparent 100%),
+    radial-gradient(circle 1px at 55% 84%, rgba(255, 246, 220, 0.5), transparent 100%),
+    radial-gradient(circle 1.3px at 86% 16%, rgba(255, 246, 220, 0.75), transparent 100%),
+    radial-gradient(circle 1px at 93% 78%, rgba(255, 210, 60, 0.65), transparent 100%),
+    radial-gradient(circle 1px at 18% 46%, rgba(255, 246, 220, 0.45), transparent 100%),
+    radial-gradient(circle 1.2px at 76% 88%, rgba(255, 246, 220, 0.5), transparent 100%);
+  opacity: 0.9;
+}
+
+.mg-helios__sun {
+  position: absolute;
+  left: 67%;
+  top: 47%;
+  width: clamp(74px, 9.4vw, 126px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #fffbe8 0%, #ffe07a 22%, #ffb53c 55%, #e86a14 82%, #7d2d05 100%);
+  box-shadow:
+    0 0 46px rgba(255, 178, 60, 0.7),
+    0 0 140px 16px rgba(255, 140, 30, 0.3),
+    inset -8px -10px 26px rgba(90, 20, 0, 0.55);
+  animation: helios-pulse 6s ease-in-out infinite alternate;
+  z-index: 2;
+}
+
+.mg-helios__flare {
+  position: absolute;
+  left: 67%;
+  top: 47%;
+  width: 54%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 196, 74, 0.34) 0%, rgba(255, 140, 40, 0.11) 34%, transparent 64%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: helios-breathe 8s ease-in-out infinite alternate;
+}
+
+.mg-helios__orbit {
+  position: absolute;
+  left: 67%;
+  top: 47%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 210, 60, 0.42);
+  transform-style: preserve-3d;
+  z-index: 3;
+  animation: helios-orbit 28s linear infinite;
+}
+
+.mg-helios__orbit i {
+  position: absolute;
+  left: 50%;
+  top: -3.5px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: #fff6d2;
+  box-shadow: 0 0 12px 2px rgba(255, 210, 60, 0.9);
+}
+
+.mg-helios__orbit--a {
+  width: 52%;
+  --rx: 68deg;
+  --rz: -16deg;
+}
+
+.mg-helios__orbit--b {
+  width: 76%;
+  border-color: rgba(255, 210, 60, 0.26);
+  --rx: 75deg;
+  --rz: 24deg;
+  animation-duration: 42s;
+  animation-direction: reverse;
+}
+
+.mg-helios__orbit--b i {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+}
+
+.mg-helios__orbit--c {
+  width: 36%;
+  border-color: rgba(255, 244, 214, 0.34);
+  border-style: dashed;
+  --rx: 62deg;
+  --rz: 66deg;
+  animation-duration: 19s;
+}
+
+@keyframes helios-orbit {
+  from { transform: translate(-50%, -50%) rotateX(var(--rx)) rotateZ(var(--rz)) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotateX(var(--rx)) rotateZ(var(--rz)) rotate(360deg); }
+}
+
+@keyframes helios-pulse {
+  from { transform: translate(-50%, -50%) scale(0.97); filter: brightness(0.97); }
+  to { transform: translate(-50%, -50%) scale(1.045); filter: brightness(1.08); }
+}
+
+@keyframes helios-breathe {
+  from { opacity: 0.72; transform: translate(-50%, -50%) scale(0.92); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* ----------------------------------------------------------------
+   02 — Vantage OS: layered interface study
+------------------------------------------------------------------ */
+.wi-vantage {
+  background-color: #11121c;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 43px, rgba(255, 255, 255, 0.04) 43px 44px),
+    repeating-linear-gradient(90deg, transparent 0 43px, rgba(255, 255, 255, 0.04) 43px 44px),
+    radial-gradient(circle 40% at 28% 26%, rgba(120, 140, 255, 0.26), transparent 66%),
+    linear-gradient(150deg, #14141f, #1b1b28 60%, #12131b);
+}
+
+.mg-vantage {
+  background:
+    radial-gradient(ellipse 60% 60% at 82% 82%, rgba(255, 210, 60, 0.12), transparent 62%),
+    radial-gradient(ellipse 50% 50% at 20% 86%, rgba(120, 140, 255, 0.12), transparent 65%);
+}
+
+.mg-v__glow {
+  position: absolute;
+  left: 52%;
+  top: 48%;
+  width: 68%;
+  aspect-ratio: 1.25;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  background: radial-gradient(ellipse, rgba(108, 132, 255, 0.28), rgba(255, 210, 60, 0.1) 52%, transparent 72%);
+  filter: blur(34px);
+}
+
+.mg-v__win {
+  position: absolute;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(17, 18, 28, 0.84);
+  box-shadow: 0 28px 60px -22px rgba(0, 0, 0, 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.mg-v__win--back {
+  left: 7%;
+  top: 15%;
+  width: 56%;
+  height: 58%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  transform: rotate(-5deg);
+  opacity: 0.6;
+}
+
+.mg-v__row {
+  display: block;
+  height: 8px;
+  width: var(--w, 60%);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.mg-v__win--front {
+  left: 27%;
+  top: 18%;
+  width: 61%;
+  height: 65%;
+  padding: 15px 18px 16px;
+  transform: rotate(2.2deg);
+  animation: vantage-float 7s ease-in-out infinite alternate;
+  z-index: 2;
+}
+
+.mg-v__chrome {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mg-v__chrome i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.mg-v__chrome i:first-child {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(255, 210, 60, 0.65);
+}
+
+.mg-v__chrome em {
+  margin-left: auto;
+  font: 500 0.5rem var(--font-mono);
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.mg-v__kpi {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 13px 0 8px;
+}
+
+.mg-v__kpi b {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 580;
+  font-variation-settings: "wght" 580;
+  line-height: 1;
+  color: var(--text);
+}
+
+.mg-v__kpi span {
+  font: 500 0.5rem/1.3 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim-2);
+}
+
+.mg-v__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 27%;
+  min-height: 36px;
+  margin-bottom: 11px;
+}
+
+.mg-v__bars i {
+  flex: 1;
+  height: 80%;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(to top, rgba(255, 210, 60, 0.22), var(--accent));
+  transform-origin: center bottom;
+  animation: vantage-bar 2.8s ease-in-out infinite alternate;
+  opacity: 0.88;
+}
+
+.mg-v__bars i:nth-child(1) { height: 34%; animation-delay: -0.2s; }
+.mg-v__bars i:nth-child(2) { height: 58%; animation-delay: -0.7s; }
+.mg-v__bars i:nth-child(3) { height: 44%; animation-delay: -1.2s; }
+.mg-v__bars i:nth-child(4) { height: 82%; animation-delay: -0.4s; }
+.mg-v__bars i:nth-child(5) { height: 64%; animation-delay: -1.6s; }
+.mg-v__bars i:nth-child(6) { height: 96%; animation-delay: -0.9s; }
+.mg-v__bars i:nth-child(7) { height: 72%; animation-delay: -2s; }
+.mg-v__bars i:nth-child(8) { height: 88%; animation-delay: -1.3s; }
+
+.mg-v__rows {
+  display: flex;
+  gap: 6px;
+}
+
+.mg-v__rows span {
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mg-v__rows span:nth-child(1) { width: 42%; }
+.mg-v__rows span:nth-child(2) { width: 28%; }
+.mg-v__rows span:nth-child(3) { width: 18%; background: rgba(255, 210, 60, 0.65); }
+
+.mg-v__cursor {
+  position: absolute;
+  left: 65%;
+  top: 62%;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  border-left: 9px solid var(--accent);
+  border-bottom: 12px solid transparent;
+  border-right: 6px solid transparent;
+  transform: rotate(-24deg);
+  filter: drop-shadow(0 0 8px rgba(255, 210, 60, 0.75));
+  animation: vantage-cursor 5.4s cubic-bezier(0.5, 0, 0.2, 1) infinite alternate;
+}
+
+.mg-v__cursor::after {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: -9px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 210, 60, 0.55);
+  animation: vantage-ping 2.7s ease-out infinite;
+}
+
+@keyframes vantage-float {
+  from { transform: rotate(2.2deg) translateY(-4px); }
+  to { transform: rotate(1.4deg) translateY(5px); }
+}
+
+@keyframes vantage-bar {
+  from { transform: scaleY(0.72); filter: brightness(0.9); }
+  to { transform: scaleY(1); filter: brightness(1.12); }
+}
+
+@keyframes vantage-cursor {
+  0% { transform: translate(-8px, 10px) rotate(-24deg); }
+  38% { transform: translate(28px, -22px) rotate(-24deg); }
+  55% { transform: translate(28px, -22px) rotate(-24deg) scale(0.9); }
+  100% { transform: translate(64px, 8px) rotate(-24deg); }
+}
+
+@keyframes vantage-ping {
+  0% { transform: scale(0.4); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ----------------------------------------------------------------
+   03 — Aurora Festival: silk ribbons over a horizon
+------------------------------------------------------------------ */
+.wi-aurora {
+  background: linear-gradient(180deg, #071017 0%, #0a1a22 55%, #080e13 100%);
+}
+
+.mg-aurora {
+  background: radial-gradient(ellipse 75% 55% at 50% 100%, rgba(54, 214, 186, 0.16), transparent 66%);
+}
+
+.mg-aurora__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mg-aurora__moon {
+  filter: drop-shadow(0 0 22px rgba(255, 210, 60, 0.55));
+  animation: aurora-moon 6s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mg-aurora__ribbon {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.mg-aurora__ribbon--a {
+  animation: aurora-sway-a 9s ease-in-out infinite alternate;
+}
+
+.mg-aurora__ribbon--b {
+  animation: aurora-sway-b 12s ease-in-out infinite alternate;
+}
+
+.mg-aurora__ribbon--c {
+  filter: drop-shadow(0 0 6px rgba(255, 243, 196, 0.6));
+  animation: aurora-sway-c 7s ease-in-out infinite alternate;
+}
+
+.mg-aurora__title {
+  position: absolute;
+  left: 8%;
+  top: 15%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.6vw, 4.7rem);
+  font-weight: 380;
+  font-variation-settings: "wght" 380;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: rgba(242, 241, 236, 0.95);
+  text-shadow: 0 10px 44px rgba(4, 10, 14, 0.55);
+}
+
+.mg-aurora__title span {
+  margin-left: 0.5em;
+  font-style: italic;
+  font-weight: 420;
+  font-variation-settings: "wght" 420;
+  color: var(--accent);
+}
+
+@keyframes aurora-moon {
+  from { transform: translateY(2px) scale(0.98); opacity: 0.92; }
+  to { transform: translateY(-3px) scale(1.03); opacity: 1; }
+}
+
+@keyframes aurora-sway-a {
+  from { transform: translate3d(-10px, 6px, 0) scaleY(0.94) skewX(-3deg); opacity: 0.82; }
+  to { transform: translate3d(14px, -8px, 0) scaleY(1.06) skewX(4deg); opacity: 1; }
+}
+
+@keyframes aurora-sway-b {
+  from { transform: translate3d(12px, 4px, 0) scaleX(0.97); opacity: 0.7; }
+  to { transform: translate3d(-16px, -6px, 0) scaleX(1.05); opacity: 0.95; }
+}
+
+@keyframes aurora-sway-c {
+  from { transform: translate3d(-8px, 8px, 0) scaleX(0.96); opacity: 0.5; }
+  to { transform: translate3d(10px, -6px, 0) scaleX(1.04); opacity: 0.9; }
+}
+
+/* ----------------------------------------------------------------
+   04 — Monochrome: a breathing particle field
+------------------------------------------------------------------ */
+.wi-mono {
+  background: radial-gradient(circle 64% at 50% 48%, #1c1d22 0%, #0f1013 58%, #09090b 100%);
+}
+
+.mg-mono {
+  background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.06), transparent 58%);
+}
+
+.mg-mono__halo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 64%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.035) 42%, transparent 68%);
+  filter: blur(6px);
+  animation: mono-breathe 6s ease-in-out infinite alternate;
+}
+
+.mg-mono__ring {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 38%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 0 32px rgba(255, 255, 255, 0.06),
+    0 0 0 14px rgba(255, 255, 255, 0.018),
+    0 0 0 44px rgba(255, 255, 255, 0.015);
+}
+
+.mg-mono__ring::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  animation: mono-spin 48s linear infinite;
+}
+
+.mg-mono__core {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 9%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffffff, #cdd0d6 40%, #5c5f67 76%, #1b1c20);
+  box-shadow: 0 0 34px rgba(255, 255, 255, 0.35);
+  animation: mono-pulse 4.6s ease-in-out infinite alternate;
+}
+
+.mg-mono__swarm i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: #f4f2ec;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+  opacity: 0.75;
+  animation: mono-twinkle 3.8s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+
+.mg-mono__swarm i:nth-child(3n) {
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+}
+
+.mg-mono__swarm i:nth-child(7) {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 210, 60, 0.75);
+}
+
+.mg-mono__word {
+  position: absolute;
+  left: 50%;
+  top: 67%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.1vw, 3.2rem);
+  font-weight: 420;
+  font-variation-settings: "wght" 420;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.mg-mono__word em {
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(242, 241, 236, 0.55);
+}
+
+@keyframes mono-breathe {
+  from { opacity: 0.72; transform: translate(-50%, -50%) scale(0.94); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+@keyframes mono-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mono-pulse {
+  from { transform: translate(-50%, -50%) scale(0.92); box-shadow: 0 0 24px rgba(255, 255, 255, 0.28); }
+  to { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 0 44px rgba(255, 255, 255, 0.5); }
+}
+
+@keyframes mono-twinkle {
+  from { opacity: 0.25; transform: scale(0.7); }
+  to { opacity: 0.95; transform: scale(1.2); }
+}
+
+/* ----------------------------------------------------------------
+   Editorial polish — type, quotes, form focus
+------------------------------------------------------------------ */
+.section-head h2,
+.studio-title,
+.process-sticky h2,
+.contact-intro h2,
+.quote blockquote {
+  text-wrap: balance;
+}
+
+.typ13__word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.quotes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.quotes-head .section-kicker {
+  margin-bottom: 0;
+}
+
+.quotes-pager {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 500 0.72rem var(--font-mono);
+  letter-spacing: 0.18em;
+  color: var(--dim-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.quotes-pager [data-quote-current] {
+  color: var(--accent);
+}
+
+.quotes-pager i {
+  font-style: normal;
+  opacity: 0.45;
+}
+
+.section-quotes {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(20px, 4vh, 48px);
+}
+
+.quote-stage {
+  isolation: isolate;
+}
+
+.quote-stage::before {
+  content: "”";
+  position: absolute;
+  right: -1.5%;
+  top: -16%;
+  z-index: 0;
+  font-family: var(--font-display);
+  font-size: clamp(11rem, 25vw, 23rem);
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(255, 210, 60, 0.085);
+  pointer-events: none;
+  user-select: none;
+}
+
+.quote {
+  z-index: 1;
+  transform: translateX(38px) scale(0.985);
+}
+
+.quote.is-active {
+  transform: none;
+}
+
+.quote.is-active blockquote {
+  animation: quote-rise 720ms var(--ease) both;
+}
+
+.quote.is-active figcaption {
+  animation: quote-rise 680ms 110ms var(--ease) both;
+}
+
+.quote-controls {
+  position: relative;
+  z-index: 2;
+}
+
+.quote-dots .dot:hover {
+  background: var(--dim);
+}
+
+@keyframes quote-rise {
+  from { opacity: 0; transform: translateY(16px); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.field:focus-within label {
+  color: var(--accent);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  box-shadow: 0 1px 0 0 var(--accent);
+}
+
+.field.is-invalid input:focus,
+.field.is-invalid textarea:focus {
+  box-shadow: 0 1px 0 0 var(--danger);
+}
+
+/* Touch / no-hover: case-study captions stay readable without a hover state. */
+@media (hover: none) {
+  .work-overlay {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(11, 10, 17, 0.96) 0%, rgba(11, 10, 17, 0.78) 38%, rgba(11, 10, 17, 0.22) 64%, transparent 82%);
+  }
+
+  .work-overlay h3,
+  .work-overlay .work-tags {
+    transform: none;
+  }
+
+  .work-overlay > p:not(.work-tags) {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 2px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: rgba(247, 243, 231, 0.8);
+  }
+
+  .work-overlay {
+    padding: 22px;
+  }
+}
+
+/* Phone + portrait-tablet hero: the 3D crystal becomes a quiet halo and a soft
+   scrim keeps the centred headline and lead copy at AA contrast whenever the
+   copy sits over the centre of the scene (portrait viewports). */
+@media (max-width: 1024px) and (orientation: portrait), (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
+  .hero-3d {
+    opacity: 0.78;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 88% 40% at 50% 35%, rgba(10, 10, 11, 0.88) 0%, rgba(10, 10, 11, 0.66) 50%, rgba(10, 10, 11, 0.16) 78%, transparent 100%),
+      linear-gradient(to bottom, rgba(10, 10, 11, 0.2) 0%, rgba(10, 10, 11, 0.28) 46%, rgba(10, 10, 11, 0.82) 100%);
+  }
+
+  .hero-content {
+    z-index: 10;
+  }
+
+  .hero-lead {
+    color: #c9c7c1;
+  }
+}
+
+/* Reduced motion: freeze every loop on a composed frame. */
+@media (prefers-reduced-motion: reduce) {
+  .mg *,
+  .mg *::before,
+  .mg *::after,
+  .mg-mono__ring::before {
+    animation: none !important;
+  }
+
+  .mg-helios__orbit {
+    transform: translate(-50%, -50%) rotateX(var(--rx)) rotateZ(var(--rz));
+  }
+
+  .mg-v__win--front {
+    transform: rotate(2.2deg);
+  }
+}
+
+/* Narrow cards: keep artwork labels clear of the index number. */
+@media (max-width: 560px) {
+  .mg-tag {
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+  }
+
+  .mg-tag--tl { top: 18px; left: 18px; }
+  .mg-tag--br { bottom: 18px; right: 18px; }
+  .mg-tag--bl { bottom: 18px; left: 18px; }
+
+  .mg-v__win--back {
+    left: 4%;
+    top: 19%;
+    width: 66%;
+    height: 56%;
+  }
+
+  .mg-v__win--front {
+    left: 16%;
+    top: 23%;
+    width: 76%;
+    height: 62%;
+  }
+
+  .mg-v__cursor {
+    left: 64%;
+    top: 68%;
+  }
+}

@@ -1,0 +1,7 @@
+# Workflow lock file
+.workflow.lock
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp

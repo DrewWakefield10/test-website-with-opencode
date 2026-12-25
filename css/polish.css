@@ -1,0 +1,182 @@
+/* Lumina — polish layer.
+   Page-load curtain, footer wordmark masks, back-to-top progress ring.
+   Paired with js/polish.js. Motion-graphics card art lives in motion-graphics.css. */
+
+/* ----------------------------------------------------------------
+   Page-load curtain
+   display:none by default so a script failure can never hide the page.
+   polish.js activates .is-active, plays the wipe, then removes the node.
+------------------------------------------------------------------ */
+.curtain {
+  display: none;
+}
+
+.curtain.is-active {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 46%, rgba(255, 186, 48, 0.10), transparent 68%),
+    radial-gradient(ellipse 46% 40% at 78% 20%, rgba(123, 108, 255, 0.10), transparent 70%),
+    var(--ink);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.curtain::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--sun) 28%, var(--champagne) 50%, var(--sun) 72%, transparent);
+  box-shadow: 0 0 26px var(--accent-glow);
+}
+
+.curtain__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 8vh;
+  will-change: transform, opacity;
+}
+
+.curtain__mark {
+  width: 11px;
+  height: 11px;
+  background: var(--sun);
+  transform: rotate(45deg);
+  box-shadow: 0 0 28px var(--accent-glow);
+}
+
+.curtain__name {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.4vw, 4.8rem);
+  font-weight: 500;
+  font-variation-settings: "wght" 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.curtain__meta {
+  font: 500 0.64rem/1.5 var(--font-mono);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.curtain__bar {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 11%;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.curtain__bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--sun);
+  transform-origin: left center;
+  transform: scaleX(0);
+  box-shadow: 0 0 18px var(--accent-glow);
+}
+
+/* ----------------------------------------------------------------
+   Footer wordmark — outer char = hover/scale mask, inner = scroll rise
+------------------------------------------------------------------ */
+.footer-cta {
+  position: relative;
+  padding-bottom: 0.06em;
+  will-change: clip-path;
+}
+
+.footer-cta::after {
+  content: "";
+  display: inline-block;
+  width: 0.1em;
+  height: 0.1em;
+  margin-left: 0.07em;
+  vertical-align: 0.2em;
+  background: var(--sun);
+  transform: rotate(45deg);
+  box-shadow: 0 0 32px var(--accent-glow);
+}
+
+.typ17__char {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.06em 0.015em 0.16em;
+  margin: -0.06em -0.015em -0.16em;
+  transform-origin: 50% 82%;
+  will-change: transform;
+}
+
+.typ17__inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ----------------------------------------------------------------
+   Back-to-top progress ring
+------------------------------------------------------------------ */
+.back-top {
+  position: relative;
+  gap: 9px;
+}
+
+.bt-ring {
+  display: inline-block;
+  flex-shrink: 0;
+  transform: rotate(-90deg);
+}
+
+.bt-ring-track {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.6;
+}
+
+.bt-ring-prog {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100px - var(--bt-progress, 0) * 100px);
+  transition: stroke 240ms ease;
+}
+
+.back-top:hover .bt-ring-prog {
+  stroke: var(--champagne);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    display: none !important;
+  }
+
+  .typ17__char {
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-cta {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Motion-First Design Studio</title>
+  <meta name="description" content="Lumina is a motion-first design studio. Kinetic typography, depth, and precision-crafted digital experiences." />
+  <meta name="theme-color" content="#0b0a11" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Lumina — Motion-First Design Studio" />
+  <meta property="og:description" content="We build interfaces where typography, depth, and timing do the talking — experiences that feel engineered, not decorated." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lumina" />
+  <meta property="og:url" content="https://lumina.studio/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://lumina.studio/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lumina — kinetic solar-gold typography on an eclipse-ink background." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lumina — Motion-First Design Studio" />
+  <meta name="twitter:description" content="Kinetic typography, depth, and precision-crafted digital experiences." />
+  <meta name="twitter:image" content="https://lumina.studio/assets/og-image.png" />
+  <link rel="canonical" href="https://lumina.studio/" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Lumina",
+      "url": "https://lumina.studio/",
+      "logo": "https://lumina.studio/assets/apple-touch-icon.png",
+      "image": "https://lumina.studio/assets/og-image.png",
+      "email": "hello@lumina.studio",
+      "foundingDate": "2026",
+      "description": "Motion-first design studio: kinetic typography, 3D, and interaction design.",
+      "knowsAbout": ["Motion design", "Kinetic typography", "WebGL", "Interaction design", "Design systems"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@lumina.studio",
+        "availableLanguage": ["English", "Portuguese"]
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Manrope:wght@300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/polish.css" />
+  <link rel="stylesheet" href="css/motion-graphics.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0a11'/%3E%3Crect x='11' y='11' width='10' height='10' rx='1.5' transform='rotate(45 16 16)' fill='%23ffd23c'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain__inner">
+      <span class="curtain__mark"></span>
+      <span class="curtain__name">Lumina</span>
+      <span class="curtain__meta">Motion-first design studio — Lisbon</span>
+    </div>
+    <div class="curtain__bar"><span></span></div>
+  </div>
+  <a href="#content" class="skip-link">Skip to content</a>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header" id="header" data-header>
+    <div class="header-pill">
+      <a href="#hero" class="brand" aria-label="Lumina home"><span class="brand-mark" aria-hidden="true"></span>Lumina</a>
+      <nav class="nav-links" id="primary-menu" aria-label="Primary">
+        <a href="#expertise" class="nav-link" data-nav>Expertise</a>
+        <a href="#work" class="nav-link" data-nav>Work</a>
+        <a href="#studio" class="nav-link" data-nav>Studio</a>
+        <a href="#contact" class="nav-link" data-nav>Contact</a>
+        <a href="#contact" class="btn btn-primary press hold-cta nav-cta" data-hold-confirm aria-describedby="hold-cta-help-nav">
+          <span class="hold-cta__fill" aria-hidden="true"></span>
+          <span class="hold-cta__label" data-hold-label>Start a project</span>
+          <span class="sr-only" id="hold-cta-help-nav">Press and hold for half a second to confirm.</span>
+          <span class="sr-only" role="status" aria-live="polite" data-hold-status></span>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <button class="palette-toggle" data-palette-trigger aria-label="Open command palette" aria-haspopup="dialog" aria-expanded="false" aria-controls="command-palette">
+          <svg class="palette-toggle__icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.6 15.6 21 21" /></svg>
+          <span class="palette-toggle__label">Menu</span>
+          <kbd>&#8984;K</kbd>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm press hold-cta" data-hold-confirm aria-describedby="hold-cta-help">
+          <span class="hold-cta__fill" aria-hidden="true"></span>
+          <span class="hold-cta__label" data-hold-label>Start a project</span>
+          <span class="sr-only" id="hold-cta-help">Press and hold for half a second to confirm.</span>
+          <span class="sr-only" role="status" aria-live="polite" data-hold-status></span>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="lh-hero" id="hero" data-hero aria-label="Lumina Console motion study">
+      <div class="lh-bg" aria-hidden="true">
+        <span class="lh-aurora lh-aurora--a"></span>
+        <span class="lh-aurora lh-aurora--b"></span>
+        <span class="lh-stars"></span>
+        <div class="lh-grid"></div>
+      </div>
+
+      <div class="lh-stage" data-hero-stage>
+        <span class="lh-stage__bloom" aria-hidden="true"></span>
+        <div class="lh-card" data-console>
+          <span class="lh-card__sweep" aria-hidden="true"></span>
+          <div class="lh-card__body">
+            <div class="lh-visual">
+              <span class="lh-visual__halo" aria-hidden="true"></span>
+              <canvas class="lh-globe" data-console-canvas width="1000" height="1000" aria-hidden="true"></canvas>
+              <div class="lh-hexes" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <span class="lh-stage__flare" aria-hidden="true"></span>
+      </div>
+
+      <div class="container lh-inner" data-hero-exit>
+        <h1 class="sr-only">Lumina Studio</h1>
+        <div class="lh-copy lh-copy--hero" role="group" aria-label="Lumina Console">
+          <span class="lh-copy__eyebrow" data-text-anim="sync-text"><i aria-hidden="true"></i>REINVENTING MOTION</span>
+          <h2 class="lh-copy__title" data-text-anim="wiggle">Light as an interface</h2>
+          <p class="lh-copy__text" data-text-anim="typed">A real-time console that turns live data into glowing, legible motion — built for products that need to feel alive.</p>
+        </div>
+      </div>
+
+      <div class="container lh-foot">
+        <div class="lh-scroll" data-hero-scroll aria-hidden="true">
+          <span class="lh-scroll__wheel"><i></i></span>
+          <span>Scroll to explore</span>
+        </div>
+        <div class="lh-foot__tags" aria-hidden="true">
+          <span>Orbital particle field</span><span>·</span><span>Ribbon light</span><span>·</span><span>Kinetic type</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" role="region" aria-label="Selected clients">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Helios</span><span class="marquee-dot">◆</span><span>Vantage OS</span><span class="marquee-dot">◆</span><span>Aurora</span><span class="marquee-dot">◆</span><span>Monochrome</span><span class="marquee-dot">◆</span><span>Meridian</span><span class="marquee-dot">◆</span><span>Northlight</span><span class="marquee-dot">◆</span><span>Aperture</span><span class="marquee-dot">◆</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Helios</span><span class="marquee-dot">◆</span><span>Vantage OS</span><span class="marquee-dot">◆</span><span>Aurora</span><span class="marquee-dot">◆</span><span>Monochrome</span><span class="marquee-dot">◆</span><span>Meridian</span><span class="marquee-dot">◆</span><span>Northlight</span><span class="marquee-dot">◆</span><span>Aperture</span><span class="marquee-dot">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         Capabilities — alternating feature rows (reference-led structure)
+         ================================================================ -->
+    <section class="lx-features theme-day" id="expertise" aria-labelledby="expertise-title">
+      <div class="container">
+        <div class="lx-features__head" data-animate="fade-up">
+          <span class="lx-eyebrow" data-text-anim="typed">Capabilities — what we do</span>
+          <h2 class="lx-h2" id="expertise-title" data-text-anim="blurry-reveal">We shape light into <em>experiences</em> people remember.</h2>
+          <p class="lx-sub" data-text-anim="typed">Three disciplines, one studio. Every engagement blends motion, type and technology so the result feels engineered — never decorated.</p>
+        </div>
+
+        <article class="lx-feature" data-animate="fade-up">
+          <div class="lx-feature__media">
+            <img src="assets/img/light-bloom.jpg" width="1440" height="990" loading="lazy" decoding="async" alt="Low golden sunlight flaring through translucent flower petals." />
+            <span class="lx-chip"><i aria-hidden="true"></i>01 · Motion systems</span>
+          </div>
+          <div class="lx-feature__copy">
+            <span class="lx-eyebrow" data-text-anim="typed">Motion systems</span>
+            <h3 data-text-anim="typed">Interfaces that breathe</h3>
+            <p data-text-anim="flicker">We design the rules, timings and choreography behind every transition, then package them so your team can compose new moments without breaking the rhythm.</p>
+            <ul class="lx-bullets">
+              <li>Motion principles and tokens wired for design and code</li>
+              <li>Prototype-grade interaction specs your engineers can ship</li>
+              <li>Performance budgets baked into every timeline</li>
+            </ul>
+            <a class="lx-link" href="#work">See how it shows up in the work <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="lx-feature lx-feature--rev" data-animate="fade-up">
+          <div class="lx-feature__media">
+            <img src="assets/img/light-branches.jpg" width="1440" height="990" loading="lazy" decoding="async" alt="Sunlight breaking through leafy tree branches." />
+            <span class="lx-chip"><i aria-hidden="true"></i>02 · Kinetic typography</span>
+          </div>
+          <div class="lx-feature__copy">
+            <span class="lx-eyebrow" data-text-anim="typed">Kinetic typography</span>
+            <h3 data-text-anim="typed">Type that performs</h3>
+            <p data-text-anim="typed">Headlines should carry intent, not just information. We choreograph splits, glides and reveals around meaning so the words land in the right order, at the right tempo.</p>
+            <ul class="lx-bullets">
+              <li>Variable-font systems tuned for every viewport</li>
+              <li>Reveal, scramble and split treatments with editorial restraint</li>
+              <li>Accessible reading order and reduced-motion states as standard</li>
+            </ul>
+            <a class="lx-link" href="#hero">Watch type and light working together <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="lx-feature" data-animate="fade-up">
+          <div class="lx-feature__media">
+            <img src="assets/img/light-golden-field.jpg" width="1440" height="990" loading="lazy" decoding="async" alt="Golden-hour light sweeping across a field of tall grass." />
+            <span class="lx-chip"><i aria-hidden="true"></i>03 · Real-time &amp; WebGL</span>
+          </div>
+          <div class="lx-feature__copy">
+            <span class="lx-eyebrow" data-text-anim="typed">Real-time &amp; WebGL</span>
+            <h3 data-text-anim="typed">Depth with a reason</h3>
+            <p data-text-anim="flicker">From crystal hero scenes to particle consoles, we build real-time visuals that stay sharp on real devices — with a crafted static frame whenever motion is turned off.</p>
+            <ul class="lx-bullets">
+              <li>GPU-aware scenes with deterministic, seeded motion</li>
+              <li>Canvas and WebGL ident films with a quiet manual pause and replay</li>
+              <li>Graceful offline and reduced-motion fallbacks, never blank boxes</li>
+            </ul>
+            <a class="lx-link" href="#reel">Play the nine-second studio reel <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         The Reel — frameless 3D light stage (9.0s canvas ident)
+         Layers: background light field (CSS aurora + WebGL beams) ·
+         midground reel canvas + floating geometry · foreground motes.
+         No player chrome: playback is automatic and context-aware, with
+         an unobtrusive manual control and a lightweight resting state.
+         ================================================================ -->
+    <section class="lx-reel" id="reel" aria-labelledby="reel-title" data-reel-section>
+      <div class="lx-reel__dawn lx-reel__dawn--top" aria-hidden="true"></div>
+      <div class="lx-reel__dawn lx-reel__dawn--bottom" aria-hidden="true"></div>
+      <div class="lx-reel__atmos" aria-hidden="true">
+        <span class="lx-reel__glow lx-reel__glow--bloom"></span>
+        <span class="lx-reel__glow lx-reel__glow--left"></span>
+        <span class="lx-reel__glow lx-reel__glow--right"></span>
+      </div>
+
+      <div class="container lx-reel__head">
+        <div data-animate="fade-up">
+          <span class="lx-eyebrow" data-text-anim="typed">The reel — nine seconds</span>
+          <h2 class="lx-h2" id="reel-title" data-text-anim="cinematic-tracking">A whole studio in <em>nine seconds.</em></h2>
+          <p class="lx-sub" data-text-anim="blurry-reveal">Ignite, type, rings, build, mark. One continuous study in golden light that wakes as you arrive and settles into a quiet, living rest.</p>
+        </div>
+      </div>
+
+      <div class="lx-stage" data-reel-stage>
+        <div class="lx-stage__back" aria-hidden="true">
+          <span class="lx-stage__aurora"></span>
+          <span class="lx-stage__rays"></span>
+          <span class="lx-stage__floor"></span>
+        </div>
+
+        <div class="lx-stage__viewport" data-reel-view>
+          <div class="lx-stage__plane lx-stage__plane--reel">
+            <canvas class="lx-reel__canvas" data-reel-canvas role="img" aria-label="Nine-second Lumina motion graphic: a beam of light ignites, kinetic type reads Light in Motion, golden rings bloom, a 3D golden gemstone builds itself and resolves into the Lumina wordmark."></canvas>
+          </div>
+          <span class="lx-stage__webgl-wrap" aria-hidden="true"><canvas class="lx-stage__webgl" data-stage-webgl></canvas></span>
+
+          <div class="lx-stage__plane lx-stage__plane--geo" aria-hidden="true">
+            <span class="lx-geo lx-geo--ring lx-geo--r1"></span>
+            <span class="lx-geo lx-geo--ring lx-geo--r2"></span>
+            <span class="lx-geo lx-geo--prism lx-geo--p1"></span>
+            <span class="lx-geo lx-geo--prism lx-geo--p2"></span>
+            <span class="lx-geo lx-geo--prism lx-geo--p3"></span>
+            <span class="lx-geo lx-geo--streak lx-geo--s1"></span>
+            <span class="lx-geo lx-geo--streak lx-geo--s2"></span>
+          </div>
+
+          <div class="lx-stage__plane lx-stage__plane--fore" aria-hidden="true">
+            <i class="lx-mote" style="--x:6%;--y:32%;--s:7px;--o:.75;--t:13s;--dl:-2s;--dx:26px;--dy:-34px"></i>
+            <i class="lx-mote" style="--x:14%;--y:72%;--s:4px;--o:.6;--t:16s;--dl:-7s;--dx:-18px;--dy:-26px"></i>
+            <i class="lx-mote" style="--x:27%;--y:16%;--s:5px;--o:.55;--t:18s;--dl:-4s;--dx:22px;--dy:20px"></i>
+            <i class="lx-mote" style="--x:38%;--y:84%;--s:9px;--o:.5;--t:15s;--dl:-9s;--dx:30px;--dy:-30px;--blur:2px"></i>
+            <i class="lx-mote" style="--x:62%;--y:9%;--s:6px;--o:.6;--t:14s;--dl:-5s;--dx:-24px;--dy:22px"></i>
+            <i class="lx-mote" style="--x:74%;--y:82%;--s:5px;--o:.65;--t:17s;--dl:-3s;--dx:-20px;--dy:-36px"></i>
+            <i class="lx-mote" style="--x:86%;--y:26%;--s:8px;--o:.7;--t:12s;--dl:-8s;--dx:18px;--dy:28px"></i>
+            <i class="lx-mote" style="--x:94%;--y:64%;--s:11px;--o:.45;--t:19s;--dl:-6s;--dx:-28px;--dy:-22px;--blur:3px"></i>
+            <span class="lx-fore__flare"></span>
+          </div>
+
+          <div class="lx-stage__rest" data-reel-rest aria-hidden="true">
+            <span class="lx-rest__veil"></span>
+            <span class="lx-rest__ring"></span>
+            <span class="lx-rest__beam"></span>
+            <i class="lx-rest__mote lx-rest__mote--1"></i>
+            <i class="lx-rest__mote lx-rest__mote--2"></i>
+            <i class="lx-rest__mote lx-rest__mote--3"></i>
+            <i class="lx-rest__mote lx-rest__mote--4"></i>
+            <i class="lx-rest__mote lx-rest__mote--5"></i>
+            <i class="lx-rest__mote lx-rest__mote--6"></i>
+          </div>
+        </div>
+
+        <div class="lx-stage__dock">
+          <div class="container lx-dock">
+            <span class="lx-dock__chapter" aria-hidden="true"><i></i><span data-reel-chapter>Ignite</span></span>
+            <div class="lx-reel__progress" aria-hidden="true"><span data-reel-progress></span></div>
+            <div class="lx-dock__end">
+              <span class="lx-reel__clock" data-reel-clock aria-hidden="true">00:00.0</span>
+              <button class="lx-reel__assist" type="button" data-reel-assist aria-label="Pause reel">
+                <span class="lx-assist-icon" aria-hidden="true"></span>
+                <span data-reel-assist-label>Pause</span>
+              </button>
+            </div>
+          </div>
+          <span class="sr-only" role="status" aria-live="polite" data-reel-status></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section theme-day" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head" data-animate="fade-up">
+          <div class="section-kicker"><span data-counter data-target="01" data-pad="2">00</span> / Selected work</div>
+          <h2 id="work-title" data-typ13>Work that moves</h2>
+          <p class="section-sub" data-text-anim="sync-text">A cross-section of shipped projects — brand, product, and motion. Every piece is designed in the same frame it ships in.</p>
+        </div>
+        <div class="work-grid">
+          <article class="theme-night work-card work-card--wide" data-animate="fade-up" data-tilt tabindex="0" aria-label="Helios — spatial identity, brand, 3D and WebGL case study">
+            <div class="work-media">
+              <div class="work-image wi-helios">
+                <div class="mg mg-helios" aria-hidden="true">
+                  <span class="mg-helios__ghost">H</span>
+                  <div class="mg-helios__stars"></div>
+                  <div class="mg-helios__orbit mg-helios__orbit--a"><i></i></div>
+                  <div class="mg-helios__orbit mg-helios__orbit--b"><i></i></div>
+                  <div class="mg-helios__orbit mg-helios__orbit--c"></div>
+                  <div class="mg-helios__sun"></div>
+                  <div class="mg-helios__flare"></div>
+                  <span class="mg-tag mg-tag--tl">Helios® — Solar identity</span>
+                  <span class="mg-tag mg-tag--br">Live 3D / WebGL</span>
+                </div>
+                <span class="work-index" aria-hidden="true">01</span>
+              </div>
+              <div class="work-overlay">
+                <p class="work-tags" data-text-anim="typed">Brand · 3D · WebGL</p>
+                <h3 data-text-anim="cinematic-tracking">Helios — spatial identity</h3>
+                <p>A real-time 3D identity system for a solar hardware brand, rendered live in the browser.</p>
+              </div>
+            </div>
+          </article>
+          <article class="theme-night work-card" data-animate="fade-up" style="--delay: 120ms" data-tilt tabindex="0" aria-label="Vantage OS — product and motion case study">
+            <div class="work-media">
+              <div class="work-image wi-vantage">
+                <div class="mg mg-vantage" aria-hidden="true">
+                  <div class="mg-v__glow"></div>
+                  <div class="mg-v__win mg-v__win--back">
+                    <span class="mg-v__row" style="--w: 54%"></span>
+                    <span class="mg-v__row" style="--w: 78%"></span>
+                    <span class="mg-v__row" style="--w: 38%"></span>
+                    <span class="mg-v__row" style="--w: 64%"></span>
+                  </div>
+                  <div class="mg-v__win mg-v__win--front">
+                    <div class="mg-v__chrome"><i></i><i></i><i></i><em>Vantage / Overview</em></div>
+                    <div class="mg-v__kpi"><b>60</b><span>fps interaction core</span></div>
+                    <div class="mg-v__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="mg-v__rows"><span></span><span></span><span></span></div>
+                  </div>
+                  <span class="mg-v__cursor"></span>
+                  <span class="mg-tag mg-tag--tl">Vantage OS</span>
+                  <span class="mg-tag mg-tag--br">Design language — 2026</span>
+                </div>
+                <span class="work-index" aria-hidden="true">02</span>
+              </div>
+              <div class="work-overlay">
+                <p class="work-tags" data-text-anim="typed">Product · Motion</p>
+                <h3 data-text-anim="cinematic-tracking">Vantage OS</h3>
+                <p>Operating system design language with a 60fps interaction core.</p>
+              </div>
+            </div>
+          </article>
+          <article class="theme-night work-card" data-animate="fade-up" style="--delay: 200ms" data-tilt tabindex="0" aria-label="Aurora Festival — campaign and film case study">
+            <div class="work-media">
+              <div class="work-image wi-aurora">
+                <div class="mg mg-aurora" aria-hidden="true">
+                  <svg class="mg-aurora__sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" focusable="false">
+                    <defs>
+                      <linearGradient id="aur-ribbon-a" x1="0" y1="1" x2="1" y2="0">
+                        <stop offset="0" stop-color="#1fd6ae" stop-opacity="0"/>
+                        <stop offset=".42" stop-color="#4deccb" stop-opacity=".85"/>
+                        <stop offset=".78" stop-color="#ffd23c" stop-opacity=".7"/>
+                        <stop offset="1" stop-color="#ffd23c" stop-opacity="0"/>
+                      </linearGradient>
+                      <linearGradient id="aur-ribbon-b" x1="0" y1="1" x2="1" y2="0">
+                        <stop offset="0" stop-color="#8d7dff" stop-opacity="0"/>
+                        <stop offset=".5" stop-color="#6f8cff" stop-opacity=".55"/>
+                        <stop offset="1" stop-color="#1fd6ae" stop-opacity="0"/>
+                      </linearGradient>
+                      <radialGradient id="aur-moon" cx=".4" cy=".35" r=".8">
+                        <stop offset="0" stop-color="#fff7d6"/>
+                        <stop offset=".7" stop-color="#ffd23c"/>
+                        <stop offset="1" stop-color="#ff9a3c"/>
+                      </radialGradient>
+                    </defs>
+                    <circle class="mg-aurora__moon" cx="292" cy="82" r="26" fill="url(#aur-moon)"/>
+                    <path class="mg-aurora__ribbon mg-aurora__ribbon--a" d="M-40 250 C 60 140, 150 230, 230 130 S 360 80, 450 150 L 450 196 C 360 122, 280 204, 200 234 S 60 194, -40 300 Z" fill="url(#aur-ribbon-a)"/>
+                    <path class="mg-aurora__ribbon mg-aurora__ribbon--b" d="M-30 288 C 80 204, 160 252, 240 182 S 380 132, 450 192 L 450 300 L -30 300 Z" fill="url(#aur-ribbon-b)"/>
+                    <path class="mg-aurora__ribbon mg-aurora__ribbon--c" d="M-20 286 C 100 238, 170 278, 250 218 S 390 188, 440 228" fill="none" stroke="#fff3c4" stroke-opacity=".6" stroke-width="1.3"/>
+                  </svg>
+                  <div class="mg-aurora__title">Aurora<span>Festival</span></div>
+                  <span class="mg-tag mg-tag--tl">Aurora Festival</span>
+                  <span class="mg-tag mg-tag--br">Title sequence — 00:45</span>
+                </div>
+                <span class="work-index" aria-hidden="true">03</span>
+              </div>
+              <div class="work-overlay">
+                <p class="work-tags" data-text-anim="typed">Campaign · Film</p>
+                <h3 data-text-anim="cinematic-tracking">Aurora Festival</h3>
+                <p>A motion campaign and title sequence for a light-art festival.</p>
+              </div>
+            </div>
+          </article>
+          <article class="theme-night work-card" data-animate="fade-up" style="--delay: 280ms" data-tilt tabindex="0" aria-label="Monochrome — WebGL art case study">
+            <div class="work-media">
+              <div class="work-image wi-mono">
+                <div class="mg mg-mono" aria-hidden="true">
+                  <div class="mg-mono__halo"></div>
+                  <div class="mg-mono__ring"></div>
+                  <div class="mg-mono__core"></div>
+                  <div class="mg-mono__swarm">
+                    <i style="left:50%;top:12%;--d:-.2s"></i>
+                    <i style="left:43%;top:16%;--d:-1.1s"></i>
+                    <i style="left:61%;top:18%;--d:-2.3s"></i>
+                    <i style="left:73%;top:29%;--d:-.7s"></i>
+                    <i style="left:82%;top:45%;--d:-1.8s"></i>
+                    <i style="left:77%;top:62%;--d:-2.9s"></i>
+                    <i style="left:64%;top:74%;--d:-1.4s"></i>
+                    <i style="left:48%;top:81%;--d:-.4s"></i>
+                    <i style="left:32%;top:73%;--d:-2.1s"></i>
+                    <i style="left:20%;top:61%;--d:-3.2s"></i>
+                    <i style="left:15%;top:43%;--d:-1.6s"></i>
+                    <i style="left:22%;top:27%;--d:-.9s"></i>
+                    <i style="left:34%;top:22%;--d:-2.6s"></i>
+                    <i style="left:57%;top:28%;--d:-3.5s"></i>
+                    <i style="left:69%;top:46%;--d:-.1s"></i>
+                    <i style="left:53%;top:66%;--d:-1.2s"></i>
+                    <i style="left:37%;top:58%;--d:-2.4s"></i>
+                    <i style="left:29%;top:42%;--d:-3.8s"></i>
+                  </div>
+                  <div class="mg-mono__word">mono<em>chrome</em></div>
+                  <span class="mg-tag mg-tag--bl">Ten thousand particles — one breath</span>
+                </div>
+                <span class="work-index" aria-hidden="true">04</span>
+              </div>
+              <div class="work-overlay">
+                <p class="work-tags" data-text-anim="typed">WebGL · Art</p>
+                <h3 data-text-anim="cinematic-tracking">Monochrome</h3>
+                <p>An interactive art piece — ten thousand particles, one breath.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-studio" id="studio" aria-labelledby="studio-title">
+      <div class="container studio-grid">
+        <div class="studio-sticky">
+          <div class="section-kicker" data-text-anim="flicker"><span data-counter data-target="02" data-pad="2">00</span> / The studio</div>
+          <h2 id="studio-title" class="studio-title" data-typ13>We treat motion as a <em>material</em>, not a feature.</h2>
+          <p class="studio-lead" data-animate="fade-up" style="--delay: 140ms" data-text-anim="cinematic-tracking">
+            Six disciplines, one obsession: making interfaces that respond, weigh, and land exactly when you expect them to.
+          </p>
+          <a href="#contact" class="link-arrow press" data-magnetic>Start a conversation <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="cap-list" role="list">
+          <li class="cap-row is-open" data-animate="fade-up" tabindex="0" aria-expanded="true">
+            <span class="cap-num" aria-hidden="true">01</span>
+            <h3 data-text-anim="typed">Motion direction</h3>
+            <p>Cinematic timing, choreographed entry sequences, scroll-linked reveals, and a motion language your brand can keep using.</p>
+            <span class="cap-more" aria-hidden="true">+</span>
+          </li>
+          <li class="cap-row" data-animate="fade-up" style="--delay: 90ms" tabindex="0" aria-expanded="false">
+            <span class="cap-num" aria-hidden="true">02</span>
+            <h3 data-text-anim="typed">Interaction design</h3>
+            <p data-text-anim="typed">Cursor-reactive systems, magnetic controls, and micro-interactions that make software feel physical.</p>
+            <span class="cap-more" aria-hidden="true">+</span>
+          </li>
+          <li class="cap-row" data-animate="fade-up" style="--delay: 180ms" tabindex="0" aria-expanded="false">
+            <span class="cap-num" aria-hidden="true">03</span>
+            <h3 data-text-anim="typed">Creative coding</h3>
+            <p>Canvas, shaders, and WebGL scenes that run on real hardware budgets — 60fps, with graceful fallbacks.</p>
+            <span class="cap-more" aria-hidden="true">+</span>
+          </li>
+          <li class="cap-row" data-animate="fade-up" style="--delay: 270ms" tabindex="0" aria-expanded="false">
+            <span class="cap-num" aria-hidden="true">04</span>
+            <h3 data-text-anim="sync-text">3D &amp; WebGL</h3>
+            <p>Three.js and glTF pipelines, camera choreography, and GPU particle systems for the web.</p>
+            <span class="cap-more" aria-hidden="true">+</span>
+          </li>
+          <li class="cap-row" data-animate="fade-up" style="--delay: 360ms" tabindex="0" aria-expanded="false">
+            <span class="cap-num" aria-hidden="true">05</span>
+            <h3 data-text-anim="sync-text">Design systems</h3>
+            <p>Tokens, type scales, and motion specs documented so your team ships the same feel we prototyped.</p>
+            <span class="cap-more" aria-hidden="true">+</span>
+          </li>
+          <li class="cap-row" data-animate="fade-up" style="--delay: 450ms" tabindex="0" aria-expanded="false">
+            <span class="cap-num" aria-hidden="true">06</span>
+            <h3 data-text-anim="sync-text">Accessibility</h3>
+            <p data-text-anim="typed">Every effect ships with a reduced-motion path. WCAG AA contrast, keyboard parity, semantic content.</p>
+            <span class="cap-more" aria-hidden="true">+</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-process theme-day" id="process" aria-labelledby="process-title">
+      <div class="container process-grid">
+        <div class="process-sticky">
+          <div class="section-kicker"><span data-counter data-target="03" data-pad="2">00</span> / Process</div>
+          <h2 id="process-title" data-typ13>How we work</h2>
+          <p class="process-note" data-text-anim="typed">Four phases. One promise: nothing ships that we wouldn't keep.</p>
+        </div>
+        <div class="process-steps" data-timeline>
+          <div class="timeline-rail" aria-hidden="true"><span data-timeline-progress></span></div>
+          <article class="step" data-step>
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3 data-text-anim="typed">Discover</h3>
+            <p>Stakeholder interviews, motion audit of existing product, and a definition of what “feels right” means for your users.</p>
+          </article>
+          <article class="step" data-step>
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3 data-text-anim="typed">Design</h3>
+            <p>Prototypes in the real frame. We design in the browser, because timing is a design material and it can't be specced from a static mock.</p>
+          </article>
+          <article class="step" data-step>
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3 data-text-anim="sync-text">Engineer</h3>
+            <p>Production code with performance budgets, fallbacks, and reduced-motion paths. One clock per effect, zero layout thrash.</p>
+          </article>
+          <article class="step" data-step>
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3 data-text-anim="sync-text">Polish</h3>
+            <p data-text-anim="typed">The last 400ms. Easing curves, overlap choreography, and feel — tuned frame by frame until it lands.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-quotes" aria-label="Client testimonials">
+      <div class="container">
+        <div class="quotes-head">
+          <div class="section-kicker" data-text-anim="typed"><span aria-hidden="true">◆</span> In their words</div>
+          <div class="quotes-pager" aria-hidden="true"><span data-quote-current>01</span><i>/</i><span>03</span></div>
+        </div>
+        <div class="quote-stage" data-quotes>
+          <figure class="quote" data-quote>
+            <blockquote>They handed us a design system that still feels alive two years on. The motion specs are the most useful document in our repo.</blockquote>
+            <figcaption><span class="quote-name">Mara Ellison</span><span class="quote-role">VP Product, Vantage</span></figcaption>
+          </figure>
+          <figure class="quote" data-quote aria-hidden="true">
+            <blockquote>Lumina treated our brand like a physics problem — mass, friction, release. The launch film outperformed every channel we had.</blockquote>
+            <figcaption><span class="quote-name">Tomas Rivera</span><span class="quote-role">Founder, Helios</span></figcaption>
+          </figure>
+          <figure class="quote" data-quote aria-hidden="true">
+            <blockquote>The only studio that shipped the demo and the production build as the same file. No translation loss.</blockquote>
+            <figcaption><span class="quote-name">Ingrid Sørensen</span><span class="quote-role">CTO, Aurora</span></figcaption>
+          </figure>
+          <div class="quote-controls" role="group" aria-label="Testimonials">
+            <button class="quote-btn" data-quote-prev aria-label="Previous testimonial">←</button>
+            <div class="quote-dots" role="group" aria-label="Testimonial selector"></div>
+            <button class="quote-btn" data-quote-next aria-label="Next testimonial">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Brilliant by the numbers — scroll-triggered count-up grid
+         + Field Notes (report cards)
+         ================================================================ -->
+    <section class="lx-numbers theme-day" id="numbers" aria-labelledby="numbers-title">
+      <div class="container">
+        <div class="lx-numbers__head" data-animate="fade-up">
+          <span class="lx-eyebrow" data-text-anim="typed">Live studio metrics — 2026</span>
+          <h2 class="lx-numbers__title" id="numbers-title" data-text-anim="typed">Brilliant by the <em>numbers</em></h2>
+          <p class="lx-numbers__sub" data-text-anim="sync-text">The budgets, outputs and habits behind the studio. Every figure counts up on its own clock — scroll back and watch it happen again.</p>
+        </div>
+
+        <ul class="lx-stats" data-stats role="list">
+          <li class="lx-stat">
+            <span class="lx-stat__val"><span class="lx-stat__num" data-count-to="60">0</span><span class="lx-stat__unit">fps</span></span>
+            <span class="lx-stat__label">Frame budget held on every scene</span>
+            <span class="lx-stat__bar" aria-hidden="true"></span>
+          </li>
+          <li class="lx-stat">
+            <span class="lx-stat__val"><span class="lx-stat__num" data-count-to="120">0</span><span class="lx-stat__unit">ms</span></span>
+            <span class="lx-stat__label">Interaction response budget</span>
+            <span class="lx-stat__bar" aria-hidden="true"></span>
+          </li>
+          <li class="lx-stat">
+            <span class="lx-stat__val"><span class="lx-stat__num" data-count-to="3.4" data-decimals="1">0.0</span><span class="lx-stat__unit">M+</span></span>
+            <span class="lx-stat__label">Frames rendered for client launches</span>
+            <span class="lx-stat__bar" aria-hidden="true"></span>
+          </li>
+          <li class="lx-stat">
+            <span class="lx-stat__val"><span class="lx-stat__num" data-count-to="48">0</span><span class="lx-stat__unit">+</span></span>
+            <span class="lx-stat__label">Brands in the Lumina orbit</span>
+            <span class="lx-stat__bar" aria-hidden="true"></span>
+          </li>
+          <li class="lx-stat">
+            <span class="lx-stat__val"><span class="lx-stat__num" data-count-to="99.9" data-decimals="1">0.0</span><span class="lx-stat__unit">%</span></span>
+            <span class="lx-stat__label">Uptime across live installations</span>
+            <span class="lx-stat__bar" aria-hidden="true"></span>
+          </li>
+          <li class="lx-stat">
+            <span class="lx-stat__val"><span class="lx-stat__num" data-count-to="24">0</span><span class="lx-stat__unit">hrs</span></span>
+            <span class="lx-stat__label">From brief to first motion study</span>
+            <span class="lx-stat__bar" aria-hidden="true"></span>
+          </li>
+        </ul>
+
+        <div class="lx-notes" id="notes" aria-label="Field Notes — reports from the studio">
+          <article class="lx-note" data-animate="fade-up" style="--delay: 0ms">
+            <a class="lx-note__link" href="mailto:hello@lumina.studio?subject=Field%20Note%2001%20%E2%80%94%20Luminous%20interfaces">
+              <span class="lx-note__media">
+                <img src="assets/img/light-sky-trail.jpg" width="1440" height="990" loading="lazy" decoding="async" alt="A bright trail of light streaking across an open blue sky." />
+                <span class="lx-note__tag">Paid report</span>
+              </span>
+              <span class="lx-note__body">
+                <span class="lx-note__meta">Motion · 8 min read</span>
+                <h3 data-text-anim="blurry-reveal">The quiet physics of luminous interfaces</h3>
+                <p data-text-anim="typed">Why the best interfaces feel lit from within — and how we build light that behaves.</p>
+                <span class="lx-note__cta">Request the note <i aria-hidden="true">→</i></span>
+              </span>
+            </a>
+          </article>
+
+          <article class="lx-note" data-animate="fade-up" style="--delay: 120ms">
+            <a class="lx-note__link" href="mailto:hello@lumina.studio?subject=Field%20Note%2002%20%E2%80%94%20Counters">
+              <span class="lx-note__media">
+                <img src="assets/img/light-bulbs.jpg" width="1440" height="990" loading="lazy" decoding="async" alt="A cluster of warm glowing bulbs against a dark backdrop." />
+                <span class="lx-note__tag">Free report</span>
+              </span>
+              <span class="lx-note__body">
+                <span class="lx-note__meta">Interaction · 6 min read</span>
+                <h3 data-text-anim="typed">Designing counters people actually watch</h3>
+                <p>Timing, suffix reveals and restraint: the anatomy of a number that lands.</p>
+                <span class="lx-note__cta">Request the note <i aria-hidden="true">→</i></span>
+              </span>
+            </a>
+          </article>
+
+          <article class="lx-note" data-animate="fade-up" style="--delay: 240ms">
+            <a class="lx-note__link" href="mailto:hello@lumina.studio?subject=Field%20Note%2003%20%E2%80%94%20Light%20rig">
+              <span class="lx-note__media">
+                <img src="assets/img/light-lake-mist.jpg" width="1440" height="990" loading="lazy" decoding="async" alt="Soft morning light over a misty lake." />
+                <span class="lx-note__tag">Paid report</span>
+              </span>
+              <span class="lx-note__body">
+                <span class="lx-note__meta">Craft · 10 min read</span>
+                <h3 data-text-anim="blurry-reveal">A light rig for the modern web</h3>
+                <p>Compositing glow, grain and glass on a budget your GPU will thank you for.</p>
+                <span class="lx-note__cta">Request the note <i aria-hidden="true">→</i></span>
+              </span>
+            </a>
+          </article>
+
+          <article class="lx-note" data-animate="fade-up" style="--delay: 0ms">
+            <a class="lx-note__link" href="mailto:hello@lumina.studio?subject=Field%20Note%2004%20%E2%80%94%20Kinetic%20type">
+              <span class="lx-note__media">
+                <img src="assets/img/light-sunset.jpg" width="1440" height="990" loading="lazy" decoding="async" alt="A figure silhouetted against a glowing sunset." />
+                <span class="lx-note__tag">Free report</span>
+              </span>
+              <span class="lx-note__body">
+                <span class="lx-note__meta">Typography · 7 min read</span>
+                <h3 data-text-anim="typed">Kinetic type without the chaos</h3>
+                <p>A practical scale for stagger, easing and exit so headlines move with intent.</p>
+                <span class="lx-note__cta">Request the note <i aria-hidden="true">→</i></span>
+              </span>
+            </a>
+          </article>
+
+          <article class="lx-note" data-animate="fade-up" style="--delay: 120ms">
+            <a class="lx-note__link" href="mailto:hello@lumina.studio?subject=Field%20Note%2005%20%E2%80%94%20First%20five%20seconds">
+              <span class="lx-note__media">
+                <img src="assets/img/studio-desk.jpg" width="1440" height="990" loading="lazy" decoding="async" alt="A sunlit studio desk with creative tools laid out." />
+                <span class="lx-note__tag">Paid report</span>
+              </span>
+              <span class="lx-note__body">
+                <span class="lx-note__meta">Process · 9 min read</span>
+                <h3 data-text-anim="blurry-reveal">Prototyping the first five seconds</h3>
+                <p>How we storyboard motion studies before a single line of production code.</p>
+                <span class="lx-note__cta">Request the note <i aria-hidden="true">→</i></span>
+              </span>
+            </a>
+          </article>
+
+          <article class="lx-note" data-animate="fade-up" style="--delay: 240ms">
+            <a class="lx-note__link" href="mailto:hello@lumina.studio?subject=Field%20Note%2006%20%E2%80%94%20Fallbacks">
+              <span class="lx-note__media">
+                <img src="assets/img/studio-interior.jpg" width="1440" height="990" loading="lazy" decoding="async" alt="A warm, light-filled studio interior." />
+                <span class="lx-note__tag">Free report</span>
+              </span>
+              <span class="lx-note__body">
+                <span class="lx-note__meta">Engineering · 5 min read</span>
+                <h3 data-text-anim="blurry-reveal">Fallbacks that feel designed</h3>
+                <p data-text-anim="typed">Reduced-motion states, offline scenes and static frames as first-class art.</p>
+                <span class="lx-note__cta">Request the note <i aria-hidden="true">→</i></span>
+              </span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cta" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-intro">
+          <div class="section-kicker"><span data-counter data-target="04" data-pad="2">00</span> / Contact</div>
+          <h2 id="contact-title" data-typ13>Start your project</h2>
+          <p data-text-anim="typed">Tell us what you're building and where it should feel different. We reply within two working days.</p>
+          <ul class="contact-lines" role="list">
+            <li><span class="contact-label">Email</span><a href="mailto:hello@lumina.studio" class="link-underline">hello@lumina.studio</a></li>
+            <li><span class="contact-label">Based in</span><span>Lisbon · Remote worldwide</span></li>
+            <li><span class="contact-label">Availability</span><span class="status-dot" aria-hidden="true"></span><span>Booking Q2 2027</span></li>
+          </ul>
+        </div>
+        <form class="inquiry" data-inquiry novalidate>
+          <div class="field">
+            <label for="in-name">Name</label>
+            <input id="in-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="in-email">Email</label>
+            <input id="in-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="in-budget">Budget</label>
+            <select id="in-budget" name="budget">
+              <option>€10k – €25k</option>
+              <option selected>€25k – €75k</option>
+              <option>€75k+</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="in-msg">What are you building?</label>
+            <textarea id="in-msg" name="message" rows="4" required></textarea>
+          </div>
+          <button class="btn btn-primary press inquiry-submit" type="submit" data-magnetic>
+            <span class="inquiry-label">Send inquiry</span>
+            <svg class="inquiry-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" /></svg>
+          </button>
+          <p class="inquiry-note" aria-live="polite" data-text-anim="blurry-reveal">No backend wired — this form is a motion study. Email <a href="mailto:hello@lumina.studio">hello@lumina.studio</a> to reach the studio.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CTA hover panels — "Work with us!" / "Get our newsletters!"
+         ================================================================ -->
+    <section class="lx-panels" aria-label="Work with Lumina">
+      <a class="lx-panel" href="mailto:hello@lumina.studio?subject=Project%20enquiry">
+        <span class="lx-panel__bg" style="background-image: url('assets/img/light-fence-sun.jpg')" aria-hidden="true"></span>
+        <span class="lx-panel__tint" aria-hidden="true"></span>
+        <span class="lx-panel__content">
+          <span class="lx-panel__eyebrow" data-text-anim="typed">Start a project</span>
+          <span class="lx-panel__title">Work with us!</span>
+          <span class="lx-panel__sub" data-text-anim="sync-text">Tell us what you want to set in motion. We reply within two working days. <i aria-hidden="true">→</i></span>
+        </span>
+      </a>
+      <a class="lx-panel" href="#newsletter">
+        <span class="lx-panel__bg" style="background-image: url('assets/img/light-pier.jpg')" aria-hidden="true"></span>
+        <span class="lx-panel__tint" aria-hidden="true"></span>
+        <span class="lx-panel__content">
+          <span class="lx-panel__eyebrow" data-text-anim="typed">Stay in the light</span>
+          <span class="lx-panel__title">Get our newsletters!</span>
+          <span class="lx-panel__sub" data-text-anim="sync-text">One field note a month on light, motion and craft. No noise, unsubscribe anytime. <i aria-hidden="true">→</i></span>
+        </span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta" data-typ17>Lumina</div>
+      <div class="footer-news" id="newsletter">
+        <div class="footer-news__copy">
+          <h4 data-text-anim="bounce-in">Get our newsletters!</h4>
+          <p data-text-anim="blurry-reveal">One field note a month on light, motion and craft. No noise, unsubscribe anytime.</p>
+        </div>
+        <form class="footer-news__form" data-newsletter novalidate>
+          <label class="lx-sr" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" name="email" type="email" placeholder="you@studio.com" autocomplete="email" required />
+          <button class="btn btn-primary btn-sm press" type="submit" data-newsletter-label>Subscribe</button>
+          <p class="footer-news__note" data-newsletter-note aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 data-text-anim="typed">Explore</h4>
+          <a href="#expertise">Expertise</a>
+          <a href="#hero">Console</a>
+          <a href="#reel">Reel</a>
+          <a href="#work">Work</a>
+          <a href="#notes">Field Notes</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-text-anim="typed">Studio</h4>
+          <a href="#studio">About</a>
+          <a href="#numbers">Numbers</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+          <a href="#newsletter">Newsletter</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-text-anim="typed">Connect</h4>
+          <a href="#" rel="noopener">X / Twitter</a>
+          <a href="#" rel="noopener">Dribbble</a>
+          <a href="#" rel="noopener">LinkedIn</a>
+          <a href="#" rel="noopener">Are.na</a>
+        </div>
+        <div class="footer-col footer-col--meta">
+          <h4 data-text-anim="typed">Lisbon</h4>
+          <span data-local-time>—:—</span>
+          <span>38.72°N · 9.14°W</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Lumina. Designed &amp; built in-house.</p>
+        <button class="back-top press" data-back-top aria-label="Back to top">
+          <svg class="bt-ring" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
+            <circle class="bt-ring-track" cx="9" cy="9" r="7" pathLength="100" />
+            <circle class="bt-ring-prog" cx="9" cy="9" r="7" pathLength="100" />
+          </svg>
+          <span>Top</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="palette" data-palette hidden>
+    <div class="palette-panel" id="command-palette" data-palette-panel role="dialog" aria-modal="true" aria-label="Jump to a section">
+      <div class="palette-panel__box">
+      <div class="palette-field">
+        <span class="palette-field__glyph" aria-hidden="true">
+          <svg class="palette-field__icon" viewBox="0 0 24 24" width="20" height="20" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.6 15.6 21 21" /></svg>
+        </span>
+        <div class="palette-field__copy">
+          <span class="palette-field__label" aria-hidden="true">Jump to</span>
+          <input class="palette-input" data-palette-input type="search" placeholder="Filter sections…" autocomplete="off" aria-label="Jump to a section" />
+        </div>
+        <span class="palette-field__bar" aria-hidden="true"></span>
+      </div>
+      <ul class="palette-list" data-palette-list role="listbox" aria-label="Sections"></ul>
+      <p class="palette-hint">↑↓ navigate · ↵ go · esc close</p>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="particle-canvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+  <script src="js/main.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/polish.js"></script>
+  <script src="js/experience.js"></script>
+  <script type="module" src="js/typography-animations.js"></script>
+</body>
+</html>

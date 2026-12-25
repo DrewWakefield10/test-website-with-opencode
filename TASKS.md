@@ -1,0 +1,61 @@
+# Workflow tasks
+- [x] T1 | Create project structure: index.html, css/, js/, assets/
+- [x] T2 | Build premium hero section with advanced entry animation
+- [x] T3 | Build scroll-driven parallax and reveal sections
+- [x] T4 | Add cursor-reactive interactions
+- [x] T5 | Add canvas particle system with fallback
+- [x] T6 | Implement reduced motion support and accessibility
+- [x] T7 | Verify with lint/typecheck and final review
+- [x] T8 | Add Three.js 3D hero scene (icosahedron, cursor-reactive, WebGL fallback)
+- [x] T9 | Verify 3D integration: HTML valid, server running, reduced-motion gate, WebGL fallback
+- [x] T10 | Typography animation module: kinetic type v2, variable font, scroll-linked reveals
+- [x] T11 | Visual design polish: glassmorphism, depth, hover states, staggered reveals, mobile refinement
+- [x] T12 | New sections: case studies, process, testimonials, working contact form
+- [x] T13 | Page/section transitions: View Transition API, shared-element, smooth nav
+- [x] T14 | Final integration, QA, reduced-motion audit, performance check
+- [x] T15 | Polish wave 2: page-load curtain wipe, hero scroll-exit choreography, footer wordmark masked scroll reveal, back-top scroll-progress ring
+- [x] T16 | Completeness: favicon + OG/Twitter meta + JSON-LD, content-visibility perf hints, final reduced-motion audit
+- [x] T17 | Verify wave 2: CDP probes for new effects, regression pass, close queue
+- [x] T18 | Motion + type upgrade: fix 3D hero scene, section-2 h2 reveal, capability accordion, cinematic work-card motion graphics, quote/footer polish, particle cleanup
+- [x] T19 | Final depth polish: hero 3D scroll parallax, single-open capability accordion, polish verification
+- [x] T20 | Closing visual sweep: mobile quotes/process/contact/footer, final ledger + smoke re-check
+- [x] T21 | 3D hero offline/CDN-failure fallback: classic-script safety net adds .is-fallback when module/Three import fails; nudged fallback gem right
+- [x] T22 | Mobile hero fold fit: compress stacked hero stats into a three-across grid row
+- [x] T23 | Reference recon: luminatedata.com structure + GIF motion-graphic frame + hover/number-copy specs
+- [x] T24 | Source copyright-free light images (Unsplash via Picsum), analyse, contact-sheet pick, download locally + credits
+- [x] T25 | Landing restructure toward reference (70%): nav, feature rows, console section, reel section, numbers, CTA panels, footer newsletter
+- [x] T26 | 'Brilliant by the numbers': animated counter grid + Field Notes cards (99% copy of counter animation)
+- [x] T27 | CTA hover panels 'Work with us!' / 'Get our newsletters!' (99% copy of hover)
+- [x] T28 | GIF-referenced motion graphic: luminous wireframe globe console w/ hex tiles + rings (yellow accents kept)
+- [x] T29 | 9s cinematic motion graphic ident: canvas timeline w/ play/pause/scrub, reduced-motion final frame
+- [x] T30 | Responsive + reduced-motion + interaction QA, screenshots, ledger close
+- [x] T31 | Switch site typography to new fonts (Sora display + Manrope body) and tune global type scale
+- [x] T32 | Replace top hero with Light-in-Motion console hero; retire old 3D hero and mid-page console section; update links
+- [x] T33 | Hero CSS: GIF-faithful lavender stage, concentric gradient rings, deep-space console card, outer heading arrangement, responsive
+- [x] T34 | Hero canvas engine: hi-res particle/wireframe globe, flowing 3D ribbons, comets, hex tiles, slide transitions, pointer parallax
+- [x] T35 | Iterative 1-hour polish: motion graphics, reel, text composition passes with screenshot reviews
+- [x] T36 | Final responsive, reduced-motion, interaction QA + ledger close
+- [x] T37 | Extend 1-hour ECO window (07:58-09:00 UTC): verify heading removal, re-render reel under Space Grotesk, responsive + interaction QA, ledger close
+- [x] T38 | ECO tail: remove dead .lx-console CSS + js/three-hero.js, add staggered copy-settle on console slide swaps
+- [x] T39 | Light sweep: soft screen-blended beam crossing the console card on initial reveal + every slide swap
+- [x] T40 | Flare: ambient screen-blended light wash over the stage pulsing on each console slide swap + first reveal
+- [x] T41 | Restore hero to original layout: light orbital field (globe+hexes) top-right, centered text, strip console-card chrome so top is only orbital field + centered copy
+- [x] T42 | Hero retheme: black bg like rest of site, yellow globe, drop panel box so globe+hexes float as background
+- [x] T43 | Hero: fewer stars, remove globe shine, hexes hover-not-auto, globe enlarged to Helios-sun presence
+- [x] T44 | Hero: grow globe until its circumference reaches the outer edge of the golden ring behind it, then delete that ring
+- [x] T45 | Restore hero CSS (remove BL ringfield) and implement + verify hold-to-confirm, search expand, origin-aware menu, reverse magnetic text, 7 scroll text reveals
+- [x] T46 | Re-verify T45 QA fixes in files + browser (ECO): flex-skip no clipping 320/390/768, mobile nav-cta confirm style, mid-session reduce reset no error, reduced hold/menu animations off
+- [x] T47 | Deep hold-to-confirm QA: touch hold via CDP, drag-off/leave drain, pointercancel, blur, Space key, assistive click, rapid re-hold, reduced; fix defects
+- [x] T48 | Deep menu + palette QA: scrollbar-lock shift, modified/rapid clicks, resize mid-overlay, Escape/focus return, palette keyboard nav, no-results, Ctrl-K; fix defects
+- [x] T49 | Deep text reveal QA: 62 elements, deep-link load, tall/short viewports, resize, 320px typed wrapping, overlay replay, timing, inline elements; fix defects
+- [x] T50 | Reverse magnetic + hero deep QA: 320-1920 sweep, clipping/overflow, pointerleave/blur, reduced toggle, jank, globe follow + hex hover; fix defects
+- [x] T51 | Final multi-viewport regression 320-1920 + reduced-motion + screenshots + zero console/page errors, ledger close
+- [x] T52 | Globe spin physics (grab/stop/directional spin/momentum), typed reveals on ~40% headings + ~30% body copy, reverse-magnetic perf rewrite + QA
+- [x] T53 | Globe render perf for low-end machines + menu two-phase horizontal-then-vertical slower reveal
+- [x] T54 | Color scheme refresh: yellow light-inspired design system across all sections (tokens, 3 directions, implement, verify)
+- [x] T55 | Search Expand: Menu pill morphs into Jump-To panel (FLIP from trigger rect), icon unrolls/slides, label + staggered items, reverse close, rapid clicks, Escape, mobile, reduced motion; QA
+- [x] T56 | Reel to frameless edge-to-edge 3D light stage: 3 layers (WebGL light-field + reel canvas atmosphere + CSS 3D geometry/foreground), feathered seams into day sections, responsive; QA
+- [x] T57 | Intelligent reel playback state machine (idle/playing/paused/completed/resetting, IO hysteresis, visibility API, 45s absence, revisit, autoplay fallback, reduced motion) + lightweight animated resting state; QA
+- [x] T58 | Content audit (AI-assisted refs), regression QA across 320-1920 + reduced motion + perf, ledger close
+- [x] T59 | Menu→Jump-To staged morph: panel widens horizontally first, then unfolds vertically; content reveals after vertical opens; reverse close; rapid-click/reduced/mobile safe; QA
+- [x] T60 | Blender-authored 3D golden gemstone replacing 2D canvas crystal + CSS prism rocks in reel/stage; sprite sequence + stills; fallback/perf; visual QA
