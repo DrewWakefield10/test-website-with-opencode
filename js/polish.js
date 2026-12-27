@@ -94,9 +94,6 @@
     const root = document.documentElement;
     const hero = document.querySelector('[data-hero]') || document.getElementById('hero');
     const content = document.querySelector('[data-hero-exit]') || (hero ? hero.querySelector('.hero-content') : null);
-    const title = document.querySelector('[data-hero-title]') || (hero ? hero.querySelector('.hero-title') : null);
-    const indicator = document.querySelector('[data-hero-scroll]') || (hero ? hero.querySelector('.hero-scroll-indicator') : null);
-    const stage = hero ? hero.querySelector('.hero-3d') : null;
     const footerMark = document.querySelector('[data-typ17]');
     const btn = document.querySelector('[data-back-top]');
     const ring = btn ? btn.querySelector('.bt-ring-prog') : null;
@@ -123,19 +120,6 @@
         content.style.opacity = '';
         content.style.transform = '';
         content.style.filter = '';
-      }
-      if (title) {
-        title.style.fontVariationSettings = '';
-        title.style.letterSpacing = '';
-        title.style.transform = '';
-      }
-      if (indicator) {
-        indicator.style.removeProperty('opacity');
-        indicator.style.removeProperty('transform');
-      }
-      if (stage) {
-        stage.style.transform = '';
-        stage.style.opacity = '';
       }
       lastHeroP = -1;
       heroWritten = false;
@@ -175,21 +159,6 @@
       content.style.transform = `translate3d(0, ${(-84 * eased).toFixed(2)}px, 0) scale(${(1 - 0.045 * eased).toFixed(4)})`;
       content.style.filter = p > 0.2 ? `blur(${(p * 3.2).toFixed(2)}px)` : '';
 
-      if (title) {
-        // WAAPI entry no longer fills forwards, so these inline values win after the intro.
-        title.style.fontVariationSettings = `"wght" ${Math.round(600 - 130 * eased)}`;
-        title.style.letterSpacing = `${(-0.05 + 0.03 * eased).toFixed(4)}em`;
-        title.style.transform = `translate3d(0, ${(-22 * eased).toFixed(2)}px, 0)`;
-      }
-      if (indicator) {
-        indicator.style.setProperty('opacity', Math.max(0, 0.9 * (1 - p * 3.2)).toFixed(3), 'important');
-        indicator.style.setProperty('transform', `translate3d(-50%, ${(24 * eased).toFixed(1)}px, 0)`, 'important');
-      }
-      if (stage) {
-        // Depth parallax: the crystal sinks and dims slower than the copy rises.
-        stage.style.transform = `translate3d(0, ${(eased * 104).toFixed(2)}px, 0) scale(${(1 + 0.04 * eased).toFixed(4)})`;
-        stage.style.opacity = Math.max(0, 1 - 0.55 * eased).toFixed(3);
-      }
       lastHeroP = p;
       heroWritten = true;
     }
@@ -275,12 +244,7 @@
 
     function onResize() {
       measure();
-      pointerInvalidate();
       schedule();
-    }
-
-    function pointerInvalidate() {
-      // Kept as a tiny hook for future resize-linked choreography.
     }
 
     function onReduceChange() {

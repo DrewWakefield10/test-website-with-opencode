@@ -8,9 +8,6 @@ const CAN_WAAPI =
   typeof Animation === 'function' &&
   typeof KeyframeEffect === 'function';
 
-const CAN_CSS_SUPPORTS =
-  isBrowser && typeof CSS !== 'undefined' && typeof CSS.supports === 'function';
-
 const tokens = {
   out: 'cubic-bezier(.2,.75,.25,1)',
   balanced: 'cubic-bezier(.42,0,.58,1)',
@@ -29,22 +26,8 @@ const tokens = {
 };
 
 const controllers = new Set();
-const pauseHandlers = new Set();
 let initialized = false;
 let paused = false;
-let waveStyle = null;
-let autoInitListener = null;
-
-const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-
-const supports = (property, value) => {
-  if (!CAN_CSS_SUPPORTS) return false;
-  try {
-    return CSS.supports(property, value);
-  } catch (error) {
-    return false;
-  }
-};
 
 const reduceMotion = () => Boolean(REDUCE && REDUCE.matches);
 
@@ -139,113 +122,6 @@ function observeReveal(el, callback) {
   } else if (isInView(el)) {
     callback();
   }
-}
-
-function ensureWaveStyle() {
-  if (waveStyle) return waveStyle;
-  if (typeof CSS === 'undefined' || typeof CSS.registerProperty !== 'function') return null;
-
-  waveStyle = document.createElement('style');
-  waveStyle.textContent =
-    '@property --typ-wave { syntax: "<number>"; inherits: true; initial-value: 0; }' +
-    '@property --typ-phase { syntax: "<number>"; inherits: false; initial-value: 0; }';
-  document.head.appendChild(waveStyle);
-  return waveStyle;
-}
-
-function createTraceEffect(root) {
-  const traces = Array.from(root.querySelectorAll('path[data-typ08-path]'));
-  const fills = Array.from(root.querySelectorAll('path[data-typ08-fill]'));
-  if (!traces.length && !fills.length) return null;
-
-  const originals = new Map();
-  const animations = new Set();
-  let played = false;
-
-  const snapshot = (el) => ({
-    dasharray: el.style.strokeDasharray,
-    dashoffset: el.style.strokeDashoffset,
-    opacity: el.style.opacity,
-    pathLength: el.getAttribute('pathLength')
-  });
-
-  [...traces, ...fills].forEach((el) => originals.set(el, snapshot(el)));
-
-  function restore() {
-    traces.forEach((el) => {
-      const original = originals.get(el);
-      if (!original) return;
-      el.style.strokeDasharray = original.dasharray;
-      el.style.strokeDashoffset = original.dashoffset;
-      el.style.opacity = original.opacity;
-      if (original.pathLength == null) el.removeAttribute('pathLength');
-      else el.setAttribute('pathLength', original.pathLength);
-    });
-    fills.forEach((el) => {
-      const original = originals.get(el);
-      if (!original) return;
-      el.style.opacity = original.opacity;
-    });
-  }
-
-  function prepare() {
-    traces.forEach((el) => {
-      if (typeof el.getTotalLength !== 'function') return;
-      el.setAttribute('pathLength', '1');
-      el.style.strokeDasharray = '1 1';
-      el.style.strokeDashoffset = '1';
-    });
-    fills.forEach((el) => {
-      el.style.opacity = '0';
-    });
-  }
-
-  function reset() {
-    cancelAll(animations);
-    played = false;
-    restore();
-  }
-
-  function play() {
-    reset();
-    if (reduceMotion() || !CAN_WAAPI) return;
-    prepare();
-
-    if (traces.length) {
-      const animation = new Animation(
-        new KeyframeEffect(
-          traces,
-          [
-            { strokeDashoffset: '1' },
-            { strokeDashoffset: '0' }
-          ],
-          { duration: tokens.trace, easing: tokens.out, fill: 'forwards' }
-        ),
-        document.timeline || undefined
-      );
-      start(animations, animation);
-    }
-
-    if (fills.length) {
-      const delay = Math.max(0, tokens.trace - tokens.disclosure);
-      const animation = new Animation(
-        new KeyframeEffect(
-          fills,
-          [
-            { opacity: '0' },
-            { opacity: '1' }
-          ],
-          { duration: tokens.disclosure, easing: tokens.out, delay, fill: 'forwards' }
-        ),
-        document.timeline || undefined
-      );
-      start(animations, animation);
-    }
-
-    played = true;
-  }
-
-  return makeController(root, animations, play, reset, null);
 }
 
 function createWordEffect(root) {
@@ -356,132 +232,6 @@ function createWordEffect(root) {
   return makeController(root, animations, play, reset, null);
 }
 
-function createVariableEffect(root) {
-  if (!supports('font-variation-settings', "'wght' 400")) return null;
-
-  const original = root.style.fontVariationSettings;
-  const animations = new Set();
-
-  function reset() {
-    cancelAll(animations);
-    root.style.fontVariationSettings = original;
-  }
-
-  function play() {
-    reset();
-    if (reduceMotion() || !CAN_WAAPI) return;
-
-    const animation = root.animate(
-      [
-        { fontVariationSettings: '"wght" 400' },
-        { fontVariationSettings: '"wght" 800', offset: 0.62 },
-        { fontVariationSettings: '"wght" 700' }
-      ],
-      { duration: tokens.feature, easing: tokens.balanced, fill: 'forwards' }
-    );
-    start(animations, animation);
-  }
-
-  return makeController(root, animations, play, reset, null);
-}
-
-function createWaveEffect(root) {
-  if (!root || !root.textContent.trim() || root.children.length !== 0) return null;
-
-  const originalHTML = root.innerHTML;
-  const animations = new Set();
-  let cleanup = null;
-
-  function restore() {
-    cancelAll(animations);
-    root.innerHTML = originalHTML;
-  }
-
-  function split() {
-    const text = root.textContent || '';
-    if (!text.trim()) return [];
-    const segmenter =
-      typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
-        ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
-        : null;
-    const parts = segmenter
-      ? Array.from(segmenter.segment(text), (entry) => entry.segment)
-      : Array.from(text);
-
-    root.textContent = '';
-
-    return parts.map((part, index) => {
-      const span = document.createElement('span');
-      span.className = 'typ15__char';
-      span.textContent = /\s/.test(part) ? '\u00A0' : part;
-      const phase = parts.length > 1 ? index / (parts.length - 1) : 0;
-      span.style.setProperty('--typ-phase', phase.toFixed(4));
-      span.style.display = 'inline-block';
-      // Enhanced wave: use sin-based transform with phase offset
-      span.style.transform =
-        'translateY(calc(var(--typ-amplitude, 8px) * sin(var(--typ-wave, 1) * var(--typ-phase, 0) * 2 * PI) * 0.25))';
-      root.appendChild(span);
-      return span;
-    });
-  }
-
-  function reset() {
-    if (cleanup) {
-      cleanup();
-      cleanup = null;
-    }
-    restore();
-  }
-
-  function play() {
-    reset();
-    if (reduceMotion() || !CAN_WAAPI) return;
-
-    const spans = split();
-    if (!spans.length) return;
-
-    const style = ensureWaveStyle();
-
-    if (style) {
-      // Use CSS @property driven animation for smooth wave
-      const animation = root.animate(
-        [
-          { '--typ-wave': '-1' },
-          { '--typ-wave': '1', offset: 0.45 },
-          { '--typ-wave': '0' }
-        ],
-        { duration: tokens.wave, easing: tokens.glide, fill: 'forwards' }
-      );
-      start(animations, animation);
-      return;
-    }
-
-    // Enhanced JavaScript fallback with natural sine wave motion
-    spans.forEach((span, index) => {
-      const phase = spans.length > 1 ? Math.sin((index / (spans.length - 1)) * Math.PI * 2) : 0;
-      const distance = phase * 8; // 8px amplitude
-      const animation = span.animate(
-        [
-          { transform: `translateY(${distance}px)` },
-          { transform: 'translateY(0)' }
-        ],
-        {
-          duration: tokens.wave,
-          easing: tokens.glide,
-          delay: -(index * 12),
-          fill: 'both'
-        }
-      );
-      start(animations, animation);
-    });
-  }
-
-  return makeController(root, animations, play, reset, () => {
-    if (waveStyle && waveStyle.parentNode) waveStyle.parentNode.removeChild(waveStyle);
-    waveStyle = null;
-  });
-}
-
 function createCursorEffect(root) {
   if (!root || !root.textContent.trim() || root.children.length !== 0) return null;
   if (!isBrowser) return null;
@@ -522,8 +272,6 @@ function createCursorEffect(root) {
       active = null;
     }
   };
-
-  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
   const setActive = (item) => {
     if (!item) {
@@ -698,75 +446,11 @@ function createCursorEffect(root) {
   });
 }
 
-function createImageFillEffect(root) {
-  const image = root.querySelector('img[data-typ18-image]');
-  const url = root.dataset.typ18Image || (image ? image.getAttribute('src') : null);
-  if (!url) return null;
-  if (!supports('background-clip', 'text') && !supports('-webkit-background-clip', 'text')) {
-    return null;
-  }
-
-  const originalColor = root.style.color;
-  const originalBackground = root.style.backgroundImage;
-  const animations = new Set();
-  let cleaned = false;
-
-  const preload = new Image();
-
-  preload.onload = () => {
-    if (cleaned) return;
-    const resolved = new URL(url, document.baseURI).href;
-    root.style.setProperty(
-      '--typ-fill-image',
-      `linear-gradient(rgba(11, 10, 17, 0.58), rgba(11, 10, 17, 0.58)), url("${resolved}")`
-    );
-    root.classList.add('is-filled');
-  };
-
-  preload.onerror = () => {
-    if (cleaned) return;
-    root.classList.remove('is-filled');
-    root.style.removeProperty('--typ-fill-image');
-  };
-
-  preload.src = url;
-
-  function reset() {
-    cancelAll(animations);
-    cleaned = true;
-    root.classList.remove('is-filled');
-    root.style.removeProperty('--typ-fill-image');
-    root.style.color = originalColor;
-    root.style.backgroundImage = originalBackground;
-  }
-
-  return makeController(root, animations, () => {}, reset, null);
-}
-
 function onReduceChange() {
   if (!REDUCE || !REDUCE.matches) return;
   controllers.forEach((controller) => {
     controller.cancel();
     controller.reset();
-  });
-}
-
-function onPauseClick(event) {
-  const button = event.currentTarget;
-  const next = button.getAttribute('aria-pressed') !== 'true';
-  setPaused(next);
-  button.setAttribute('aria-pressed', String(next));
-  button.textContent = next ? 'Play motion' : 'Pause motion';
-}
-
-function initPauseButtons() {
-  document.querySelectorAll('[data-typ-pause]').forEach((button) => {
-    if (button.dataset.typPauseBound === 'true') return;
-    button.dataset.typPauseBound = 'true';
-    button.setAttribute('aria-pressed', 'false');
-    const handler = (event) => onPauseClick(event);
-    button.addEventListener('click', handler);
-    pauseHandlers.add({ el: button, handler });
   });
 }
 
@@ -783,23 +467,8 @@ export function init(scope = document) {
 
   const root = scope && scope.querySelectorAll ? scope : document;
 
-  root.querySelectorAll('[data-typ08]').forEach((el) => {
-    const effect = createTraceEffect(el);
-    if (effect) controllers.add(effect);
-  });
-
   root.querySelectorAll('[data-typ13]').forEach((el) => {
     const effect = createWordEffect(el);
-    if (effect) controllers.add(effect);
-  });
-
-  root.querySelectorAll('[data-typ09]').forEach((el) => {
-    const effect = createVariableEffect(el);
-    if (effect) controllers.add(effect);
-  });
-
-  root.querySelectorAll('[data-typ15]').forEach((el) => {
-    const effect = createWaveEffect(el);
     if (effect) controllers.add(effect);
   });
 
@@ -808,18 +477,11 @@ export function init(scope = document) {
     if (effect) controllers.add(effect);
   });
 
-  root.querySelectorAll('[data-typ18]').forEach((el) => {
-    const effect = createImageFillEffect(el);
-    if (effect) controllers.add(effect);
-  });
-
-  initPauseButtons();
-
   if (REDUCE) {
     REDUCE.addEventListener('change', onReduceChange);
   }
 
-  root.querySelectorAll('[data-typ13], [data-typ08], [data-typ09], [data-typ15]').forEach((el) => {
+  root.querySelectorAll('[data-typ13]').forEach((el) => {
     const controller = Array.from(controllers).find((item) => item.el === el);
     if (!controller) return;
     observeReveal(el, () => controller.play());
@@ -827,7 +489,7 @@ export function init(scope = document) {
 
   controllers.forEach((controller) => {
     if (
-      controller.el.matches('[data-typ17], [data-typ18]') &&
+      controller.el.matches('[data-typ17]') &&
       !reduceMotion()
     ) {
       controller.play();
@@ -842,8 +504,6 @@ export function dispose() {
   controllers.clear();
   if (revealObserver) revealObserver.disconnect();
   if (REDUCE) REDUCE.removeEventListener('change', onReduceChange);
-  pauseHandlers.forEach(({ el, handler }) => el.removeEventListener('click', handler));
-  pauseHandlers.clear();
   initialized = false;
 }
 

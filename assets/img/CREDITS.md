@@ -18,11 +18,4 @@ All photographs are free to use under the [Unsplash License](https://unsplash.co
 
 ## Gemstone renders (original)
 
-`gem-spin.webp`, `gem-a.webp`, `gem-b.webp` and `gem-c.webp` are original renders made for Lumina in Blender 4.5 LTS (Cycles, transparent film). The procedural 8-fold brilliant-cut mesh, gold transmission material, five-light rig and camera are defined in `assets/gem/make_gemstone.py`; the saved scene is `assets/gem/gemstone.blend`.
-
-Rebuild the web assets from the render frames:
-
-```sh
-blender -b --factory-startup --python assets/gem/make_gemstone.py -- spin /tmp/gem-frames 30 480 560 32
-python3 assets/gem/pack_assets.py /tmp/gem-frames assets/img
-```
+`gem-spin.webp`, `gem-a.webp`, `gem-b.webp` and `gem-c.webp` are original renders made for Lumina in Blender 4.5 LTS (Cycles, transparent film).

@@ -38,41 +38,19 @@
     };
   }
 
-  function fitCanvas(canvas, logicalW, logicalH, maxDpr) {
-    var rect = canvas.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-    var w = Math.max(2, Math.round(rect.width * dpr));
-    var h = Math.max(2, Math.round(rect.height * dpr));
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    var ctx = canvas.getContext('2d');
-    ctx.setTransform(w / logicalW, 0, 0, h / logicalH, 0, 0);
-    return ctx;
-  }
-
   /* ======================================================================
      1 · LUMINA CONSOLE
      ====================================================================== */
-  var CONSOLE_SLIDES = [
-    { eyebrow: 'REINVENTING MOTION', title: 'Light as an interface', text: 'A real-time console that turns live data into glowing, legible motion — built for products that need to feel alive.', hex: 0 },
-    { eyebrow: 'REINVENTING DEPTH', title: 'One engine, every screen', text: 'Particles, ribbon light and data layers rendered on a single clock at 60fps — with a crafted static frame for every fallback.', hex: 2 },
-    { eyebrow: 'REINVENTING TYPE', title: 'Stories that stay in motion', text: 'Kinetic text, live numbers and soft light working together so every insight lands exactly when it should.', hex: 3 }
-  ];
+  var CONSOLE_SLIDE_COUNT = 3;
   var CONSOLE_MS = 2800; // 3 states × 2.8s = 8.4s loop
 
   var HEX_SHAPE = '<polygon class="hx-shape" points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5"/>';
-  var HEX_ICONS = [
-    '<path d="M23 40V30M29 40V24M35 40V27M41 40V21"/>', // bars
-    '<path d="M24 22h16M24 42h16M26 22c0 7 6 8 6 10s-6 3-6 10M38 22c0 7-6 8-6 10s6 3 6 10"/>', // hourglass
-    '<path d="M32 23l10 5.5v11L32 45l-10-5.5v-11z"/><circle cx="32" cy="29" r="1.7"/><circle cx="26.5" cy="37" r="1.7"/><circle cx="37.5" cy="37" r="1.7"/><path d="M32 30.7v4.2M28 36.2l2.7 1.1M36 36.2l-2.7 1.1"/>', // nodes
-    '<path d="M23 25h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 5v-5h-4a2 2 0 0 1-2-2V27a2 2 0 0 1 2-2z"/><path d="M27 31h10M27 35h6"/>', // chat
-    '<path d="M21 33h5l3-8 5 15 4-9h5"/>' // pulse
-  ];
   var HEXES = [
-    { x: 13, y: 37, s: 0.92, icon: 0 },
-    { x: 23, y: 73, s: 1.0, icon: 1 },
-    { x: 49, y: 12, s: 0.84, icon: 2 },
-    { x: 85, y: 34, s: 0.96, icon: 3 },
-    { x: 79, y: 77, s: 0.88, icon: 4 }
+    { x: 13, y: 37, s: 0.92 },
+    { x: 23, y: 73, s: 1.0 },
+    { x: 49, y: 12, s: 0.84 },
+    { x: 85, y: 34, s: 0.96 },
+    { x: 79, y: 77, s: 0.88 }
   ];
 
   function initConsole() {
@@ -80,16 +58,7 @@
     if (!stage) return;
     var canvas = stage.querySelector('[data-console-canvas]');
     var card = stage; // the panel itself takes the hover tilt
-    var copy = stage.querySelector('.lh-copy');
     var hexWrap = stage.querySelector('.lh-hexes');
-    var els = {
-      eyebrow: stage.querySelector('[data-console-eyebrow]'),
-      title: stage.querySelector('[data-console-title]'),
-      text: stage.querySelector('[data-console-text]'),
-      index: stage.querySelector('[data-console-index]'),
-      tag: stage.querySelector('[data-console-tag]')
-    };
-    var dots = Array.prototype.slice.call(stage.querySelectorAll('[data-console-dot]'));
     var sweep = stage.querySelector('.lh-card__sweep');
     var flare = (stage.closest('.lh-stage') || stage).querySelector('.lh-stage__flare');
     if (!canvas || !hexWrap) return;
@@ -608,44 +577,18 @@
 
     // ---- state ----------------------------------------------------------
     var slide = 0, elapsed = 0, last = 0, raf = 0, visible = false, boost = 0;
-    var slideYaw = 0, swapTimer = 0;
+    var slideYaw = 0;
     var camX = 0, camY = 0, tCamX = 0, tCamY = 0;
     var slowAcc = 0, slowN = 0; // adaptive-quality frame-time sampler
     var hitDirty = true, hitRect = null; // cached canvas rect for pointer hit-tests
 
-    function applyCopy(i) {
-      var sl = CONSOLE_SLIDES[i];
-      if (els.eyebrow) els.eyebrow.textContent = sl.eyebrow;
-      if (els.title) els.title.textContent = sl.title;
-      if (els.text) els.text.textContent = sl.text;
-      if (els.index) els.index.textContent = '0' + (i + 1);
-      if (els.tag) els.tag.textContent = 'Live orbital field · 0' + (i + 1);
-    }
-
-    function paintDots(i) {
-      for (var d = 0; d < dots.length; d++) {
-        var on = d === i;
-        dots[d].classList.toggle('is-active', on);
-        dots[d].setAttribute('aria-selected', String(on));
-        dots[d].tabIndex = on ? 0 : -1;
-        dots[d].style.setProperty('--lh-p', on ? '0' : '0');
-      }
-    }
-
     function setSlide(i, instant) {
-      i = ((i % CONSOLE_SLIDES.length) + CONSOLE_SLIDES.length) % CONSOLE_SLIDES.length;
+      i = ((i % CONSOLE_SLIDE_COUNT) + CONSOLE_SLIDE_COUNT) % CONSOLE_SLIDE_COUNT;
       if (i === slide && !instant) return;
       slide = i;
       boost = 1;
-      paintDots(i);
-      if (instant || reduce.matches) {
-        window.clearTimeout(swapTimer);
-        if (copy) copy.classList.remove('is-swapping');
-        applyCopy(i);
-        return;
-      }
-      window.clearTimeout(swapTimer);
-      if (copy) copy.classList.add('is-swapping');
+      if (instant || reduce.matches) return;
+
       if (sweep) {
         sweep.classList.remove('is-live');
         void sweep.offsetWidth; // restart the sweep even mid-animation
@@ -656,10 +599,6 @@
         void flare.offsetWidth;
         flare.classList.add('is-live');
       }
-      swapTimer = window.setTimeout(function () {
-        applyCopy(i);
-        if (copy) copy.classList.remove('is-swapping');
-      }, 230);
     }
 
     function draw() { drawGlobe(elapsed, slide, boost, camX, camY); }
@@ -737,10 +676,8 @@
       camX += (tCamX - camX) * Math.min(1, dt * 5.5);
       camY += (tCamY - camY) * Math.min(1, dt * 5.5);
 
-      var want = Math.floor(elapsed / (CONSOLE_MS / 1000)) % CONSOLE_SLIDES.length;
+      var want = Math.floor(elapsed / (CONSOLE_MS / 1000)) % CONSOLE_SLIDE_COUNT;
       if (want !== slide) setSlide(want, false);
-      // active-dot progress ring
-      if (dots[slide]) dots[slide].style.setProperty('--lh-p', ((elapsed % (CONSOLE_MS / 1000)) / (CONSOLE_MS / 1000)).toFixed(3));
 
       // Frame guard: on slow devices step render quality down instead of
       // stuttering (smaller backing store, then a thinned particle shell).
@@ -783,35 +720,6 @@
       raf = 0;
       last = 0;
     }
-
-    function goTo(idx) {
-      elapsed = idx * (CONSOLE_MS / 1000) + 0.02;
-      spin.yaw += idx * 1.5 - slideYaw; // jump the visible yaw like before
-      slideYaw = idx * 1.5;
-      setSlide(idx, false);
-      if (dots[idx]) dots[idx].style.setProperty('--lh-p', '0.01');
-      draw();
-      if (!raf) start();
-    }
-
-    dots.forEach(function (dot, i) {
-      dot.addEventListener('click', function () {
-        var idx = parseInt(dot.getAttribute('data-console-dot'), 10);
-        if (isNaN(idx)) idx = i;
-        goTo(idx);
-      });
-      dot.addEventListener('keydown', function (ev) {
-        var n = slide;
-        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') n = (slide + 1) % dots.length;
-        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') n = (slide - 1 + dots.length) % dots.length;
-        else if (ev.key === 'Home') n = 0;
-        else if (ev.key === 'End') n = dots.length - 1;
-        else return;
-        ev.preventDefault();
-        goTo(n);
-        dots[n].focus();
-      });
-    });
 
     // Pointer parallax + gentle card tilt (fine pointers only).
     var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -997,7 +905,6 @@
         slideYaw = 0; elapsed = 0.4; boost = 0;
         setSlide(0, true);
         if (card) card.style.transform = '';
-        dots.forEach(function (d) { d.style.setProperty('--lh-p', '0'); });
         draw();
       } else {
         spin.yawVel = SPIN_IDLE;
@@ -1012,10 +919,8 @@
       resizeRaf = window.requestAnimationFrame(function () { resizeRaf = 0; resize(); });
     }, { passive: true });
 
-    // Initial paint: copy, hexes, dots and the first static frame are valid in
+    // Initial paint: hexes and the first static frame are valid in
     // both motion modes even before the rAF loop ticks.
-    paintDots(0);
-    applyCopy(0);
     resize();
     if (reduce.matches) {
       elapsed = 0.4;
@@ -1129,23 +1034,6 @@
       var x = cx - total / 2;
       g.fillStyle = color;
       for (var b = 0; b < txt.length; b++) { g.fillText(txt[b], x, y); x += ws[b] + spacing; }
-      g.restore();
-    }
-
-    function drawFloor(g, gridA) {
-      g.save();
-      g.strokeStyle = 'rgba(255,214,90,0.09)';
-      g.lineWidth = 1;
-      g.globalAlpha = gridA;
-      for (var i = 1; i <= 10; i++) {
-        var yy = 600 + i * i * 3.1;
-        if (yy > 905) break;
-        g.beginPath(); g.moveTo(0, yy); g.lineTo(1600, yy); g.stroke();
-      }
-      for (var v = -10; v <= 10; v++) {
-        var xt = 800 + v * 38;
-        g.beginPath(); g.moveTo(xt, 600); g.lineTo(800 + (xt - 800) * 4.4, 900); g.stroke();
-      }
       g.restore();
     }
 

@@ -702,29 +702,10 @@ a {
   opacity: 1;
 }
 
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--line-strong);
-}
-
-.btn-outline:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
 .btn-sm {
   min-height: 42px;
   padding: 10px 22px;
   font-size: 0.85rem;
-}
-
-.btn-arrow {
-  transition: transform 300ms var(--ease);
-}
-
-.btn:hover .btn-arrow {
-  transform: translateY(3px);
 }
 
 .link-arrow {
@@ -753,221 +734,6 @@ a {
 
 .link-arrow:hover span {
   transform: translateX(6px);
-}
-
-/* ----------------------------------------------------------------
-   Hero
------------------------------------------------------------------- */
-.hero {
-  position: relative;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  padding: 116px 0 76px;
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(255, 210, 60, 0.1), transparent 60%),
-    radial-gradient(circle 30% at 18% 85%, rgba(255, 255, 255, 0.035), transparent 45%);
-}
-
-.parallax-layer {
-  position: absolute;
-  inset: -20% 0;
-  pointer-events: none;
-  will-change: transform;
-}
-
-.layer-deep {
-  background: radial-gradient(circle 38% at 72% 30%, rgba(255, 210, 60, 0.09), transparent 70%);
-}
-
-.layer-mid {
-  background: radial-gradient(circle 26% at 24% 64%, rgba(255, 210, 60, 0.06), transparent 70%);
-}
-
-.layer-shallow {
-  background: radial-gradient(circle 20% at 55% 80%, rgba(255, 255, 255, 0.05), transparent 70%);
-}
-
-.hero-3d {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 78% 78% at 62% 48%, #000 30%, rgba(0, 0, 0, 0.72) 58%, transparent 86%);
-  mask-image: radial-gradient(ellipse 78% 78% at 62% 48%, #000 30%, rgba(0, 0, 0, 0.72) 58%, transparent 86%);
-}
-
-/* Static faceted fallback when WebGL is unavailable (JS adds .is-fallback). */
-.hero-3d.is-fallback::before {
-  content: "";
-  position: absolute;
-  right: 4%;
-  top: 50%;
-  width: clamp(200px, 25vw, 390px);
-  aspect-ratio: 1;
-  transform: translateY(-50%) rotate(18deg);
-  clip-path: polygon(50% 0%, 93% 25%, 100% 68%, 68% 100%, 22% 92%, 0% 54%, 12% 16%);
-  background:
-    linear-gradient(135deg, rgba(255, 210, 60, 0.34), transparent 45%),
-    linear-gradient(310deg, rgba(255, 154, 60, 0.24), rgba(20, 15, 8, 0.8));
-  border: 1px solid rgba(255, 210, 60, 0.4);
-  filter: drop-shadow(0 0 70px rgba(255, 180, 50, 0.35));
-}
-
-.hero-3d canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-3d {
-    display: none;
-  }
-}
-
-.hero-content {
-  position: relative;
-  z-index: 10;
-  text-align: center;
-  transform-origin: 50% 24%;
-  will-change: transform, opacity;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font: 500 0.7rem var(--font-mono);
-  letter-spacing: 0.22em;
-  color: var(--accent);
-  padding: 9px 18px;
-  border: 1px solid rgba(255, 210, 60, 0.28);
-  border-radius: 999px;
-  background: rgba(255, 210, 60, 0.05);
-  margin-bottom: 24px;
-  min-width: 190px;
-  justify-content: center;
-}
-
-.hero-title {
-  font-size: clamp(3rem, 8.7vw, 7.8rem);
-  line-height: 0.93;
-  letter-spacing: -0.028em;
-  font-weight: 560;
-  font-variation-settings: "wght" 600;
-  font-optical-sizing: auto;
-  margin-bottom: 24px;
-  will-change: transform;
-}
-
-.kinetic-line {
-  display: block;
-  overflow: hidden;
-  padding: 0.06em 0.04em;
-  margin: -0.06em -0.04em;
-}
-
-.kw-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
-}
-
-.kw-char {
-  display: inline-block;
-  /* Natural state is fully revealed; WAAPI fill:'backwards' owns the entry. */
-  transform: none;
-  will-change: transform, opacity;
-}
-
-.kinetic-word-accent .kw-char {
-  color: var(--accent);
-}
-
-.hero-lead {
-  font-size: clamp(1.02rem, 1.3vw, 1.22rem);
-  font-weight: 300;
-  line-height: 1.65;
-  color: var(--dim);
-  max-width: 620px;
-  margin: 0 auto 30px;
-  text-wrap: balance;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-bottom: 40px;
-}
-
-.hero-meta {
-  display: flex;
-  justify-content: center;
-  gap: clamp(28px, 5vw, 64px);
-  list-style: none;
-  font: 500 0.68rem var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--dim-2);
-}
-
-.hero-meta li {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: center;
-}
-
-.hero-meta strong {
-  font: 560 1.6rem var(--font-display);
-  letter-spacing: -0.02em;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-scroll-indicator {
-  position: absolute;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  font: 500 0.65rem var(--font-mono);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--dim-2);
-}
-
-@media (max-height: 960px) {
-  .hero-scroll-indicator {
-    display: none;
-  }
-}
-
-.scroll-arrow {
-  width: 18px;
-  height: 18px;
-  animation: scroll-bounce 2.4s var(--ease-snap) infinite;
-}
-
-@keyframes scroll-bounce {
-  0%, 100% { transform: translateY(0); opacity: 0.5; }
-  50% { transform: translateY(8px); opacity: 1; }
 }
 
 /* ----------------------------------------------------------------
@@ -1123,12 +889,6 @@ a {
   backface-visibility: hidden;
 }
 
-/* Backgrounds live in motion-graphics.css alongside each artwork layer. */
-.wi-helios { background-color: #150e07; }
-.wi-vantage { background-color: #11121c; }
-.wi-aurora { background-color: #071017; }
-.wi-mono { background-color: #0f1013; }
-
 .work-card:hover .work-image {
   transform: scale(1.05);
 }
@@ -1180,12 +940,6 @@ a {
   margin-bottom: 6px !important;
   transform: translateY(14px);
   transition: transform 550ms var(--ease);
-}
-
-.work-card:hover .work-overlay .work-tags,
-.work-card:focus-within .work-overlay .work-tags {
-  transform: translateY(0);
-  transition: transform 300ms var(--ease);
 }
 
 .work-card:hover .work-overlay,
@@ -1523,7 +1277,6 @@ a {
    Quotes — night stage for the big quote
 ------------------------------------------------------------------ */
 .section-quotes {
-  padding-top: 0;
   background:
     radial-gradient(ellipse 46% 70% at 90% 36%, rgba(255, 186, 48, 0.12), transparent 66%),
     radial-gradient(ellipse 48% 50% at 2% 6%, rgba(123, 108, 255, 0.15), transparent 68%),
@@ -1552,7 +1305,6 @@ a {
 .quote.is-active {
   position: relative;
   opacity: 1;
-  transform: none;
   pointer-events: auto;
 }
 
@@ -2509,33 +2261,6 @@ body.menu-open {
     aspect-ratio: 4 / 3;
   }
 
-  .hero {
-    padding: 120px 0 72px;
-  }
-
-  /* Compact three-across stats row: keeps the whole hero above the fold on phones
-     instead of stacking three tall cells. */
-  .hero-meta {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: center;
-    gap: 14px 16px;
-  }
-
-  .hero-meta li {
-    gap: 4px;
-  }
-
-  .hero-meta strong {
-    font-size: 1.45rem;
-  }
-
-  .hero-meta li span {
-    font-size: clamp(0.5rem, 2.35vw, 0.6rem);
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-  }
-
   .cap-row {
     grid-template-columns: 44px 1fr 40px;
   }
@@ -2607,13 +2332,9 @@ body.menu-open {
   }
 
   [data-animate],
-  .kinetic-line,
-  .kw-mask,
-  .kw-char,
   .step,
   .quote,
   .marquee-track,
-  .scroll-arrow,
   .status-dot,
   .orb {
     animation: none !important;
@@ -2621,10 +2342,6 @@ body.menu-open {
 
   [data-animate] {
     opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .kw-char {
     transform: none !important;
   }
 

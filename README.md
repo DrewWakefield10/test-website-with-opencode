@@ -16,13 +16,9 @@ Built with plain HTML, CSS and JavaScript — no build step, no framework.
 
 ```
 index.html          Single-page site (markup, meta, JSON-LD)
-css/                Layered stylesheets (base, hero, landing, motion, premium, polish)
-js/                 Behaviour modules (main, effects, experience, typography, polish, premium UI)
+css/                Layered stylesheets (base, hero, landing, motion, polish)
+js/                 Behaviour modules (main, effects, experience, typography, polish)
 assets/             Social/OG images, icons, photography and generated gem assets
-images/             Reference screenshots
-TASKS.md            Task log
-DECISIONS.md        Design/engineering decisions
-progress.txt        Workflow progress log
 ```
 
 ## Run locally
