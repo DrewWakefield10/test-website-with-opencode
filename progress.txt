@@ -1,0 +1,23 @@
+2026-12-31T11:10:04+00:00 T1 add Audit site and references; define resort layout and integration points
+2026-12-31T11:10:04+00:00 T2 add Build hotel page shell, loading and fallback, booking and info UI
+2026-12-31T11:10:04+00:00 T3 add Build procedural 3D resort: exterior, lobby, pool, restaurant, spa, gym, rooms
+2026-12-31T11:10:04+00:00 T4 add Implement navigation, collision, stairs, doors, lift, hotspots, tour, minimap, quality presets
+2026-12-31T11:10:04+00:00 T5 add Add homepage entry section and wire reservation flow
+2026-12-31T11:10:04+00:00 T6 add Build, lint and browser-test desktop and mobile; verify performance and docs
+2026-12-31T11:10:04+00:00 T1 start 
+2026-12-31T11:23:38+00:00 T1 done Audit complete; layout, data, textures, materials, props, architecture, shell and exterior built
+2026-12-31T11:23:38+00:00 T2 start 
+2027-01-01T07:46:45+00:00 T2 decide Booking defaults to honest concept mode; optional BOOKING_ENDPOINT POST and BOOKING_EMAIL mailto need no code changes
+2027-01-01T07:46:45+00:00 T2 done hotel.html shell, loader, entry, lite fallback, hotspot drawers, info content and booking UI verified; static tests pass
+2027-01-01T07:46:45+00:00 T3 start 
+2027-01-01T07:46:45+00:00 T3 decide World is procedural with an optional GLTFLoader pipeline via CUSTOM_GLBS and window.__aurelia.loadGLB; no GLB files shipped
+2027-01-01T07:46:46+00:00 T3 done Procedural exterior, lobby, library, pool, restaurant, spa, gym, stairs/lift, corridor and 10 rooms; batched to ~625 draw calls
+2027-01-01T07:46:46+00:00 T4 start 
+2027-01-01T07:46:46+00:00 T4 decide Exiting the tour enters free explore; low quality disables backdrop-filter over the WebGL canvas to cut compositor cost
+2027-01-01T07:46:46+00:00 T4 done Desktop E2E 86 checks pass: collision, stairs, lift, doors, hotspots, quick nav, tour, minimap, quality, pause, booking; tour exit enters explore
+2027-01-01T07:46:46+00:00 T5 start 
+2027-01-01T07:46:46+00:00 T5 decide Hotel integrated as standalone hotel.html plus homepage #hotel-experience section and footer link; no other studio sections changed
+2027-01-01T07:46:46+00:00 T5 done Homepage section and footer link verified desktop/mobile; concept booking validation, estimate, summary, copy/mailto pass
+2027-01-01T07:46:46+00:00 T6 start 
+2027-01-01T07:46:46+00:00 T6 note SwiftShader real-render is ~0.5-1 fps; E2E stubs renderer.render for logic checks and restores it for screenshots
+2027-01-01T07:46:46+00:00 T6 done Build, lint (0 problems), 21 static tests, 86 desktop + 37 tour/lite/home + 30 mobile Playwright checks pass; GLB loader tested; docs updated

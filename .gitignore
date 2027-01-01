@@ -1,6 +1,10 @@
 # Workflow lock file
 .workflow.lock
 
+# Dependencies / build metadata
+node_modules/
+js/.hotel-build.json
+
 # OS / editor noise
 .DS_Store
 Thumbs.db

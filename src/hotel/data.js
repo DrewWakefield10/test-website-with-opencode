@@ -1,0 +1,165 @@
+/* Aurelia Cove — concept catalogue and editorial copy.
+   Every figure, rate and opening time is illustrative: Aurelia Cove is a
+   fictional concept property built to demonstrate the 3D walkthrough. */
+
+export const BRAND = {
+  name: 'Aurelia Cove',
+  shortName: 'Aurelia',
+  tagline: 'A quiet cove, beautifully lived.',
+  location: 'Palawan, Philippines',
+  conceptNote:
+    'Aurelia Cove is a fictional concept resort created for this WebGL demonstration. Rooms, rates and opening hours are illustrative, not a real offer.',
+};
+
+export const ROOM_TYPES = {
+  standard: {
+    label: 'Standard',
+    name: 'Garden Standard',
+    size: 38,
+    occupancy: '2 adults · 1 child',
+    beds: 'King or twin',
+    view: 'Garden',
+    rate: 280,
+    blurb:
+      'A calm, light-filled room wrapped around a private garden terrace. Everything you need, nothing you do not.',
+    amenities: [
+      'Private planted terrace',
+      'Rain shower & woven bathrobes',
+      'King bed or twin beds',
+      'Rattan writing desk',
+      'Breakfast for two',
+      'Air conditioning & ceiling fan',
+    ],
+  },
+  deluxe: {
+    label: 'Deluxe',
+    name: 'Pool Deluxe',
+    size: 54,
+    occupancy: '3 adults · or 2 adults + 2 children',
+    beds: 'King + daybed',
+    view: 'Pool courtyard',
+    rate: 420,
+    blurb:
+      'More room to linger: a deeper terrace, a soaking tub and a daybed made for slow afternoons after the pool.',
+    amenities: [
+      'Full-width sliding glass wall',
+      'Freestanding soaking tub',
+      'Furnished terrace daybed',
+      'Nespresso & tea ritual',
+      'Evening turndown',
+      'Breakfast for two',
+    ],
+  },
+  suite: {
+    label: 'Suite',
+    name: 'Cove Suite',
+    size: 96,
+    occupancy: '4 adults',
+    beds: 'King + sofa bed',
+    view: 'Cove & garden',
+    rate: 780,
+    blurb:
+      'A residence-sized retreat with a separate living room, outdoor daybed and a dedicated host on call.',
+    amenities: [
+      'Separate living room',
+      'Outdoor daybed & dining terrace',
+      'Soaking tub and rain shower',
+      'Dedicated cove host',
+      'Daily minibar & fruit',
+      'Airport transfer included',
+    ],
+  },
+};
+
+export const ROOMS = [
+  {
+    id: 'deluxe-304', number: '304', name: 'Deluxe Garden 304', type: 'deluxe', floor: 1,
+    rect: { x1: -30, x2: -21.4, z1: -28, z2: -22.4 },
+    door: { x: -21.4, z: -25.7, axis: 'z', hinge: -1, swing: -1 },
+    entry: { x: -22.1, z: -25.7 },
+    hotspot: { x: -25.4, z: -25.2, y: 1.3 },
+    dest: { x: -22.5, z: -26.9, look: [-26.0, 1.2, -24.95] },
+    facts: { size: 54, view: 'West garden & sunset', bed: 'King + daybed' },
+  },
+  {
+    id: 'suite-aurelia', number: '402', name: 'Suite Aurelia', type: 'suite', floor: 1,
+    rect: { x1: -30, x2: -21.4, z1: -22.4, z2: -17.2 },
+    door: { x: -21.4, z: -20.2, axis: 'z', hinge: -1, swing: -1 },
+    entry: { x: -22.1, z: -20.2 },
+    hotspot: { x: -25.4, z: -19.8, y: 1.35 },
+    dest: { x: -22.5, z: -18.35, look: [-26.6, 1.15, -20.9] },
+    facts: { size: 86, view: 'Sunset garden & outdoor daybed', bed: 'King + daybed' },
+  },
+  {
+    id: 'deluxe-303', number: '303', name: 'Deluxe Pool 303', type: 'deluxe', floor: 1,
+    rect: { x1: -19.2, x2: -12.4, z1: -28, z2: -22 },
+    door: { x: -16.9, z: -28, axis: 'x', hinge: -1, swing: 1 },
+    entry: { x: -16.9, z: -28.8 },
+    hotspot: { x: -17.2, z: -24.8, y: 1.3 },
+    dest: { x: -14.25, z: -26.55, look: [-18.6, 1.15, -24.1] },
+    facts: { size: 54, view: 'Pool courtyard', bed: 'King + daybed' },
+  },
+  {
+    id: 'standard-201', number: '201', name: 'Garden Standard 201', type: 'standard', floor: 1,
+    rect: { x1: -12.4, x2: -3.4, z1: -28, z2: -22 },
+    door: { x: -7.9, z: -28, axis: 'x', hinge: -1, swing: 1 },
+    entry: { x: -7.9, z: -28.8 },
+    hotspot: { x: -8.2, z: -24.8, y: 1.3 },
+    dest: { x: -5.9, z: -26.45, look: [-9.9, 1.12, -23.9] },
+    facts: { size: 38, view: 'Garden', bed: 'King or twin' },
+  },
+  {
+    id: 'standard-202', number: '202', name: 'Garden Standard 202', type: 'standard', floor: 1,
+    rect: { x1: -3.4, x2: 5.6, z1: -28, z2: -22 },
+    door: { x: 1.1, z: -28, axis: 'x', hinge: -1, swing: 1 },
+    entry: { x: 1.1, z: -28.8 },
+    hotspot: { x: 0.8, z: -24.8, y: 1.3 },
+    dest: { x: 3.1, z: -26.45, look: [-1.3, 1.12, -23.9] },
+    facts: { size: 38, view: 'Garden', bed: 'King or twin' },
+  },
+  {
+    id: 'deluxe-302', number: '302', name: 'Deluxe Pool 302', type: 'deluxe', floor: 1,
+    rect: { x1: 5.6, x2: 14.6, z1: -28, z2: -22 },
+    door: { x: 10.1, z: -28, axis: 'x', hinge: -1, swing: 1 },
+    entry: { x: 10.1, z: -28.8 },
+    hotspot: { x: 9.8, z: -24.8, y: 1.3 },
+    dest: { x: 12.25, z: -26.55, look: [7.9, 1.15, -24.1] },
+    facts: { size: 54, view: 'Pool courtyard', bed: 'King + daybed' },
+  },
+  {
+    id: 'standard-203', number: '203', name: 'Garden Standard 203', type: 'standard', floor: 1,
+    rect: { x1: 14.6, x2: 23.6, z1: -28, z2: -22 },
+    door: { x: 19.1, z: -28, axis: 'x', hinge: -1, swing: 1 },
+    entry: { x: 19.1, z: -28.8 },
+    hotspot: { x: 18.8, z: -24.8, y: 1.3 },
+    dest: { x: 21.05, z: -26.45, look: [16.7, 1.12, -23.9] },
+    facts: { size: 38, view: 'Garden', bed: 'King or twin' },
+  },
+  {
+    id: 'deluxe-301', number: '301', name: 'Deluxe Pool 301', type: 'deluxe', floor: 1,
+    rect: { x1: 17.2, x2: 27.5, z1: -22, z2: -13 },
+    door: { x: 27.5, z: -17.5, axis: 'z', hinge: -1, swing: -1 },
+    entry: { x: 28.2, z: -17.5 },
+    hotspot: { x: 22.6, z: -17.6, y: 1.3 },
+    dest: { x: 26.0, z: -15.9, look: [21.0, 1.15, -18.6] },
+    facts: { size: 54, view: 'Pool courtyard', bed: 'King + daybed' },
+  },
+  {
+    id: 'standard-204', number: '204', name: 'Garden Standard 204', type: 'standard', floor: 1,
+    rect: { x1: 17.2, x2: 27.5, z1: -13, z2: -5 },
+    door: { x: 27.5, z: -9.2, axis: 'z', hinge: -1, swing: -1 },
+    entry: { x: 28.2, z: -9.2 },
+    hotspot: { x: 22.6, z: -9.1, y: 1.3 },
+    dest: { x: 26.0, z: -7.25, look: [21.2, 1.12, -9.9] },
+    facts: { size: 38, view: 'Garden', bed: 'King or twin' },
+  },
+  {
+    id: 'suite-azure', number: '401', name: 'Suite Azure', type: 'suite', floor: 1,
+    rect: { x1: 17.2, x2: 27.5, z1: -5, z2: 9.5 },
+    door: { x: 27.5, z: 1.8, axis: 'z', hinge: -1, swing: -1 },
+    entry: { x: 28.2, z: 1.8 },
+    hotspot: { x: 22.8, z: 1.6, y: 1.35 },
+    dest: { x: 25.4, z: 4.2, look: [20.3, 1.15, -0.4] },
+    facts: { size: 149, view: 'Signature corner · pool & sunset', bed: 'King + living room' },
+  },
+];

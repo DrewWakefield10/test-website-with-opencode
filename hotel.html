@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aurelia Cove — Interactive 3D Hotel Walkthrough | Lumina</title>
+  <meta name="description" content="Step inside Aurelia Cove, a fictional concept resort imagined and built in WebGL by Lumina. Explore the lobby, suites, pool and spa in first person, take a guided tour or request a concept stay." />
+  <meta name="theme-color" content="#0f241d" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Aurelia Cove — A quiet cove, beautifully lived." />
+  <meta property="og:description" content="A fictional concept resort, built as a first-person WebGL walkthrough by Lumina." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/hotel.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f241d'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23e9ba6d'/%3E%3Cpath d='M7 24c4-3 14-3 18 0' stroke='%23f6efe2' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body data-phase="boot" class="hv">
+
+  <canvas id="scene" aria-label="First-person 3D view of the Aurelia Cove concept resort"></canvas>
+
+  <div class="hv-bootonly">
+    <p>Loading Aurelia Cove…</p>
+    <p><a href="hotel.html?lite=1">Open the lightweight story</a></p>
+  </div>
+
+  <!-- Loader -->
+  <div id="loader" class="hv-loader" role="status" aria-live="polite">
+    <div class="hv-loader__inner">
+      <p class="hv-eyebrow hv-eyebrow--light">Aurelia Cove · Palawan, Philippines</p>
+      <p class="hv-loader__logo">Aurelia Cove</p>
+      <p class="hv-loader__sub">A fictional concept resort, built in WebGL by Lumina</p>
+      <div class="hv-loader__track"><span id="loader-bar"></span></div>
+      <div class="hv-loader__meta"><span id="loader-stage">Opening the doors</span><span id="loader-pct">0%</span></div>
+    </div>
+  </div>
+
+  <!-- Entry -->
+  <section id="entry" class="hv-entry" aria-label="Welcome to Aurelia Cove">
+    <div class="hv-entry__card">
+      <p class="hv-eyebrow">Palawan, Philippines <span class="hv-pill hv-pill--concept">Concept property</span></p>
+      <h1 class="hv-entry__title">A quiet cove,<br /><em>beautifully lived.</em></h1>
+      <p class="hv-entry__text">A 38-key island retreat that exists only in code. Wander the lobby, slip into a suite, find your lounger by the pool — all in first person, right in your browser.</p>
+      <div class="hv-entry__actions">
+        <button type="button" class="hv-btn hv-btn--primary hv-btn--lg" id="btn-explore" data-action="explore">
+          Explore on foot
+          <svg class="hv-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="hv-btn hv-btn--glass hv-btn--lg" data-action="intro">
+          <svg class="hv-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          Play cinematic intro
+        </button>
+        <button type="button" class="hv-btn hv-btn--text" data-action="tour">Or take the guided tour instead</button>
+      </div>
+      <ul class="hv-entry__meta">
+        <li class="hv-for-desktop"><strong>WASD</strong> walk</li>
+        <li class="hv-for-desktop"><strong>Mouse</strong> look</li>
+        <li class="hv-for-desktop"><strong>Shift</strong> stroll faster</li>
+        <li class="hv-for-desktop"><strong>E</strong> interact</li>
+        <li class="hv-for-desktop"><strong>N</strong> quick navigation</li>
+        <li class="hv-for-touch"><strong>Stick</strong> walk</li>
+        <li class="hv-for-touch"><strong>Drag</strong> look</li>
+        <li class="hv-for-touch"><strong>Tap</strong> markers &amp; buttons</li>
+      </ul>
+      <p class="hv-entry__note">Aurelia Cove is a fictional concept resort. Rooms, rates and opening hours are illustrative — no real reservation can be made.</p>
+    </div>
+    <div class="hv-entry__bottom">
+      <button type="button" class="hv-btn hv-btn--text" data-action="open-reserve">Request a stay · concept</button>
+      <a class="hv-entry__back" href="index.html">Lumina studio</a>
+      <a class="hv-entry__back" href="hotel.html?lite=1">Lite version</a>
+    </div>
+  </section>
+
+  <!-- Intro UI -->
+  <div id="intro-ui" class="hv-intro-ui">
+    <div class="hv-intro-ui__top">
+      <span class="hv-mark">Aurelia Cove</span>
+      <button type="button" class="hv-btn hv-btn--glass hv-btn--sm" id="btn-skip-intro" data-action="skip-intro">Skip intro</button>
+    </div>
+    <div class="hv-intro-ui__bottom">
+      <p class="hv-intro-ui__caption" id="intro-caption">Aurelia Cove · Palawan, Philippines</p>
+      <div class="hv-intro-ui__row">
+        <div class="hv-intro-ui__track"><span id="intro-bar-fill"></span></div>
+        <div class="hv-intro-ui__steps" id="intro-steps" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <header id="hud-top" class="hv-hud">
+    <div class="hv-hud__brand">
+      <a href="index.html" class="hv-hud__logo" aria-label="Aurelia Cove home">Aurelia Cove</a>
+      <span class="hv-pill hv-pill--concept">Concept</span>
+    </div>
+    <div class="hv-hud__actions">
+      <button type="button" class="hv-hud__btn" data-action="open-nav" aria-label="Quick navigation">
+        <svg class="hv-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        <span>Explore</span>
+      </button>
+      <button type="button" class="hv-hud__btn" data-action="open-reserve">
+        <svg class="hv-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+        <span>Reserve</span>
+      </button>
+      <button type="button" class="hv-hud__btn hv-hud__btn--icon" data-action="toggle-quality" aria-label="Render quality">
+        <svg class="hv-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+      <button type="button" class="hv-hud__btn hv-hud__btn--icon hv-for-desktop" data-action="pause" aria-label="Pause menu">
+        <svg class="hv-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14"/><path d="M15 5v14"/></svg>
+      </button>
+    </div>
+  </header>
+  <div id="quality-panel" class="hv-pop" role="group" aria-label="Render quality"></div>
+
+  <!-- Minimap -->
+  <aside class="hv-map" aria-label="Minimap">
+    <div class="hv-map__head"><span id="map-floor">Ground floor</span><span id="map-zone">Aurelia Cove</span></div>
+    <canvas id="minimap" width="400" height="370" aria-label="Map of Aurelia Cove with your position"></canvas>
+    <div class="hv-map__foot">
+      <span class="hv-for-desktop"><kbd>N</kbd> Destinations</span>
+      <span class="hv-for-touch">Tap Explore to jump anywhere</span>
+    </div>
+  </aside>
+
+  <!-- Hotspots, prompt, hints -->
+  <div id="hotspot-layer" class="hv-hotspots"></div>
+  <div id="prompt" class="hv-prompt" aria-live="polite"><span class="hv-key hv-for-desktop">E</span><span id="prompt-text">View</span></div>
+  <div id="hints" class="hv-hints" role="note">
+    <span class="hv-for-desktop"><kbd>WASD</kbd> walk <kbd>Shift</kbd> faster <kbd>E</kbd> interact <kbd>N</kbd> destinations <kbd>Esc</kbd> pause</span>
+    <span class="hv-for-touch">Left stick to walk · drag the view to look · tap markers &amp; buttons</span>
+  </div>
+  <button type="button" id="look-prompt" class="hv-look" aria-hidden="true">
+    <span class="hv-look__dot"></span>
+    <span class="hv-look__copy"><strong>Click to look around</strong><small>WASD to walk · Shift to move faster · E to interact · Esc to pause</small></span>
+  </button>
+  <div id="zone-toast" class="hv-zone-toast" aria-live="polite"></div>
+
+  <!-- Touch controls -->
+  <div id="touch-ui" class="hv-touch">
+    <div id="joy" class="hv-joy" aria-label="Movement joystick"><div class="hv-joy__ring"></div><div id="joy-stick" class="hv-joy__stick"></div></div>
+    <button type="button" id="btn-interact" class="hv-interact"><span class="hv-interact__key">E</span><span id="interact-label">Interact</span></button>
+  </div>
+
+  <!-- Drawer -->
+  <aside id="drawer" class="hv-drawer" hidden aria-label="Place details">
+    <div class="hv-drawer__scroll" id="drawer-body"></div>
+  </aside>
+
+  <!-- Quick navigation -->
+  <div id="nav" class="hv-panel" hidden role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <div class="hv-panel__sheet">
+      <header class="hv-panel__head">
+        <div>
+          <p class="hv-eyebrow">Go anywhere</p>
+          <h2 class="hv-panel__title">Quick navigation</h2>
+        </div>
+        <button type="button" class="hv-x" data-nav-close data-action="close-nav" aria-label="Close navigation">
+          <svg class="hv-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="hv-panel__body" id="nav-list"></div>
+      <footer class="hv-panel__foot">
+        <p>Every destination is a short cut across the property. Aurelia Cove is a fictional concept resort.</p>
+        <button type="button" class="hv-btn hv-btn--primary" data-book="">Request a stay</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause" class="hv-overlay hv-pause" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="hv-pause__card">
+      <p class="hv-eyebrow">Paused · Aurelia Cove</p>
+      <h2 id="pause-title" class="hv-modal__title">Take a breath.</h2>
+      <p class="hv-pause__text">The cove will wait. Pick up where you left off, let the guided tour show you around, or change how the walkthrough renders.</p>
+      <div class="hv-pause__actions">
+        <button type="button" class="hv-btn hv-btn--primary hv-btn--lg" id="btn-resume" data-action="resume">Resume exploring</button>
+        <button type="button" class="hv-btn hv-btn--ghost hv-btn--lg" data-action="tour">Guided tour</button>
+      </div>
+      <div class="hv-pause__quality">
+        <p class="hv-eyebrow">Render quality</p>
+        <div class="hv-seg" role="group" aria-label="Render quality">
+          <button type="button" data-quality="auto">Auto</button>
+          <button type="button" data-quality="low">Low</button>
+          <button type="button" data-quality="medium">Medium</button>
+          <button type="button" data-quality="high">High</button>
+        </div>
+      </div>
+      <div class="hv-pause__links">
+        <button type="button" class="hv-btn hv-btn--text" data-action="open-nav">Quick navigation</button>
+        <button type="button" class="hv-btn hv-btn--text" data-action="open-reserve">Request a stay</button>
+        <button type="button" class="hv-btn hv-btn--text" data-action="entry">Back to start</button>
+        <a class="hv-btn hv-btn--text" href="index.html">Lumina studio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guided tour bar -->
+  <section id="tour-bar" class="hv-tour" aria-label="Guided tour">
+    <div class="hv-tour__card">
+      <div class="hv-tour__copy">
+        <p class="hv-eyebrow" id="tour-kicker"></p>
+        <h2 class="hv-tour__title" id="tour-title"></h2>
+        <p class="hv-tour__body" id="tour-body"></p>
+      </div>
+      <div class="hv-tour__controls">
+        <div class="hv-tour__dots" id="tour-dots"></div>
+        <div class="hv-tour__buttons">
+          <button type="button" class="hv-tour__btn" data-action="tour-prev" aria-label="Previous chapter">
+            <svg class="hv-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-8 7 8 7"/></svg>
+          </button>
+          <button type="button" class="hv-tour__btn hv-tour__btn--main" id="tour-play" data-action="tour-play" aria-label="Pause tour">
+            <svg class="hv-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14"/><path d="M15 5v14"/></svg>
+          </button>
+          <button type="button" class="hv-tour__btn" data-action="tour-next" aria-label="Next chapter">
+            <svg class="hv-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l8 7-8 7"/></svg>
+          </button>
+        </div>
+        <div class="hv-tour__meta">
+          <span id="tour-count">01 / 07</span>
+          <button type="button" class="hv-btn hv-btn--text" id="tour-exit" data-action="tour-exit">Exit tour</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lite / fallback story -->
+  <main id="lite" class="hv-lite"></main>
+
+  <!-- Booking modal -->
+  <div id="booking" class="hv-modal" hidden role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="hv-modal__dialog">
+      <div id="booking-body" class="hv-modal__body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hv-toast" role="status" aria-live="polite"></div>
+  <div id="curtain" class="hv-curtain" aria-hidden="true"><span id="curtain-label"></span></div>
+
+  <noscript>
+    <div class="hv-noscript">
+      <p class="hv-eyebrow">Aurelia Cove · Palawan, Philippines</p>
+      <h1>A quiet cove, beautifully lived.</h1>
+      <p>The interactive walkthrough needs JavaScript and WebGL 2. You can read the lightweight story of the concept resort instead.</p>
+      <p><a class="hv-btn hv-btn--primary" href="hotel.html?lite=1">View the story version</a></p>
+      <p><a href="index.html">Back to Lumina</a></p>
+    </div>
+  </noscript>
+
+  <script src="js/hotel.js" defer></script>
+</body>
+</html>

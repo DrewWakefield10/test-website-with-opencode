@@ -54,6 +54,7 @@
   <link rel="stylesheet" href="css/motion-graphics.css" />
   <link rel="stylesheet" href="css/landing.css" />
   <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/hotel-entry.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0a11'/%3E%3Crect x='11' y='11' width='10' height='10' rx='1.5' transform='rotate(45 16 16)' fill='%23ffd23c'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -775,6 +776,76 @@
         </span>
       </a>
     </section>
+
+    <!-- ================================================================
+         Lumina Labs · Aurelia Cove — interactive 3D hotel walkthrough
+         Opens the standalone first-person WebGL experience in hotel.html.
+         ================================================================ -->
+    <section class="lx-hotel" id="hotel-experience" aria-labelledby="hotel-entry-title">
+      <div class="container">
+        <header class="lx-hotel__head">
+          <div>
+            <p class="lx-eyebrow">Lumina Labs · Interactive WebGL</p>
+            <h2 class="lx-hotel__title" id="hotel-entry-title">Step inside <em>Aurelia Cove.</em></h2>
+          </div>
+          <p class="lx-hotel__lead">We designed and built a fictional island resort you can walk through in your browser — <strong>first-person controls, real-time light</strong>, ten rooms and five places to lose an afternoon. It is a concept, not a booking site.</p>
+        </header>
+
+        <div class="lx-hotel__grid">
+          <a class="lx-hotel__stage" href="hotel.html" aria-label="Launch the Aurelia Cove 3D walkthrough">
+            <img src="assets/hotel/aerial.webp" alt="Aerial view of the Aurelia Cove concept resort: terracotta roofs, a central pool and a palm-lined cove." width="1600" height="900" loading="lazy" decoding="async" />
+            <span class="lx-hotel__badge"><i aria-hidden="true"></i>WebGL2 · First person</span>
+            <span class="lx-hotel__play">
+              <span class="lx-hotel__play-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z" /></svg>
+              </span>
+              <span class="lx-hotel__play-copy">
+                <strong>Launch the walkthrough</strong>
+                <small>Cinematic intro, guided tour or explore on foot — desktop &amp; mobile</small>
+              </span>
+            </span>
+          </a>
+
+          <div class="lx-hotel__side">
+            <div class="lx-hotel__thumbs">
+              <a class="lx-hotel__thumb" href="hotel.html#explore" aria-label="Explore the lobby of Aurelia Cove in 3D">
+                <img src="assets/hotel/lobby.webp" alt="The lobby of Aurelia Cove with woven pendant lights and a view through to the pool." width="1600" height="900" loading="lazy" decoding="async" />
+                <figcaption>Lobby<strong>The arrival</strong></figcaption>
+              </a>
+              <a class="lx-hotel__thumb" href="hotel.html#explore" aria-label="Explore Suite Azure at Aurelia Cove in 3D">
+                <img src="assets/hotel/suite.webp" alt="Suite Azure: a linen-dressed bed beside a sliding glass wall opening to the garden." width="1600" height="900" loading="lazy" decoding="async" />
+                <figcaption>Suite Azure<strong>149 m² corner</strong></figcaption>
+              </a>
+              <a class="lx-hotel__thumb" href="hotel.html#explore" aria-label="Explore the Cove Pool at Aurelia Cove in 3D">
+                <img src="assets/hotel/pool.webp" alt="The Cove Pool with sun loungers, parasols and tropical planting." width="1600" height="900" loading="lazy" decoding="async" />
+                <figcaption>Cove Pool<strong>15 metre pool</strong></figcaption>
+              </a>
+            </div>
+
+            <ul class="lx-hotel__facts" role="list">
+              <li><strong>Walk it</strong><span>WASD + mouse or touch joystick</span></li>
+              <li><strong>38 keys</strong><span>10 rooms modelled, 5 venues</span></li>
+              <li><strong>Get around</strong><span>Guided tour, lift &amp; quick nav</span></li>
+              <li><strong>Concept booking</strong><span>No real reservation is sent</span></li>
+            </ul>
+
+            <div class="lx-hotel__actions">
+              <a class="lx-hotel__btn lx-hotel__btn--sun" href="hotel.html">
+                Explore the hotel
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+              </a>
+              <a class="lx-hotel__btn lx-hotel__btn--ghost" href="hotel.html#tour">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" /></svg>
+                Watch the guided tour
+              </a>
+              <a class="lx-hotel__lite" href="hotel.html?lite=1">Lite story version</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="lx-hotel__note"><strong>Aurelia Cove is a fictional concept resort</strong> created by Lumina as a WebGL demonstration. Rooms, rates and opening hours are illustrative, and the request form is a concept flow that does not send a real reservation.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -800,6 +871,7 @@
           <a href="#reel">Reel</a>
           <a href="#work">Work</a>
           <a href="#notes">Field Notes</a>
+          <a href="hotel.html">Virtual tour</a>
         </div>
         <div class="footer-col">
           <h4 data-text-anim="typed">Studio</h4>

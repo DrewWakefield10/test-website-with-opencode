@@ -1,0 +1,20 @@
+{
+  "name": "lumina-studio-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lumina studio website with the Aurelia Cove interactive 3D hotel walkthrough.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "node tests/static.test.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10"
+  }
+}
