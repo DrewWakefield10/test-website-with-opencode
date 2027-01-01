@@ -201,7 +201,7 @@ export function buildGym(ctx) {
   for (let i = 0; i < 4; i++) cyl(0.04, 0.032, 0.085, mat('ceramic'), 12.62 + (i % 2) * 0.14, 0.97, -22.45 + Math.floor(i / 2) * 0.14, { parent: g, seg: 10, cast: false });
   ctx.addCollider(0, { x1: 12.48, x2: 13.74, z1: -22.86, z2: -22.2, tag: 'water' });
   potPlant(g, 2.75, 0.006, -22.85, { kind: 'monstera', scale: 1.15, pot: 'stone', potR: 0.34, potH: 0.52 });
-  potPlant(g, 8.0, 0.006, -22.5, { kind: 'fern', scale: 0.9, pot: 'ceramicDark', potR: 0.26, potH: 0.4 });
+  potPlant(g, 8.0, 0.006, -22.75, { kind: 'fern', scale: 0.9, pot: 'ceramicDark', potR: 0.26, potH: 0.4 });
   ctx.addCollider(0, { x1: 2.4, x2: 3.1, z1: -23.2, z2: -22.5, tag: 'planter' });
 
   ctx.light('gym', { x: 5.2, y: 2.5, z: -26.6, color: 0xfff0dc, intensity: 18, distance: 12 });

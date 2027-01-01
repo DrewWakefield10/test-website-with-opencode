@@ -82,6 +82,7 @@ export function contactShadow(parent, w, d, x, y, z, opacity = 0.6, ry = 0) {
   const material = mat('contactShadow');
   const m = planeXZ(w, d, material, x, y + 0.012, z, { parent, receive: false, ry });
   m.renderOrder = 1;
+  m.userData.contactShadow = true;
   if (opacity !== 1) {
     m.material = material.clone();
     m.material.opacity = opacity;

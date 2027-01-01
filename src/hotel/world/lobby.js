@@ -128,8 +128,8 @@ export function buildLobby(ctx) {
 
   /* Guest amenities: planters, lanterns and a luggage bench */
   for (const [x, z, kind, sc, pot, h] of [
-    [-28.9, -8.8, 'tallPalm', 1.15, 'stone', 0.66], [-28.9, 12.8, 'monstera', 1.35, 'stone', 0.62],
-    [-16.85, 12.6, 'tallPalm', 1.05, 'terracotta', 0.6], [-16.9, -8.9, 'banana', 1.1, 'stone', 0.6],
+    [-28.85, -8.8, 'tallPalm', 1.05, 'stone', 0.66], [-28.85, 12.8, 'monstera', 1.35, 'stone', 0.62],
+    [-17.2, 12.6, 'tallPalm', 1.0, 'terracotta', 0.6], [-17.2, -8.9, 'banana', 1.05, 'stone', 0.6],
     [-28.95, 7.6, 'fern', 1.1, 'ceramicDark', 0.5], [-18.7, 9.2, 'flower', 1.0, 'stone', 0.5],
   ]) {
     potPlant(g, x, 0, z, { kind, scale: sc, pot, potR: 0.36, potH: h });

@@ -177,9 +177,12 @@ export async function buildWorld({ renderer, qualityKey, quality, onProgress }) 
   const doors = [];
   const doorGroups = [];
 
-  function leafPart(axis, leaf, u, v, h, material, uc, yc, vc = 0, opts = {}) {
-    if (axis === 'x') return box(u, h, v, material, uc, yc, vc, { parent: leaf, ...opts });
-    return box(v, h, u, material, vc, yc, uc, { parent: leaf, ...opts });
+  /* A leaf part is laid out in door space: `width` runs along the opening,
+     `height` is vertical, `thick` is across the wall. Door axes swap the
+     width/thickness onto world x/z while keeping the same local leaf frame. */
+  function leafPart(axis, leaf, width, height, thick, material, uc, yc, vc = 0, opts = {}) {
+    if (axis === 'x') return box(width, height, thick, material, uc, yc, vc, { parent: leaf, ...opts });
+    return box(thick, height, width, material, vc, yc, uc, { parent: leaf, ...opts });
   }
 
   function buildLeaf(spec, axis, w, h, hinge, swing, leafIndex = 0) {
@@ -340,14 +343,52 @@ export async function buildWorld({ renderer, qualityKey, quality, onProgress }) 
   }
 
   /* ------------------------------- Quality ------------------------------- */
+  /* Fast (low) quality also strips the cost that matters most on integrated
+     GPUs: local point lights, blended contact-shadow decals, clearcoat
+     physical shaders and far backdrop palms. High/medium get them all back. */
+  const qualityState = { fast: false };
+  const contactShadowMeshes = [];
+  const physicalSwaps = [];
+  const lowPhysical = new Map();
+  scene.traverse((o) => {
+    if (!o.isMesh) return;
+    if (o.userData.contactShadow) contactShadowMeshes.push(o);
+    if (!Array.isArray(o.material) && o.material && o.material.isMeshPhysicalMaterial) {
+      physicalSwaps.push({ mesh: o, original: o.material });
+    }
+  });
+  function fastPhysical(m) {
+    let out = lowPhysical.get(m.uuid);
+    if (!out) {
+      out = new THREE.MeshStandardMaterial({
+        name: m.name,
+        color: m.color ? m.color.clone() : new THREE.Color(0xffffff),
+        roughness: m.roughness,
+        metalness: m.metalness,
+        map: m.map,
+        normalMap: m.normalMap,
+        normalScale: m.normalScale ? m.normalScale.clone() : undefined,
+        transparent: m.transparent,
+        opacity: m.opacity,
+        side: m.side,
+        depthWrite: m.depthWrite,
+        envMapIntensity: m.envMapIntensity,
+        alphaTest: m.alphaTest,
+      });
+      lowPhysical.set(m.uuid, out);
+    }
+    return out;
+  }
   function applyQuality(key, q) {
     const isAuto = key === 'auto';
+    const fast = key === 'low' || q.fast === true;
+    qualityState.fast = fast;
     let ratio = 1;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (isAuto) ratio = Math.min(dpr, 1.5);
     else if (q.pixelRatio === 'auto') ratio = Math.min(dpr, 1.5);
     else ratio = Math.min(dpr, 1) * q.pixelRatio;
-    renderer.setPixelRatio(Math.max(0.65, ratio));
+    renderer.setPixelRatio(Math.max(fast ? 0.5 : 0.65, ratio));
     renderer.toneMappingExposure = q.exposure ?? 1;
     const wantShadows = q.shadows === 'auto' ? true : !!q.shadows;
     if (renderer.shadowMap.enabled !== wantShadows) {
@@ -359,6 +400,18 @@ export async function buildWorld({ renderer, qualityKey, quality, onProgress }) 
     if (sun.shadow.mapSize.x !== size) {
       sun.shadow.mapSize.set(size, size);
       if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
+    }
+    /* Point lights are warm accents in every room; 24 of them force every
+       lit pixel through a long light loop. Fast mode replaces them with a
+       slightly stronger sky fill and lets emissive shades carry the glow. */
+    for (let i = 0; i < lights.length; i++) lights[i].light.visible = !fast;
+    hemi.intensity = fast ? 1.08 : 0.8;
+    /* Blended ground-contact decals are ~120 extra draw calls; skip on fast. */
+    for (let i = 0; i < contactShadowMeshes.length; i++) contactShadowMeshes[i].visible = !fast;
+    /* Swap clearcoat glass/water to plain standard materials on fast. */
+    for (let i = 0; i < physicalSwaps.length; i++) {
+      const rec = physicalSwaps[i];
+      rec.mesh.material = fast ? fastPhysical(rec.original) : rec.original;
     }
     // Low detail drops far background palms (the non-LOD backdrop instances).
     const lowDetail = q.detail === 'low';
@@ -497,6 +550,7 @@ export async function buildWorld({ renderer, qualityKey, quality, onProgress }) 
   const world = {
     scene, camera, renderer, zones, colliders, doors, lights, sun, hemi,
     ctx, viewState,
+    isFast: () => qualityState.fast,
     setView, collides, update, applyQuality, applySize,
     setQuality(key, q) { applyQuality(key, q); },
     setLiftForced(floor, forced) { for (const d of doors) if (d.kind === 'lift' && d.floor === floor) d.forced = forced; },

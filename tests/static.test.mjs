@@ -88,6 +88,41 @@ test('catalog: facilities, destinations, tours and quality presets are wired', (
   for (const q of Object.values(QUALITY_PRESETS)) assert.ok(q.label && 'shadows' in q && 'pixelRatio' in q);
 });
 
+test('fast quality preserves high/medium visuals and strips low-end costs', () => {
+  const low = QUALITY_PRESETS.low;
+  assert.equal(low.fast, true);
+  assert.equal(low.shadows, false);
+  assert.ok(low.pixelRatio > 0.4 && low.pixelRatio <= 0.65, 'low quality renders at a reduced pixel ratio');
+  assert.ok(!QUALITY_PRESETS.medium.fast && !QUALITY_PRESETS.high.fast);
+  return (async () => {
+    const app = await read('src/hotel/app.js');
+    assert.ok(app.includes('antialias: !initialQuality.fast'), 'fast quality starts without MSAA');
+    assert.ok(app.includes('1000 / 30'), 'fast mode caps rendering cadence at 30 fps');
+    assert.ok(app.includes('minimap') || app.includes('drawMinimap'));
+    const world = await read('src/hotel/world/index.js');
+    assert.ok(world.includes('lights[i].light.visible = !fast'), 'fast mode disables local point lights');
+    assert.ok(world.includes('contactShadowMeshes[i].visible = !fast'), 'fast mode hides contact-shadow decals');
+    assert.ok(world.includes('fastPhysical'), 'fast mode swaps clearcoat glass/water to standard materials');
+    assert.ok(world.includes('bgGroup.visible = !lowDetail'), 'low detail hides far backdrop palms');
+  })();
+});
+
+test('foliage and door geometry fixes remain in place', async () => {
+  const world = await read('src/hotel/world/index.js');
+  assert.ok(world.includes('box(width, height, thick, material, uc, yc, vc'), 'x-axis door leaves keep height vertical');
+  assert.ok(world.includes('box(thick, height, width, material, vc, yc, uc'), 'z-axis door leaves keep height vertical');
+  assert.ok(!world.includes('box(u, h, v, material, uc, yc, vc'), 'flat horizontal door leaf regression removed');
+  const geo = await read('src/hotel/foliagegeo.js');
+  assert.ok(geo.includes('export function bladeGeometry'), 'curved blade helper shared by palms and pots');
+  assert.ok(geo.includes('positions.push(x, y, t)'), 'blades grow outward from their base');
+  const outdoor = await read('src/hotel/outdoor.js');
+  assert.ok(outdoor.includes("from './foliagegeo.js'"), 'palms use curved blade geometry');
+  assert.ok(outdoor.includes('frondLen') && outdoor.includes('0.32 * H'), 'frond length scales with palm height');
+  const props = await read('src/hotel/props.js');
+  assert.ok(props.includes("from './foliagegeo.js'"), 'potted plants use curved blade geometry');
+  assert.ok(props.includes('stem(p, 0, 0.025, ey, ez') && props.includes('stem(p, 0, 0.02 + (i % 2) * 0.03, ey, ez'), 'potted stems terminate at leaf bases');
+});
+
 test('every hotspot points at real copy, on the right floor, and within reach of a walkable spot', () => {
   const all = [...HOTSPOTS, ...ROOMS.map(roomHotspot)];
   assert.equal(new Set(all.map((h) => h.id)).size, all.length, 'hotspot ids are unique');

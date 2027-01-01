@@ -136,7 +136,7 @@ export function buildSpa(ctx) {
   wallSconce(g, -6.2, 1.95, z1 + 0.25, 0, { scale: 1.0 });
 
   /* Plants by the entrance and in corners */
-  for (const [x, z, kind, sc, pot] of [[-14.1, -22.75, 'tallPalm', 0.95, 'stone'], [-0.2, -31.05, 'monstera', 1.1, 'terracotta'], [-0.15, -22.85, 'fern', 1.05, 'stone'], [-9.35, -31.25, 'flower', 1.0, 'ceramicDark']]) {
+  for (const [x, z, kind, sc, pot] of [[-14.1, -22.9, 'tallPalm', 0.92, 'stone'], [-0.2, -31.05, 'monstera', 1.08, 'terracotta'], [-0.15, -22.85, 'fern', 1.0, 'stone'], [-9.35, -31.22, 'flower', 0.95, 'ceramicDark']]) {
     potPlant(g, x, 0.01, z, { kind, scale: sc, pot, potR: 0.32, potH: 0.5 });
     ctx.addCollider(0, { x1: x - 0.3, x2: x + 0.3, z1: z - 0.3, z2: z + 0.3, tag: 'planter' });
   }

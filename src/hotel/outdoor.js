@@ -1,16 +1,16 @@
 import * as THREE from 'three';
 import { mat, foliageMat } from './materials.js';
 import { box, cyl, contactShadow, group, sphere } from './primitives.js';
+import { bladeGeometry } from './foliagegeo.js';
 
 /* Poolside and garden furniture, plus the LOD palm system. Palms are the most
    repeated object in the scene, so each detail level draws its crown of
    fronds as one InstancedMesh and the whole tree switches detail by distance. */
 
-const FROND_GEO = (() => {
-  const g = new THREE.PlaneGeometry(1, 1);
-  g.translate(0, 0.5, 0);
-  return g;
-})();
+/* One curved blade per frond: base at the crown, arching up then drooping.
+   Its width stays horizontal (X) so the crown reads as a fountain of fronds
+   instead of a fan of vertical blades. */
+const FROND_GEO = bladeGeometry({ arch: 0.55, droop: 0.78, fold: 0.14, rows: 5 });
 
 const frondMat = foliageMat('leafPalm');
 const palmTrunkMat = foliageMat('palmTrunk');
@@ -141,7 +141,7 @@ export function barStool(parent, x, z, y = 0, ry = 0) {
 
 /* ------------------------------- LOD palms ------------------------------- */
 
-function crownLevel(fronds, length, width, radius, droopBase) {
+function crownLevel(fronds, length, width, pitchBase) {
   const g = new THREE.Group();
   const inst = new THREE.InstancedMesh(FROND_GEO, frondMat, fronds);
   const m = new THREE.Matrix4();
@@ -151,11 +151,12 @@ function crownLevel(fronds, length, width, radius, droopBase) {
   const scl = new THREE.Vector3();
   for (let i = 0; i < fronds; i++) {
     const a = (i / fronds) * Math.PI * 2 + (i % 2) * 0.17;
-    const droop = droopBase + (i % 3) * 0.14;
-    e.set(0, a, -(Math.PI / 2 + droop), 'YXZ');
+    const pitch = pitchBase + ((i % 3) - 1) * 0.10;
+    e.set(pitch, a, 0, 'YXZ');
     q.setFromEuler(e);
-    pos.set(0, 0.04 * (i % 2), 0);
-    scl.set(width, length * (0.86 + (i % 4) * 0.06), 1);
+    pos.set(0, 0.03 * (i % 2), 0);
+    const L = length * (0.86 + (i % 4) * 0.06);
+    scl.set(width * (0.92 + (i % 3) * 0.05), L, L);
     m.compose(pos, q, scl);
     inst.setMatrixAt(i, m);
   }
@@ -174,7 +175,12 @@ export function palmTree(parent, x, z, opts = {}) {
   const lodObj = new THREE.LOD();
   lodObj.position.set(x, y, z);
 
-  const makeLevel = (fronds, len, width, droop, trunkSeg) => {
+  /* Frond span follows the palm's height so short courtyard palms do not
+     throw roof-sized crowns into nearby walls, eaves and balconies. */
+  const frondLen = opts.frondLen ?? THREE.MathUtils.clamp(0.32 * H, 1.75, 3.4);
+  const wScale = Math.max(0.78, frondLen / 2.8);
+
+  const makeLevel = (fronds, len, width, pitch, trunkSeg) => {
     const g = new THREE.Group();
     const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.13 * scale, 0.27 * scale, H, trunkSeg, 3), palmTrunkMat);
     trunk.position.set(-leanX * H * 0.5, H / 2, -leanZ * H * 0.5);
@@ -183,7 +189,7 @@ export function palmTree(parent, x, z, opts = {}) {
     trunk.castShadow = true;
     trunk.receiveShadow = true;
     g.add(trunk);
-    const c = crownLevel(fronds, len * scale, width * scale, 0, droop);
+    const c = crownLevel(fronds, len, width, pitch);
     c.position.set(-leanX * H, H - 0.05, -leanZ * H);
     c.rotation.y = variant * 0.7;
     g.add(c);
@@ -199,9 +205,9 @@ export function palmTree(parent, x, z, opts = {}) {
     return g;
   };
 
-  const high = makeLevel(crown, 4.3, 1.35, 0.22, 8);
-  const mid = makeLevel(Math.max(7, crown - 4), 4.25, 1.55, 0.28, 6);
-  const low = makeLevel(Math.max(5, Math.floor(crown / 2)), 4.1, 1.9, 0.34, 5);
+  const high = makeLevel(crown, frondLen, 1.15 * wScale, 0.04, 8);
+  const mid = makeLevel(Math.max(7, crown - 4), frondLen * 0.98, 1.38 * wScale, 0.09, 6);
+  const low = makeLevel(Math.max(5, Math.floor(crown / 2)), frondLen * 0.94, 1.7 * wScale, 0.14, 5);
   if (lod) {
     lodObj.addLevel(high, 0);
     lodObj.addLevel(mid, 36);

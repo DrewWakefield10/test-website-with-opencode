@@ -21,3 +21,6 @@
 2027-01-01T07:46:46+00:00 T6 start 
 2027-01-01T07:46:46+00:00 T6 note SwiftShader real-render is ~0.5-1 fps; E2E stubs renderer.render for logic checks and restores it for screenshots
 2027-01-01T07:46:46+00:00 T6 done Build, lint (0 problems), 21 static tests, 86 desktop + 37 tour/lite/home + 30 mobile Playwright checks pass; GLB loader tested; docs updated
+2027-01-01T08:35:19+00:00 T7 start Follow-up feedback: low-quality lag, door leaf geometry, tree/potted foliage clipping and alignment
+2027-01-01T08:35:19+00:00 T7 note Low mode now renders 0 point lights vs 24 (26 total visible lights -> 2), 0 contact-shadow decals vs 121, 0 physical materials vs 27, 600x375 vs 800x500 at 1000x625 DPR1, no MSAA on low start, 30fps cap and 0.43s minimap cadence; stats verified via browser diagnostics
+2027-01-01T08:35:19+00:00 T7 done Door leaf layout fixed and verified visually upright/open; curved blade foliage aligned to stems/trunks and courtyard palms shortened/leaned clear of roofs/eaves; quality toggles restore lights/decals/materials; build, lint (0 problems), 23 static tests, 86 desktop + 37 tour/lite/home + 30 mobile checks pass; docs updated

@@ -20,7 +20,7 @@ const FLOOR_LABEL = { 0: 'Ground floor', 1: 'Upper gallery', stairs: 'Staircase'
 const DEFAULT_POSE = { x: -23.8, z: 8.6, floor: 0, look: [-19.6, 1.6, -4.2] };
 
 const state = {
-  phase: 'boot', qualityKey: 'auto', touch: false, reduced: false,
+  phase: 'boot', qualityKey: 'auto', touch: false, reduced: false, fastMode: false, lastRenderAt: 0,
   world: null, camera: null, renderer: null, controls: null, booking: null,
   elapsed: 0, lastTime: 0, raf: 0,
   activeHotspot: null, drawerHotspot: null, navOpen: false, lifting: false,
@@ -41,10 +41,15 @@ function resolveQuality(key) {
     const mem = navigator.deviceMemory || 8;
     const cores = navigator.hardwareConcurrency || 8;
     if (state.touch) { out.pixelRatio = 1.0; out.shadows = true; out.shadowSize = 1024; out.detail = 'low'; }
+    else if (mem <= 2 || cores <= 2) { out.pixelRatio = 0.65; out.shadows = false; out.shadowSize = 512; out.detail = 'low'; out.exposure = 1.04; out.fast = true; }
     else if (mem <= 4 || cores <= 4) { out.pixelRatio = 1.0; out.shadows = true; out.shadowSize = 1024; out.detail = 'medium'; }
     else { out.pixelRatio = 'auto'; out.shadows = true; out.shadowSize = 2048; out.detail = 'high'; }
   }
   return out;
+}
+
+function isFastQuality(key) {
+  return key === 'low' || resolveQuality(key).fast === true;
 }
 
 function updateQualityButtons() {
@@ -58,7 +63,9 @@ function updateQualityButtons() {
 function setQuality(key, announce = true) {
   if (!QUALITY_PRESETS[key]) key = 'auto';
   state.qualityKey = key;
-  document.body.classList.toggle('hv-quality-low', key === 'low');
+  state.fastMode = isFastQuality(key);
+  state.lastRenderAt = 0;
+  document.body.classList.toggle('hv-quality-low', key === 'low' || state.fastMode);
   try { localStorage.setItem('aurelia-quality', key); } catch { /* ignore */ }
   if (state.world) state.world.setQuality(key, resolveQuality(key));
   updateQualityButtons();
@@ -148,7 +155,8 @@ async function init() {
   document.body.dataset.phase = 'loading';
   try { state.qualityKey = localStorage.getItem('aurelia-quality') || 'auto'; } catch { state.qualityKey = 'auto'; }
   if (!QUALITY_PRESETS[state.qualityKey]) state.qualityKey = 'auto';
-  document.body.classList.toggle('hv-quality-low', state.qualityKey === 'low');
+  state.fastMode = isFastQuality(state.qualityKey);
+  document.body.classList.toggle('hv-quality-low', state.qualityKey === 'low' || state.fastMode);
   state.booking = createBooking({ onChange: onBookingToggle, toast: showToast });
   updateQualityButtons();
   bindGlobalUI();
@@ -170,7 +178,8 @@ async function init() {
 async function start3D() {
   setLoader(0.03, 'Opening the doors');
   const canvas = $('#scene');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', alpha: false, stencil: false });
+  const initialQuality = resolveQuality(state.qualityKey);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !initialQuality.fast, powerPreference: 'high-performance', alpha: false, stencil: false });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
@@ -180,7 +189,7 @@ async function start3D() {
 
   const qKey = state.qualityKey;
   const world = await buildWorld({
-    renderer, qualityKey: qKey, quality: resolveQuality(qKey),
+    renderer, qualityKey: qKey, quality: initialQuality,
     onProgress: (p, label) => setLoader(p, label),
   });
   state.world = world;
@@ -234,6 +243,12 @@ async function start3D() {
 function startLoop() {
   const loop = (now) => {
     state.raf = requestAnimationFrame(loop);
+    /* Fast mode renders at 30 fps: on integrated GPUs the saved frames cost
+       far less than running the full pipeline every 16 ms. */
+    if (state.fastMode) {
+      if (now - state.lastRenderAt < 1000 / 30 - 1) return;
+      state.lastRenderAt = now;
+    }
     const raw = (now - state.lastTime) / 1000;
     state.lastTime = now;
     const dt = Math.min(0.05, Math.max(0.001, raw || 0.016));
@@ -264,11 +279,12 @@ function step(dt, t) {
       if (!state.lifting && !state.drawerHotspot && !state.navOpen && !state.booking.isOpen) updateHotspots();
       else { hideHotspots(); hidePrompt(); }
       updateZoneToast();
-      if (t - state.lastMapT > 0.055) { state.lastMapT = t; drawMinimap(); }
+      const mapGap = state.fastMode ? 0.13 : 0.055;
+      if (t - state.lastMapT > mapGap) { state.lastMapT = t; drawMinimap(); }
     } else if (t - state.lastMapT > 0.15) { state.lastMapT = t; drawMinimap(); }
   } else if (phase === 'tour' || phase === 'intro') {
     world.update(dt, t, null);
-    if (t - state.lastMapT > 0.08) { state.lastMapT = t; drawMinimap(); }
+    if (t - state.lastMapT > (state.fastMode ? 0.18 : 0.08)) { state.lastMapT = t; drawMinimap(); }
   }
   state.renderer.render(world.scene, camera);
 }

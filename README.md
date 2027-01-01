@@ -69,6 +69,10 @@ demonstration — it is not a real hotel, and rooms, rates and opening hours are
   work without the 3D bundle.
 - **Deep links** — `#explore` skips the entry screen, `#tour` starts the guided tour,
   `#reserve` opens the concept request modal.
+- **Quality & slow devices** — Auto matches the device; Low is a fast path with a 0.6× render scale,
+  30 fps cap, fill lighting instead of local point lights, no contact-shadow decals, standard glass/
+  water materials and no far backdrop palms (it also starts without MSAA when selected on load).
+  Medium and High restore point lights, contact decals, clearcoat materials and shadows/detail.
 - **Assets & GLB pipeline** — all geometry and textures are generated procedurally in code (no
   external model downloads); only the concept photography in `assets/hotel/` is loaded. The
   walkthrough also bundles `GLTFLoader`: list optional glTF 2.0 / `.glb` props in `CUSTOM_GLBS`

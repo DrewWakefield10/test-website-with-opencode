@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mat, foliageMat } from './materials.js';
 import { box, planeXZ, planeY, cyl, sphere, contactShadow, group, GEO } from './primitives.js';
+import { bladeGeometry } from './foliagegeo.js';
 
 /* Furniture, lights and planting kits. Every maker builds around a local
    origin (floor level, centre of the footprint) so it can be dropped into a
@@ -259,54 +260,92 @@ export function potPlant(parent, x, y, z, opts = {}) {
     cyl(potR * 0.86, potR * 0.86, 0.03, mat('soil'), 0, potH - 0.02, 0, { parent: g, seg: 18, cast: false });
   }
   const top = noPot ? 0 : potH - 0.02;
-  const leaf = (name, w, h, px, py, pz, rx, ry, rz) => {
-    const m = planeY(w, h, foliageMat(name), px, py, pz, { parent: g, rx, ry, rz });
+
+  const BLADE = {
+    monstera: bladeGeometry({ arch: 0.38, droop: 0.62, fold: 0.12, rows: 3 }),
+    banana: bladeGeometry({ arch: 0.72, droop: 1.02, fold: 0.16, rows: 4 }),
+    palm: bladeGeometry({ arch: 0.55, droop: 0.82, fold: 0.16, rows: 4 }),
+    fern: bladeGeometry({ arch: 0.5, droop: 1.05, fold: 0.14, rows: 4 }),
+    flowerLeaf: bladeGeometry({ arch: 0.55, droop: 0.85, fold: 0.12, rows: 3 }),
+    bloom: bladeGeometry({ arch: 0.4, droop: 0.2, fold: 0.04, rows: 3 }),
+  };
+
+  /* Attach a curved leaf at its base. Local +Z points outward from the pot. */
+  const blade = (parent, matName, geo, w, l, y, z, rx = 0) => {
+    const m = new THREE.Mesh(BLADE[geo], foliageMat(matName));
+    m.position.set(0, y, z);
+    m.rotation.x = rx;
+    m.scale.set(w, l, l);
     m.castShadow = false;
+    m.receiveShadow = false;
+    parent.add(m);
     return m;
   };
+
+  /* Short stem from the soil to the leaf base, leaning outward in the YZ plane. */
+  const stem = (parent, y0, z0, y1, z1, r) => {
+    const dy = y1 - y0;
+    const dz = z1 - z0;
+    const len = Math.hypot(dy, dz);
+    cyl(r * 0.78, r, len, mat('hedge'), 0, (y0 + y1) / 2, (z0 + z1) / 2, {
+      parent, seg: 6, rx: Math.atan2(dz, dy), cast: false,
+    });
+  };
+
   if (kind === 'monstera') {
     for (let i = 0; i < 7; i++) {
       const a = (i / 7) * Math.PI * 2 + 0.3;
       const p = group(g, 0, top, 0, a);
-      const stem = cyl(0.016, 0.02, 0.65 + (i % 3) * 0.14, mat('hedge'), 0.12, 0.36 + (i % 3) * 0.07, 0, { parent: p, seg: 6, rz: -0.36, cast: false });
-      stem.castShadow = false;
-      const sz = 0.66 + (i % 3) * 0.12;
-      leaf('leafMonstera', sz, sz, 0.36, 0.72 + (i % 3) * 0.14, 0, -0.15, 0, -0.78 + (i % 2) * 0.08);
+      const ey = 0.43 + (i % 3) * 0.07;
+      const ez = 0.08 + (i % 3) * 0.025;
+      stem(p, 0, 0.025, ey, ez, 0.022);
+      const l = 0.36 + (i % 3) * 0.04;
+      blade(p, 'leafMonstera', 'monstera', 0.4 + (i % 3) * 0.04, l, ey, ez, -0.12);
     }
   } else if (kind === 'banana') {
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * Math.PI * 2 + 0.2;
       const p = group(g, 0, top, 0, a);
-      const side = i % 2 ? 1 : -1;
-      cyl(0.028, 0.04, 1.2 + (i % 2) * 0.35, mat('hedge'), 0, 0.6, 0, { parent: p, seg: 7, cast: false });
-      leaf('leafBanana', 0.62, 1.55 + (i % 3) * 0.2, side * 0.26, 1.28 + (i % 3) * 0.14, 0.05, 0.2, 0, -side * 0.28);
+      const ey = 0.66 + (i % 3) * 0.09;
+      const ez = 0.03 + (i % 3) * 0.02;
+      stem(p, 0, 0.02 + (i % 2) * 0.03, ey, ez, 0.042);
+      const l = 0.56 + (i % 3) * 0.06;
+      blade(p, 'leafBanana', 'banana', 0.38 + (i % 2) * 0.05, l, ey, ez, -0.08);
     }
   } else if (kind === 'palm') {
+    cyl(0.07, 0.1, 0.45, mat('teakDark', 1, 1), 0, 0.225, 0, { parent: g, seg: 8, cast: false });
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2;
       const p = group(g, 0, top, 0, a);
-      leaf('leafPalm', 0.72, 1.7 + (i % 2) * 0.25, 0.36, 0.85, 0, -0.1, 0, -0.82);
+      const l = 0.56 + (i % 2) * 0.08;
+      blade(p, 'leafPalm', 'palm', 0.45, l, 0.45, 0.03, -0.05);
     }
-    cyl(0.07, 0.1, 0.45, mat('teakDark', 1, 1), 0, 0.2, 0, { parent: g, seg: 8, cast: false });
   } else if (kind === 'fern') {
-    for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * Math.PI * 2 + 0.2;
-      leaf('leafFern', 0.85, 1.45, 0.22, 0.62, 0.08, -0.22, a, 0.08);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + 0.2;
+      const p = group(g, 0, top, 0, a);
+      const l = 0.42 + (i % 2) * 0.06;
+      blade(p, 'leafFern', 'fern', 0.46, l, 0, 0.02, -0.14);
     }
   } else if (kind === 'flower') {
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * Math.PI * 2 + 0.5;
       const p = group(g, 0, top, 0, a);
-      leaf('leafBanana', 0.52, 1.25, 0.2, 0.75, 0, 0.05, 0, -0.32);
-      leaf('leafFlower', 0.36, 0.72, 0.34, 1.12, 0.06, 0, 0, -0.18);
+      const ey = 0.62 + (i % 2) * 0.1;
+      const ez = 0.05 + (i % 2) * 0.03;
+      stem(p, 0, 0.025, ey, ez, 0.028);
+      blade(p, 'leafBanana', 'flowerLeaf', 0.3, 0.34, ey * 0.62, ez * 0.6, -0.1);
+      blade(p, 'leafFlower', 'bloom', 0.26, 0.34, ey, ez, -0.95);
     }
   } else if (kind === 'tallPalm') {
     // A taller interior palm for double-height corners
-    cyl(0.07, 0.11, 1.7, foliageMat('palmTrunk'), 0, top + 0.85, 0, { parent: g, seg: 8 });
+    const th = 1.15;
+    cyl(0.07, 0.11, th, foliageMat('palmTrunk'), 0, top + th / 2, 0, { parent: g, seg: 8, cast: false });
     for (let i = 0; i < 9; i++) {
       const a = (i / 9) * Math.PI * 2;
-      const p = group(g, 0, top + 1.68, 0, a);
-      leaf('leafPalm', 0.95, 2.3 + (i % 2) * 0.3, 0.9, 0.75, 0, -0.15, 0, -1.28 + (i % 3) * 0.06);
+      const p = group(g, 0, top + th - 0.02, 0, a);
+      const l = 0.56 + (i % 3) * 0.04;
+      blade(p, 'leafPalm', 'palm', 0.52, l, 0, 0.025, -0.12 + (i % 2) * 0.05);
     }
   }
   contactShadow(g, potR * 4.4, potR * 4.4, 0, 0, 0.01, 0.55);

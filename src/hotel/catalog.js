@@ -155,7 +155,7 @@ export const INTRO_STEPS = [
 
 export const QUALITY_PRESETS = {
   auto: { label: 'Auto', pixelRatio: 'auto', shadows: 'auto', shadowSize: 2048, detail: 'auto', exposure: 1.0 },
-  low: { label: 'Low', pixelRatio: 0.8, shadows: false, shadowSize: 512, detail: 'low', exposure: 1.04 },
+  low: { label: 'Low', pixelRatio: 0.6, shadows: false, shadowSize: 512, detail: 'low', exposure: 1.04, fast: true },
   medium: { label: 'Medium', pixelRatio: 1.0, shadows: true, shadowSize: 1024, detail: 'medium', exposure: 1.0 },
   high: { label: 'High', pixelRatio: 1.75, shadows: true, shadowSize: 2048, detail: 'high', exposure: 1.0 },
 };

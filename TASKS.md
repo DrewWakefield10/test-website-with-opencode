@@ -5,3 +5,4 @@
 - [x] T4 | Implement navigation, collision, stairs, doors, lift, hotspots, tour, minimap, quality presets
 - [x] T5 | Add homepage entry section and wire reservation flow
 - [x] T6 | Build, lint and browser-test desktop and mobile; verify performance and docs
+- [x] T7 | Follow-up polish: faster low quality, upright door leaves, aligned and non-clipping foliage

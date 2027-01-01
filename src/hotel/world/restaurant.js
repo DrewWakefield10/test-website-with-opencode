@@ -123,7 +123,7 @@ export function buildRestaurant(ctx) {
   ctx.addCollider(0, { x1: 26.0, x2: 27.0, z1: 6.5, z2: 7.5, tag: 'chair' });
 
   /* Planting */
-  for (const [x, z, kind, sc, pot] of [[17.85, -21.15, 'tallPalm', 0.95, 'stone'], [29.05, 9.0, 'monstera', 1.15, 'terracotta'], [17.85, 8.95, 'flower', 1.05, 'ceramicDark'], [26.75, -21.1, 'banana', 1.0, 'stone']]) {
+  for (const [x, z, kind, sc, pot] of [[18.05, -21.15, 'tallPalm', 0.95, 'stone'], [28.9, 9.0, 'monstera', 1.1, 'terracotta'], [17.85, 8.95, 'flower', 1.05, 'ceramicDark'], [26.75, -21.1, 'banana', 1.0, 'stone']]) {
     potPlant(g, x, 0.012, z, { kind, scale: sc, pot, potR: 0.34, potH: 0.54 });
     ctx.addCollider(0, { x1: x - 0.34, x2: x + 0.34, z1: z - 0.34, z2: z + 0.34, tag: 'planter' });
   }

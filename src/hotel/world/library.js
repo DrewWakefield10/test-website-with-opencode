@@ -159,7 +159,7 @@ export function buildLibrary(ctx) {
   ctx.addCollider(0, { x1: -29.1, x2: -27.1, z1: -13.55, z2: -12.85, tag: 'bench' });
 
   /* Plants and side lamps */
-  for (const [x, z, kind, sc, pot] of [[-28.6, -10.85, 'fern', 1.1, 'ceramicDark'], [-22.05, -20.9, 'monstera', 1.15, 'stone'], [-28.75, -20.8, 'flower', 1.0, 'terracotta']]) {
+  for (const [x, z, kind, sc, pot] of [[-28.6, -10.85, 'fern', 1.1, 'ceramicDark'], [-22.15, -20.9, 'monstera', 1.1, 'stone'], [-28.75, -20.8, 'flower', 1.0, 'terracotta']]) {
     potPlant(g, x, 0, z, { kind, scale: sc, pot, potR: 0.32, potH: 0.5 });
     ctx.addCollider(0, { x1: x - 0.3, x2: x + 0.3, z1: z - 0.3, z2: z + 0.3, tag: 'planter' });
   }

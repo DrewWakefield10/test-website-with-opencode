@@ -194,7 +194,7 @@ function furnishWest(ctx, room, g) {
   wallSconce(g, x2 - 0.13, BASE + 1.94, z2 - 2.0, -Math.PI / 2, { scale: 0.9 });
   // Sunset balcony daybed (outside the west glazing, within the room zone)
   daybed(g, x1 - 0.44, z2 - 2.7, Math.PI / 2, { w: 1.85, d: 0.8, y: BASE - 0.02, fabric: 'linenWhite' });
-  potPlant(g, x1 - 0.44, BASE - 0.02, z2 - 0.6, { kind: 'flower', scale: 0.85, pot: 'terracotta', potR: 0.24, potH: 0.38 });
+  potPlant(g, x1 - 0.38, BASE - 0.02, z2 - 0.6, { kind: 'flower', scale: 0.75, pot: 'terracotta', potR: 0.24, potH: 0.38 });
   // Pendant over the living area
   pendantDome(g, x1 + 2.9, BASE + CH, z2 - 2.0, { r: 0.26, drop: 0.62, h: 0.3 });
 }

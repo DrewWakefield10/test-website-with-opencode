@@ -116,15 +116,15 @@ export function buildCorridor(ctx) {
   galleryConsole(ctx, g, 6.0, -29.66);
   galleryConsole(ctx, g, 23.2, -29.66);
   for (const [x, kind, pot] of [[-9.6, 'tallPalm', 'stone'], [14.6, 'monstera', 'terracotta'], [-19.8, 'fern', 'ceramicDark']]) {
-    potPlant(g, x, BASE, -29.55, { kind, scale: 1.02, pot, potR: 0.32, potH: 0.52 });
-    ctx.addCollider(1, { x1: x - 0.3, x2: x + 0.3, z1: -29.87, z2: -29.25, tag: 'planter' });
+    potPlant(g, x, BASE, -29.28, { kind, scale: kind === 'tallPalm' ? 0.88 : 0.95, pot, potR: 0.32, potH: 0.52 });
+    ctx.addCollider(1, { x1: x - 0.3, x2: x + 0.3, z1: -29.6, z2: -28.98, tag: 'planter' });
   }
   // East corridor outer wall (x = 29.5)
   galleryConsoleZ(ctx, g, 29.52, -20.5);
   galleryConsoleZ(ctx, g, 29.52, 4.5);
   for (const [z, kind, pot] of [[-25.0, 'fern', 'ceramicDark'], [-11.0, 'tallPalm', 'stone'], [-1.5, 'monstera', 'stone'], [7.4, 'flower', 'terracotta']]) {
-    potPlant(g, 29.5, BASE, z, { kind, scale: 1.0, pot, potR: 0.31, potH: 0.5 });
-    ctx.addCollider(1, { x1: 29.2, x2: 29.82, z1: z - 0.3, z2: z + 0.3, tag: 'planter' });
+    potPlant(g, 29.0, BASE, z, { kind, scale: kind === 'tallPalm' ? 0.86 : 0.95, pot, potR: 0.31, potH: 0.5 });
+    ctx.addCollider(1, { x1: 28.7, x2: 29.32, z1: z - 0.3, z2: z + 0.3, tag: 'planter' });
   }
   // West corridor: slim console beside the lift landing
   galleryConsoleZ(ctx, g, -19.42, -23.4);
