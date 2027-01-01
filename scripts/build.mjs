@@ -5,7 +5,7 @@
    directly by hotel.html. No network dependencies at runtime. */
 
 import { build } from 'esbuild';
-import { stat, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, rm, stat, readFile, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,3 +47,22 @@ console.log(`css/hotel-entry.css    ${entryCss ? kb(entryCss) : 'not found yet'}
 
 /* Keep the built artefact deterministic apart from content hashes. */
 await writeFile(path.join(root, 'js', '.hotel-build.json'), JSON.stringify({ bytes: js.length, modules: inputs.length }) + '\n');
+
+/* Assemble the deployable static site in public/ (Vercel's output directory).
+   Rebuilt from scratch each run so stale files never linger. */
+const publicDir = path.join(root, 'public');
+await rm(publicDir, { recursive: true, force: true });
+await mkdir(publicDir, { recursive: true });
+
+for (const file of ['index.html', 'hotel.html']) {
+  await cp(path.join(root, file), path.join(publicDir, file));
+}
+for (const dir of ['css', 'js', 'assets']) {
+  await cp(path.join(root, dir), path.join(publicDir, dir), {
+    recursive: true,
+    filter: (src) => !src.endsWith('.hotel-build.json'),
+  });
+}
+
+const publicFiles = await stat(path.join(publicDir, 'index.html'));
+console.log(`public/                 assembled (${publicFiles.size} B index.html)`);

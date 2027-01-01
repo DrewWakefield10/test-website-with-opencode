@@ -4,6 +4,7 @@
 # Dependencies / build metadata
 node_modules/
 js/.hotel-build.json
+public/
 
 # OS / editor noise
 .DS_Store
