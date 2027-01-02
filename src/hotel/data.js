@@ -86,14 +86,14 @@ export const ROOMS = [
     rect: { x1: -30, x2: -21.4, z1: -22.4, z2: -17.2 },
     door: { x: -21.4, z: -20.2, axis: 'z', hinge: -1, swing: -1 },
     entry: { x: -22.1, z: -20.2 },
-    hotspot: { x: -25.4, z: -19.8, y: 1.35 },
-    dest: { x: -22.5, z: -18.35, look: [-26.6, 1.15, -20.9] },
+    hotspot: { x: -25.35, z: -20.35, y: 1.35 },
+    dest: { x: -25.3, z: -20.45, look: [-28.8, 1.15, -20.0] },
     facts: { size: 86, view: 'Sunset garden & outdoor daybed', bed: 'King + daybed' },
   },
   {
     id: 'deluxe-303', number: '303', name: 'Deluxe Pool 303', type: 'deluxe', floor: 1,
     rect: { x1: -19.2, x2: -12.4, z1: -28, z2: -22 },
-    door: { x: -16.9, z: -28, axis: 'x', hinge: -1, swing: 1 },
+    door: { x: -16.9, z: -28, axis: 'x', hinge: -1, swing: -1 },
     entry: { x: -16.9, z: -28.8 },
     hotspot: { x: -17.2, z: -24.8, y: 1.3 },
     dest: { x: -14.25, z: -26.55, look: [-18.6, 1.15, -24.1] },
@@ -102,7 +102,7 @@ export const ROOMS = [
   {
     id: 'standard-201', number: '201', name: 'Garden Standard 201', type: 'standard', floor: 1,
     rect: { x1: -12.4, x2: -3.4, z1: -28, z2: -22 },
-    door: { x: -7.9, z: -28, axis: 'x', hinge: -1, swing: 1 },
+    door: { x: -7.9, z: -28, axis: 'x', hinge: -1, swing: -1 },
     entry: { x: -7.9, z: -28.8 },
     hotspot: { x: -8.2, z: -24.8, y: 1.3 },
     dest: { x: -5.9, z: -26.45, look: [-9.9, 1.12, -23.9] },
@@ -111,7 +111,7 @@ export const ROOMS = [
   {
     id: 'standard-202', number: '202', name: 'Garden Standard 202', type: 'standard', floor: 1,
     rect: { x1: -3.4, x2: 5.6, z1: -28, z2: -22 },
-    door: { x: 1.1, z: -28, axis: 'x', hinge: -1, swing: 1 },
+    door: { x: 1.1, z: -28, axis: 'x', hinge: -1, swing: -1 },
     entry: { x: 1.1, z: -28.8 },
     hotspot: { x: 0.8, z: -24.8, y: 1.3 },
     dest: { x: 3.1, z: -26.45, look: [-1.3, 1.12, -23.9] },
@@ -120,7 +120,7 @@ export const ROOMS = [
   {
     id: 'deluxe-302', number: '302', name: 'Deluxe Pool 302', type: 'deluxe', floor: 1,
     rect: { x1: 5.6, x2: 14.6, z1: -28, z2: -22 },
-    door: { x: 10.1, z: -28, axis: 'x', hinge: -1, swing: 1 },
+    door: { x: 10.1, z: -28, axis: 'x', hinge: -1, swing: -1 },
     entry: { x: 10.1, z: -28.8 },
     hotspot: { x: 9.8, z: -24.8, y: 1.3 },
     dest: { x: 12.25, z: -26.55, look: [7.9, 1.15, -24.1] },
@@ -129,7 +129,7 @@ export const ROOMS = [
   {
     id: 'standard-203', number: '203', name: 'Garden Standard 203', type: 'standard', floor: 1,
     rect: { x1: 14.6, x2: 23.6, z1: -28, z2: -22 },
-    door: { x: 19.1, z: -28, axis: 'x', hinge: -1, swing: 1 },
+    door: { x: 19.1, z: -28, axis: 'x', hinge: -1, swing: -1 },
     entry: { x: 19.1, z: -28.8 },
     hotspot: { x: 18.8, z: -24.8, y: 1.3 },
     dest: { x: 21.05, z: -26.45, look: [16.7, 1.12, -23.9] },
@@ -141,7 +141,7 @@ export const ROOMS = [
     door: { x: 27.5, z: -17.5, axis: 'z', hinge: -1, swing: -1 },
     entry: { x: 28.2, z: -17.5 },
     hotspot: { x: 22.6, z: -17.6, y: 1.3 },
-    dest: { x: 26.0, z: -15.9, look: [21.0, 1.15, -18.6] },
+    dest: { x: 26.0, z: -16.65, look: [21.0, 1.15, -18.6] },
     facts: { size: 54, view: 'Pool courtyard', bed: 'King + daybed' },
   },
   {
@@ -159,7 +159,7 @@ export const ROOMS = [
     door: { x: 27.5, z: 1.8, axis: 'z', hinge: -1, swing: -1 },
     entry: { x: 28.2, z: 1.8 },
     hotspot: { x: 22.8, z: 1.6, y: 1.35 },
-    dest: { x: 25.4, z: 4.2, look: [20.3, 1.15, -0.4] },
+    dest: { x: 25.0, z: 3.5, look: [20.3, 1.15, -0.4] },
     facts: { size: 149, view: 'Signature corner · pool & sunset', bed: 'King + living room' },
   },
 ];

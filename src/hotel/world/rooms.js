@@ -49,8 +49,40 @@ function bathtub(parent, x, z, ry = 0) {
   return g;
 }
 
-function addTubCollider(ctx, x, z) {
-  addC(ctx, x - 1.02, x + 1.02, z - 0.66, z + 0.66, 'tub');
+function addTubCollider(ctx, x, z, ry = 0) {
+  const turned = Math.abs(Math.sin(ry)) > 0.7;
+  const hx = turned ? 0.70 : 1.08;
+  const hz = turned ? 1.08 : 0.70;
+  addC(ctx, x - hx, x + hx, z - hz, z + hz, 'tub');
+}
+
+/* Interior bathroom partitions: tile-coloured plaster walls with a simple
+   cased opening. Only the solid wall segments block movement; the doorway
+   header is visual. */
+const BATH_T = 0.1;
+const BATH_DOOR_H = 2.1;
+
+function bathSolidX(ctx, g, z, x1, x2) {
+  if (x2 - x1 < 0.03) return;
+  wallX(g, z, x1, x2, BASE, CH, { thick: BATH_T, material: 'plasterWarm' });
+  addC(ctx, x1, x2, z - BATH_T / 2, z + BATH_T / 2, 'wall');
+}
+function bathSolidZ(ctx, g, x, z1, z2) {
+  if (z2 - z1 < 0.03) return;
+  wallZ(g, x, z1, z2, BASE, CH, { thick: BATH_T, material: 'plasterWarm' });
+  addC(ctx, x - BATH_T / 2, x + BATH_T / 2, z1, z2, 'wall');
+}
+function bathWallX(ctx, g, z, x1, x2, door) {
+  if (!door) { bathSolidX(ctx, g, z, x1, x2); return; }
+  bathSolidX(ctx, g, z, x1, door.x1);
+  bathSolidX(ctx, g, z, door.x2, x2);
+  wallX(g, z, door.x1, door.x2, BASE + BATH_DOOR_H, CH - BATH_DOOR_H, { thick: BATH_T, material: 'plasterWarm' });
+}
+function bathWallZ(ctx, g, x, z1, z2, door) {
+  if (!door) { bathSolidZ(ctx, g, x, z1, z2); return; }
+  bathSolidZ(ctx, g, x, z1, door.z1);
+  bathSolidZ(ctx, g, x, door.z2, z2);
+  wallZ(g, x, door.z1, door.z2, BASE + BATH_DOOR_H, CH - BATH_DOOR_H, { thick: BATH_T, material: 'plasterWarm' });
 }
 
 function roomShell(ctx, room, g, primaryWindow, extraWindow) {
@@ -61,16 +93,9 @@ function roomShell(ctx, room, g, primaryWindow, extraWindow) {
   box(x2 - x1 - 0.3, 0.08, 0.06, mat('teakDark', 4, 0.3), (x1 + x2) / 2, BASE + CH - 0.13, z2 - 0.14, { parent: g, cast: false });
 
   const { door } = room;
-  // Side walls (not the window wall or the corridor door wall)
-  if (primaryWindow === 'x1') {
-    // west window wall: side walls are z1 and z2 (z2 may itself be an extra window)
-    wallX(g, z1, x1, x2, BASE, RH, { thick: 0.2 });
-    if (!extraWindow) wallX(g, z2, x1, x2, BASE, RH, { thick: 0.2 });
-  } else {
-    // south window wall (z2): side walls are x1 and x2
-    wallZ(g, x1, z1, z2, BASE, RH, { thick: 0.2 });
-    wallZ(g, x2, z1, z2, BASE, RH, { thick: 0.2 });
-  }
+  // Perimeter walls are owned by the always-visible exterior zone (window
+  // walls and shared partitions) and the corridor zone (door walls), so they
+  // do not flicker when this room's zone is culled.
 
   // The room door (hinged panel, auto-opens)
   ctx.door({
@@ -111,8 +136,11 @@ function furnishNorth(ctx, room, g) {
     desk(g, x2 - 0.5, BASE, z1 + 1.6, -Math.PI / 2, { w: 1.25, d: 0.5 });
     tableLamp(g, x2 - 0.32, BASE + 0.8, z1 + 1.25, { scale: 0.78, base: 'brass' });
     addC(ctx, x2 - 0.95, x2 - 0.12, z1 + 0.82, z1 + 2.02, 'desk');
-    bathtub(g, x2 - 1.55, z2 - 1.0, 0);
-    addTubCollider(ctx, x2 - 1.55, z2 - 1.0);
+    bathtub(g, x2 - 1.45, z2 - 1.0, 0);
+    addTubCollider(ctx, x2 - 1.45, z2 - 1.0);
+    const bx = x2 - 2.85, bz = z2 - 2.85;
+    bathWallZ(ctx, g, bx, bz, z2);
+    bathWallX(ctx, g, bz, bx, x2, { x1: bx + 0.45, x2: bx + 1.35 });
   } else {
     armchair(g, x1 + 2.55, BASE, z2 - 0.86, Math.PI, { fabric: 'jute', accent: 'linenSand' });
     addC(ctx, x1 + 2.05, x1 + 3.05, z2 - 1.34, z2 - 0.36, 'chair');
@@ -133,8 +161,9 @@ function furnishWest(ctx, room, g) {
   const { x1, x2, z1, z2 } = room.rect;
   const isSuite = room.type === 'suite';
   if (!isSuite) {
-    // Deluxe 304: bed against the north wall, daybed + tub by the west window
-    const bedX = x1 + 4.25, bedZ = z1 + 0.24 + 1.08;
+    // Deluxe 304: bed against the north wall, daybed by the west window and
+    // an enclosed soaking tub in the south-east corner.
+    const bedX = x1 + 3.7, bedZ = z1 + 0.24 + 1.08;
     rug(g, bedX + 0.1, BASE + 0.012, bedZ + 0.9, 4.4, 3.6);
     bed(g, bedX, BASE, bedZ, 0, { w: 1.85, detail: 'weave', throwMat: 'linenSand' });
     addC(ctx, bedX - 1.04, bedX + 1.04, z1 + 0.1, bedZ + 1.14, 'bed');
@@ -145,17 +174,22 @@ function furnishWest(ctx, room, g) {
     }
     bench(g, bedX, BASE, bedZ + 1.08 + 0.34, 0, { w: 1.5 });
     addC(ctx, bedX - 0.78, bedX + 0.78, bedZ + 1.12, bedZ + 1.62, 'bench');
-    // Daybed along the west window, then the soaking tub in the south-west corner
+    // Daybed along the west window
     daybed(g, x1 + 1.0, z2 - 2.25, Math.PI / 2, { w: 1.85, d: 0.92, y: BASE, fabric: 'linenSand' });
     addC(ctx, x1 + 0.52, x1 + 1.48, z2 - 3.28, z2 - 1.22, 'daybed');
-    bathtub(g, x1 + 1.38, z2 - 0.92, Math.PI / 2);
-    addTubCollider(ctx, x1 + 1.38, z2 - 0.92);
-    // Writing desk against the south wall, east of the tub
-    desk(g, x2 - 2.5, BASE, z2 - 0.5, Math.PI, { w: 1.35, d: 0.5 });
-    tableLamp(g, x2 - 3.05, BASE + 0.8, z2 - 0.34, { scale: 0.78, base: 'brass' });
-    addC(ctx, x2 - 3.25, x2 - 1.75, z2 - 0.82, z2 - 0.12, 'desk');
-    potPlant(g, x2 - 0.75, BASE, z2 - 0.75, { kind: 'monstera', scale: 1.0, pot: 'stone', potR: 0.3, potH: 0.5 });
-    addC(ctx, x2 - 1.1, x2 - 0.4, z2 - 1.1, z2 - 0.4, 'planter');
+    // Bathroom enclosure in the south-east corner
+    const bx = x2 - 2.7, bz = z2 - 2.65;
+    bathWallZ(ctx, g, bx, bz, z2);
+    bathWallX(ctx, g, bz, bx, x2, { x1: bx + 0.45, x2: bx + 1.35 });
+    bathtub(g, x2 - 1.4, z2 - 1.05, 0);
+    addTubCollider(ctx, x2 - 1.4, z2 - 1.05);
+    // Writing desk against the south wall, west of the bathroom
+    const deskX = x2 - 4.1;
+    desk(g, deskX, BASE, z2 - 0.5, Math.PI, { w: 1.35, d: 0.5 });
+    tableLamp(g, deskX - 0.55, BASE + 0.8, z2 - 0.34, { scale: 0.78, base: 'brass' });
+    addC(ctx, deskX - 0.75, deskX + 0.75, z2 - 0.82, z2 - 0.12, 'desk');
+    potPlant(g, x1 + 0.75, BASE, z1 + 0.75, { kind: 'monstera', scale: 1.0, pot: 'stone', potR: 0.3, potH: 0.5 });
+    addC(ctx, x1 + 0.4, x1 + 1.1, z1 + 0.4, z1 + 1.1, 'planter');
     curtainsOnXWall(g, x1, z1 + 0.62, z2 - 0.62, 1);
     wallSconce(g, x2 - 0.13, BASE + 1.92, z1 + 1.5, -Math.PI / 2, { scale: 0.85 });
     wallSconce(g, x2 - 0.13, BASE + 1.92, z1 + 3.9, -Math.PI / 2, { scale: 0.85 });
@@ -172,18 +206,22 @@ function furnishWest(ctx, room, g) {
     tableLamp(g, bedX + s * 1.36, BASE + 0.52, z1 + 0.42, { scale: 0.92, base: s < 0 ? 'ceramicSage' : 'ceramicDark' });
     addC(ctx, bedX + s * 1.36 - 0.27, bedX + s * 1.36 + 0.27, z1 + 0.12, z1 + 0.7, 'nightstand');
   }
-  // Living room: sofa in front of the west window, armchair, coffee table
-  sofa(g, x1 + 1.2, BASE, z2 - 1.95, Math.PI / 2, { w: 2.3, fabric: 'linen', accent: 'linenSand' });
-  addC(ctx, x1 + 0.68, x1 + 1.72, z2 - 3.15, z2 - 0.75, 'sofa');
-  coffeeTable(g, x1 + 2.9, BASE, z2 - 1.75, { r: 0.56 });
-  addC(ctx, x1 + 2.32, x1 + 3.48, z2 - 2.33, z2 - 1.17, 'table');
-  armchair(g, x1 + 4.4, BASE, z2 - 2.15, -Math.PI / 2, { fabric: 'jute', accent: 'linenSand' });
-  addC(ctx, x1 + 3.9, x1 + 4.9, z2 - 2.62, z2 - 1.68, 'chair');
-  // Soaking tub under the south-west window
+  // Living room: sofa close to the west window, armchair and coffee table
+  sofa(g, x1 + 0.75, BASE, z2 - 1.95, Math.PI / 2, { w: 2.3, fabric: 'linen', accent: 'linenSand' });
+  addC(ctx, x1 + 0.22, x1 + 1.28, z2 - 3.15, z2 - 0.75, 'sofa');
+  coffeeTable(g, x1 + 2.05, BASE, z2 - 1.95, { r: 0.48 });
+  addC(ctx, x1 + 1.53, x1 + 2.57, z2 - 2.47, z2 - 1.43, 'table');
+  armchair(g, x1 + 5.7, BASE, z1 + 0.95, -Math.PI / 4, { fabric: 'jute', accent: 'linenSand' });
+  addC(ctx, x1 + 5.2, x1 + 6.2, z1 + 0.45, z1 + 1.45, 'chair');
+  // Bathroom enclosure off the living area, wrapping the soaking tub
+  const bx1 = x2 - 5.6, bx2 = x2 - 2.5, bz = z2 - 2.65;
+  bathWallZ(ctx, g, bx1, bz, z2);
+  bathWallZ(ctx, g, bx2, bz, z2);
+  bathWallX(ctx, g, bz, bx1, bx2, { x1: bx1 + 0.55, x2: bx1 + 1.45 });
   bathtub(g, x2 - 4.15, z2 - 0.95, 0);
   addTubCollider(ctx, x2 - 4.15, z2 - 0.95);
-  potPlant(g, x2 - 1.25, BASE, z1 + 1.9, { kind: 'tallPalm', scale: 0.9, pot: 'stone', potR: 0.32, potH: 0.52 });
-  addC(ctx, x2 - 1.6, x2 - 0.9, z1 + 1.55, z2 - 1.2, 'planter');
+  potPlant(g, x2 - 1.25, BASE, z1 + 0.55, { kind: 'tallPalm', scale: 0.9, pot: 'stone', potR: 0.32, potH: 0.52 });
+  addC(ctx, x2 - 1.6, x2 - 0.9, z1 + 0.2, z1 + 0.9, 'planter');
   // Console along the east wall near the entry
   box(0.44, 0.82, 1.9, mat('teak', 0.6, 1.4), x2 - 0.38, BASE + 0.41, z1 + 0.95, { parent: g });
   box(0.5, 0.05, 2.0, mat('teakDark', 0.6, 1.4), x2 - 0.38, BASE + 0.85, z1 + 0.95, { parent: g });
@@ -222,7 +260,10 @@ function furnishEast(ctx, room, g) {
       // Daybed by the pool-facing window
       daybed(g, x1 + 1.02, z2 - 2.45, Math.PI / 2, { w: 1.85, d: 0.92, y: BASE, fabric: 'linenSand' });
       addC(ctx, x1 + 0.54, x1 + 1.5, z2 - 3.48, z2 - 1.42, 'daybed');
-      // Soaking tub near the south-east corner
+      // Enclosed soaking tub in the south-east corner
+      const bx = x2 - 3.25, bz = z2 - 2.85;
+      bathWallZ(ctx, g, bx, bz, z2);
+      bathWallX(ctx, g, bz, bx, x2, { x1: bx + 0.5, x2: bx + 1.4 });
       bathtub(g, x2 - 1.75, z2 - 1.0, 0);
       addTubCollider(ctx, x2 - 1.75, z2 - 1.0);
       desk(g, x2 - 4.35, BASE, z2 - 0.5, Math.PI, { w: 1.3, d: 0.5 });
@@ -279,9 +320,12 @@ function furnishEast(ctx, room, g) {
   tableLamp(g, x1 + 0.34, BASE + 0.8, -0.25, { scale: 0.78, base: 'brass' });
   addC(ctx, x1 + 0.05, x1 + 0.92, -0.62, 0.84, 'desk');
 
-  // Soaking tub in the south-east corner, under the corner glazing
-  bathtub(g, x2 - 2.2, z2 - 1.05, 0);
-  addTubCollider(ctx, x2 - 2.2, z2 - 1.05);
+  // Enclosed bathroom in the south-east corner, under the corner glazing
+  const bx = x2 - 3.4, bz = z2 - 2.7;
+  bathWallZ(ctx, g, bx, bz, z2);
+  bathWallX(ctx, g, bz, bx, x2, { x1: bx + 1.45, x2: bx + 2.35 });
+  bathtub(g, x2 - 2.05, z2 - 1.05, 0);
+  addTubCollider(ctx, x2 - 2.05, z2 - 1.05);
 
   // Sideboard along the east wall, north of the entry
   box(0.46, 0.84, 2.1, mat('teak', 0.6, 1.4), x2 - 0.4, BASE + 0.42, -0.6, { parent: g });

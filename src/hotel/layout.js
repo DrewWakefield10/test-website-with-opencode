@@ -15,7 +15,7 @@ export const PLAN = {
   liftShaft: { x1: -19.2, x2: -17.0, z1: -21.0, z2: -18.8 },
   westCorridor: { x1: -21.4, x2: -19.2, z1: -28, z2: -17.2 },
   northCorridor: { x1: -21.4, x2: 29.7, z1: -30, z2: -28 },
-  eastCorridor: { x1: 27.5, x2: 29.7, z1: -28, z2: 8.5 },
+  eastCorridor: { x1: 27.5, x2: 29.7, z1: -28, z2: 9.5 },
   courtyard: { x1: -16.2, x2: 17.2, z1: -22, z2: 12.6 },
   pool: { x1: -7.2, x2: 7.2, z1: -12.5, z2: 2.5 },
   restaurant: { x1: 17.2, x2: 29.7, z1: -22, z2: 9.5 },
@@ -108,9 +108,9 @@ export function buildBaseColliders(rooms) {
   // East corridor: room wall, outer wall, end wall
   f1.push(
     cz(27.5, -28, -18.05, 'wall'), cz(27.5, -16.95, -9.75, 'wall'), cz(27.5, -8.65, 1.25, 'wall'),
-    cz(27.5, 2.35, 8.5, 'wall')
+    cz(27.5, 2.35, 9.5, 'wall')
   );
-  f1.push(cz(29.7, -30, 8.5, 'wall'), cx(8.5, 27.5, 29.7, 'wall'));
+  f1.push(cz(29.7, -30, 9.5, 'wall'), cx(9.5, 27.5, 29.7, 'wall'));
 
   // Room perimeter walls (corridor side already exists)
   for (const room of rooms) {

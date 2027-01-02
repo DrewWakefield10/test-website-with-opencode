@@ -62,7 +62,7 @@ export function buildCorridor(ctx) {
   /* Woven runners along the three galleries */
   rug(g, (wc.x1 + wc.x2) / 2, BASE + 0.012, -22.5, 1.1, 10.0);
   rug(g, 4.0, BASE + 0.012, -29.0, 45.0, 1.15);
-  rug(g, 28.6, BASE + 0.012, -9.6, 1.15, 33.0);
+  rug(g, 28.6, BASE + 0.012, -9.25, 1.15, 36.5);
 
   /* Room-side walls with door openings */
   // West corridor east wall (rooms 304 and Suite Aurelia)
@@ -116,15 +116,15 @@ export function buildCorridor(ctx) {
   galleryConsole(ctx, g, 6.0, -29.66);
   galleryConsole(ctx, g, 23.2, -29.66);
   for (const [x, kind, pot] of [[-9.6, 'tallPalm', 'stone'], [14.6, 'monstera', 'terracotta'], [-19.8, 'fern', 'ceramicDark']]) {
-    potPlant(g, x, BASE, -29.28, { kind, scale: kind === 'tallPalm' ? 0.88 : 0.95, pot, potR: 0.32, potH: 0.52 });
-    ctx.addCollider(1, { x1: x - 0.3, x2: x + 0.3, z1: -29.6, z2: -28.98, tag: 'planter' });
+    potPlant(g, x, BASE, -29.54, { kind, scale: kind === 'tallPalm' ? 0.88 : 0.95, pot, potR: 0.32, potH: 0.52 });
+    ctx.addCollider(1, { x1: x - 0.32, x2: x + 0.32, z1: -29.9, z2: -29.22, tag: 'planter' });
   }
   // East corridor outer wall (x = 29.5)
   galleryConsoleZ(ctx, g, 29.52, -20.5);
   galleryConsoleZ(ctx, g, 29.52, 4.5);
   for (const [z, kind, pot] of [[-25.0, 'fern', 'ceramicDark'], [-11.0, 'tallPalm', 'stone'], [-1.5, 'monstera', 'stone'], [7.4, 'flower', 'terracotta']]) {
-    potPlant(g, 29.0, BASE, z, { kind, scale: kind === 'tallPalm' ? 0.86 : 0.95, pot, potR: 0.31, potH: 0.5 });
-    ctx.addCollider(1, { x1: 28.7, x2: 29.32, z1: z - 0.3, z2: z + 0.3, tag: 'planter' });
+    potPlant(g, 29.28, BASE, z, { kind, scale: kind === 'tallPalm' ? 0.86 : 0.95, pot, potR: 0.31, potH: 0.5 });
+    ctx.addCollider(1, { x1: 29.0, x2: 29.6, z1: z - 0.32, z2: z + 0.32, tag: 'planter' });
   }
   // West corridor: slim console beside the lift landing
   galleryConsoleZ(ctx, g, -19.42, -23.4);

@@ -22,8 +22,10 @@ function windowForRoom(g, room) {
       wallWindowX(g, { z: z2, x1, x2, yBase, wallH: H, openX1: x1 + 2.4, openX2: x2 - 3.2, openY0: BASE + 0.55, openY1: y1, mullions: 2 });
     }
   } else if (room.door.axis === 'x') {
-    // North rooms: sliding glass onto the gallery over the pool.
-    wallWindowX(g, { z: z2, x1, x2, yBase, wallH: H, openX1: x1 + 0.45, openX2: x2 - 0.45, openY0: y0, openY1: y1, mullions: 3 });
+    // North rooms: sliding glass onto the gallery over the pool. Room 203's
+    // glazed bay faces the courtyard only up to the shared wall with 301.
+    const xEnd = room.id === 'standard-203' ? 17.2 : x2;
+    wallWindowX(g, { z: z2, x1, x2: xEnd, yBase, wallH: H, openX1: x1 + 0.45, openX2: xEnd - 0.45, openY0: y0, openY1: y1, mullions: room.id === 'standard-203' ? 2 : 3 });
   } else {
     // East rooms: glazing on the west wall, plus the suite's southern corner.
     wallWindowZ(g, { x: x1, z1, z2, yBase, wallH: H, openZ1: z1 + 0.45, openZ2: z2 - 0.45, openY0: y0, openY1: y1, mullions: 3 });
@@ -51,8 +53,17 @@ export function buildUpperShell(ctx) {
   /* Room window walls */
   for (const room of ROOMS) windowForRoom(g, room);
 
-  // Housekeeping infill on north wall between room 203 and the east gallery
-  wallX(g, -22, 23.6, 29.7, BASE, H, { material: 'plasterWarm' });
+  /* Shared and outer solid walls of the upper room wings. They live in the
+     always-visible exterior zone so wall visibility never toggles with the
+     nearby-room culling in setView(). */
+  for (const x of [-12.4, -3.4, 5.6, 14.6, 23.6]) {
+    wallZ(g, x, -28, -22, BASE, H, { material: 'plasterWarm' });
+  }
+  wallX(g, -28, -30, -21.4, BASE, H, { material: 'plasterWarm' }); // west wing north end
+  wallX(g, -22.4, -30, -21.4, BASE, H, { material: 'plasterWarm' }); // 304 | 402
+  wallX(g, -22, 17.2, 27.5, BASE, H, { material: 'plasterWarm' }); // 203 | 301 shared wall + 301 north wall
+  wallX(g, -13, 17.2, 27.5, BASE, H, { material: 'plasterWarm' }); // 301 | 204
+  wallX(g, -5, 17.2, 27.5, BASE, H, { material: 'plasterWarm' }); // 204 | 401
   // East gallery southern end face (building edge)
   wallX(g, 9.5, 27.5, 29.7, BASE, H, { material: 'plasterWarm' });
   // West end of the north gallery
@@ -86,10 +97,10 @@ export function buildUpperShell(ctx) {
 
   /* Balconies: north gallery facing the pool, east gallery facing the pool,
      and a private sunset balcony for Suite Aurelia. */
-  // North run
-  floorSlab(g, -21.4, 23.6, -22.0, -21.15, BASE - 0.02, 'floorWood', { unit: 1.8 });
-  box(44.9, 0.16, 0.9, mat('teakDark', 8, 0.6), 1.1, BASE - 0.13, -21.575, { parent: g, cast: true });
-  railing(g, -21.4, -21.2, 23.6, -21.2, BASE, { h: 1.02, posts: 12, balusters: 120, material: 'teakDark' });
+  // North run (stops clear of the west corridor and before room 301)
+  floorSlab(g, -19.2, 16.35, -22.0, -21.15, BASE - 0.02, 'floorWood', { unit: 1.8 });
+  box(35.55, 0.16, 0.9, mat('teakDark', 8, 0.6), -1.425, BASE - 0.13, -21.575, { parent: g, cast: true });
+  railing(g, -19.2, -21.2, 16.35, -21.2, BASE, { h: 1.02, posts: 10, balusters: 92, material: 'teakDark' });
   // East run
   floorSlab(g, 16.35, 17.2, -22.0, 9.5, BASE - 0.02, 'floorWood', { unit: 1.8 });
   box(0.9, 0.16, 31.5, mat('teakDark', 0.6, 6), 16.775, BASE - 0.13, -6.25, { parent: g, cast: true });
@@ -100,6 +111,6 @@ export function buildUpperShell(ctx) {
   railing(g, -30.7, -22.4, -30.7, -17.2, BASE, { h: 1.0, posts: 3, balusters: 16, material: 'teakDark' });
 
   // Small timber awning strips over the balcony doors (visual shadow line)
-  box(45.2, 0.09, 0.5, mat('teakDark', 9, 0.5), 1.1, BASE + 2.85, -21.85, { parent: g, cast: false });
+  box(35.75, 0.09, 0.5, mat('teakDark', 9, 0.5), -1.425, BASE + 2.85, -21.85, { parent: g, cast: false });
   box(0.5, 0.09, 31.8, mat('teakDark', 0.5, 7), 16.95, BASE + 2.85, -6.25, { parent: g, cast: false });
 }

@@ -231,7 +231,7 @@ export function desk(parent, x, y, z, ry, opts = {}) {
   // Rattan chair
   const c = group(g, 0.05, 0, 0.45, 0);
   box(0.46, 0.06, 0.44, mat('rattan', 1.2, 1), 0, 0.45, 0, { parent: c });
-  box(0.46, 0.46, 0.05, mat('rattan', 1.2, 1), 0, 0.68, -0.2, { parent: c, rx: -0.1 });
+  box(0.46, 0.46, 0.05, mat('rattan', 1.2, 1), 0, 0.68, 0.2, { parent: c, rx: 0.1 });
   for (const sx of [-1, 1]) {
     for (const sz of [-1, 1]) {
       box(0.045, 0.45, 0.045, mat('teakDark', 1, 1), sx * 0.2, 0.225, sz * 0.18, { parent: c });

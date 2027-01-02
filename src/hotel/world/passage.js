@@ -69,8 +69,8 @@ export function buildPassage(ctx) {
   ], { width: 900, height: 420 });
   planeY(1.5, 0.7, art, -17.13, 2.2, -10.65, { parent: g, ry: -Math.PI / 2 });
 
-  potPlant(g, -18.45, 0, -10.55, { kind: 'monstera', scale: 1.05, pot: 'stone', potR: 0.34, potH: 0.52 });
-  ctx.addCollider(0, { x1: -19.05, x2: -18.45, z1: -10.9, z2: -10.25, tag: 'planter' });
+  potPlant(g, -18.72, 0, -10.55, { kind: 'monstera', scale: 1.05, pot: 'stone', potR: 0.34, potH: 0.52 });
+  ctx.addCollider(0, { x1: -19.1, x2: -18.34, z1: -10.93, z2: -10.17, tag: 'planter' });
 
   // Pendant over the walk
   pendantDome(g, -18.1, H, -15.6, { r: 0.24, drop: 0.55, h: 0.28 });
