@@ -13,9 +13,9 @@ export const PLAN = {
   passage: { x1: -19.2, x2: -17.0, z1: -18.8, z2: -10 },
   stair: { x1: -21.4, x2: -19.2, z1: -17.2, z2: -9.2 },
   liftShaft: { x1: -19.2, x2: -17.0, z1: -21.0, z2: -18.8 },
-  westCorridor: { x1: -21.4, x2: -19.2, z1: -28, z2: -17.2 },
-  northCorridor: { x1: -21.4, x2: 29.7, z1: -30, z2: -28 },
-  eastCorridor: { x1: 27.5, x2: 29.7, z1: -28, z2: 9.5 },
+  westCorridor: { x1: -22.0, x2: -19.2, z1: -28, z2: -17.2 },
+  northCorridor: { x1: -22.0, x2: 30.3, z1: -30.6, z2: -28 },
+  eastCorridor: { x1: 27.5, x2: 30.3, z1: -28, z2: 9.5 },
   courtyard: { x1: -16.2, x2: 17.2, z1: -22, z2: 12.6 },
   pool: { x1: -7.2, x2: 7.2, z1: -12.5, z2: 2.5 },
   restaurant: { x1: 17.2, x2: 29.7, z1: -22, z2: 9.5 },
@@ -92,7 +92,7 @@ export function buildBaseColliders(rooms) {
 
   /* ---------------- First floor ---------------- */
   // West corridor: room wall, lift wall
-  f1.push(cz(-21.4, -28, -26.25, 'wall'), cz(-21.4, -25.15, -20.75, 'wall'), cz(-21.4, -19.65, -17.2, 'wall'));
+  f1.push(cz(-22.0, -28, -26.25, 'wall'), cz(-22.0, -25.15, -20.75, 'wall'), cz(-22.0, -19.65, -17.2, 'wall'));
   f1.push(cz(-19.2, -28, -21.0, 'wall'), cz(-19.2, -21.0, -20.55, 'wall'), cz(-19.2, -19.25, -18.8, 'wall'), cz(-19.2, -18.8, -17.2, 'wall'));
   // Close the dead pocket between the lift and the top of the stairs.
   f1.push(cx(-17.2, -19.2, -17.0, 'wall'));
@@ -103,14 +103,14 @@ export function buildBaseColliders(rooms) {
     cx(-28, -19.2, -17.45, 'wall'), cx(-28, -16.35, -8.45, 'wall'), cx(-28, -7.35, 0.55, 'wall'),
     cx(-28, 1.65, 9.55, 'wall'), cx(-28, 10.65, 18.55, 'wall'), cx(-28, 19.65, 27.5, 'wall')
   );
-  f1.push(cx(-30, -21.4, 29.7, 'wall'));
-  f1.push(cz(-21.4, -30, -28, 'wall'));
+  f1.push(cx(-30.6, -22.0, 30.3, 'wall'));
+  f1.push(cz(-22.0, -30.6, -28, 'wall'));
   // East corridor: room wall, outer wall, end wall
   f1.push(
     cz(27.5, -28, -18.05, 'wall'), cz(27.5, -16.95, -9.75, 'wall'), cz(27.5, -8.65, 1.25, 'wall'),
     cz(27.5, 2.35, 9.5, 'wall')
   );
-  f1.push(cz(29.7, -30, 9.5, 'wall'), cx(9.5, 27.5, 29.7, 'wall'));
+  f1.push(cz(30.3, -30.6, 9.5, 'wall'), cx(9.5, 27.5, 30.3, 'wall'));
 
   // Room perimeter walls (corridor side already exists)
   for (const room of rooms) {
@@ -120,8 +120,8 @@ export function buildBaseColliders(rooms) {
       f1.push(cz(x1, z1, z2, 'wall'), cz(x2, z1, z2, 'wall'), cx(z2, x1, x2, 'wall'));
     } else if (room.id.startsWith('suite-azure')) {
       f1.push(cz(x1, z1, z2, 'wall'), cx(z2, x1, x2, 'wall'), cx(z1, x1, x2, 'wall'));
-    } else if (room.door.x === -21.4) {
-      // West rooms: door wall at x = -21.4, outer wall at x1, side walls at z1/z2.
+    } else if (room.door.x === -22.0) {
+      // West rooms: door wall at x = -22.0, outer wall at x1, side walls at z1/z2.
       f1.push(cz(x1, z1, z2, 'wall'), cx(z1, x1, x2, 'wall'), cx(z2, x1, x2, 'wall'));
     } else {
       // East rooms: door wall at x = 27.5, outer wall at x1, side walls at z1/z2.

@@ -74,20 +74,20 @@ export const ROOM_TYPES = {
 export const ROOMS = [
   {
     id: 'deluxe-304', number: '304', name: 'Deluxe Garden 304', type: 'deluxe', floor: 1,
-    rect: { x1: -30, x2: -21.4, z1: -28, z2: -22.4 },
-    door: { x: -21.4, z: -25.7, axis: 'z', hinge: -1, swing: -1 },
-    entry: { x: -22.1, z: -25.7 },
+    rect: { x1: -30, x2: -22.0, z1: -28, z2: -22.4 },
+    door: { x: -22.0, z: -25.7, axis: 'z', hinge: -1, swing: -1 },
+    entry: { x: -21.3, z: -25.7 },
     hotspot: { x: -25.4, z: -25.2, y: 1.3 },
     dest: { x: -22.5, z: -26.9, look: [-26.0, 1.2, -24.95] },
     facts: { size: 54, view: 'West garden & sunset', bed: 'King + daybed' },
   },
   {
     id: 'suite-aurelia', number: '402', name: 'Suite Aurelia', type: 'suite', floor: 1,
-    rect: { x1: -30, x2: -21.4, z1: -22.4, z2: -17.2 },
-    door: { x: -21.4, z: -20.2, axis: 'z', hinge: -1, swing: -1 },
-    entry: { x: -22.1, z: -20.2 },
-    hotspot: { x: -25.35, z: -20.35, y: 1.35 },
-    dest: { x: -25.3, z: -20.45, look: [-28.8, 1.15, -20.0] },
+    rect: { x1: -30, x2: -22.0, z1: -22.4, z2: -17.2 },
+    door: { x: -22.0, z: -20.2, axis: 'z', hinge: -1, swing: -1 },
+    entry: { x: -21.3, z: -20.2 },
+    hotspot: { x: -25.4, z: -20.3, y: 1.35 },
+    dest: { x: -24.4, z: -21.5, look: [-28.2, 1.2, -20.05] },
     facts: { size: 86, view: 'Sunset garden & outdoor daybed', bed: 'King + daybed' },
   },
   {

@@ -233,9 +233,9 @@ export async function buildWorld({ renderer, qualityKey, quality, onProgress }) 
     const floor = spec.floor ?? 0;
     const yBase = spec.yBase ?? 0;
     const kind = spec.kind || 'room';
-    const zoneName = kind === 'lift' ? (floor === 1 ? 'corridor' : 'passage')
+    const zoneName = spec.zoneName ?? (kind === 'lift' ? (floor === 1 ? 'corridor' : 'passage')
       : spec.roomId ? 'corridor'
-        : spec.id === 'main-entry' ? 'lobby' : spec.id;
+        : spec.id === 'main-entry' ? 'lobby' : spec.id);
     const zg = zone(zoneName).group;
     const d = {
       id: spec.id, kind, floor, x: spec.x, z: spec.z, width: spec.width, height: spec.height,
@@ -508,7 +508,8 @@ export async function buildWorld({ renderer, qualityKey, quality, onProgress }) 
       if (d.forced) target = 1;
       else if (player && player.layer === d.floor) {
         const dx = player.x - d.cx, dz = player.z - d.cz;
-        target = (dx * dx + dz * dz) < 2.45 * 2.45 ? 1 : 0;
+        const reach = d.kind === 'bath' ? 1.55 : 2.45;
+        target = (dx * dx + dz * dz) < reach * reach ? 1 : 0;
       }
       d.target = target;
       if (d.open !== target) {

@@ -15,7 +15,7 @@ function windowForRoom(g, room) {
   const y0 = BASE + 0.14;
   const y1 = BASE + 2.68;
   const yBase = BASE;
-  if (room.door.x === -21.4) {
+  if (room.door.x === -22.0) {
     // West rooms: glazing on the west wall.
     wallWindowZ(g, { x: x1, z1, z2, yBase, wallH: H, openZ1: z1 + 0.45, openZ2: z2 - 0.45, openY0: y0, openY1: y1, mullions: 3 });
     if (room.id === 'suite-aurelia') {
@@ -59,39 +59,39 @@ export function buildUpperShell(ctx) {
   for (const x of [-12.4, -3.4, 5.6, 14.6, 23.6]) {
     wallZ(g, x, -28, -22, BASE, H, { material: 'plasterWarm' });
   }
-  wallX(g, -28, -30, -21.4, BASE, H, { material: 'plasterWarm' }); // west wing north end
-  wallX(g, -22.4, -30, -21.4, BASE, H, { material: 'plasterWarm' }); // 304 | 402
+  wallX(g, -28, -30, -22.0, BASE, H, { material: 'plasterWarm' }); // west wing north end
+  wallX(g, -22.4, -30, -22.0, BASE, H, { material: 'plasterWarm' }); // 304 | 402
   wallX(g, -22, 17.2, 27.5, BASE, H, { material: 'plasterWarm' }); // 203 | 301 shared wall + 301 north wall
   wallX(g, -13, 17.2, 27.5, BASE, H, { material: 'plasterWarm' }); // 301 | 204
   wallX(g, -5, 17.2, 27.5, BASE, H, { material: 'plasterWarm' }); // 204 | 401
   // East gallery southern end face (building edge)
-  wallX(g, 9.5, 27.5, 29.7, BASE, H, { material: 'plasterWarm' });
+  wallX(g, 9.5, 27.5, 30.3, BASE, H, { material: 'plasterWarm' });
   // West end of the north gallery
-  wallZ(g, -21.4, -31.8, -28.0, BASE, H, { material: 'plasterWarm' });
+  wallZ(g, -22.0, -31.8, -28.0, BASE, H, { material: 'plasterWarm' });
 
   /* Corridor outer walls */
-  wallX(g, -30, -21.4, 29.7, BASE, H, { material: 'plasterWarm', rx: 14 });
-  wallZ(g, 29.7, -30, 9.5, BASE, H, { material: 'plasterWarm' });
+  wallX(g, -30.6, -22.0, 30.3, BASE, H, { material: 'plasterWarm', rx: 14 });
+  wallZ(g, 30.3, -30.6, 9.5, BASE, H, { material: 'plasterWarm' });
   // Courtyard-facing corridor crease: strip above the room doors (z=-28) is hidden by roof.
   // Outer gallery louvres for silhouette detail.
   for (const [x1, x2] of [[-19.8, -16.4], [-14.6, -11.2], [-9.4, -6.0], [-4.2, -0.8], [1.0, 4.4], [6.2, 9.6], [11.4, 14.8], [16.6, 20.0], [21.8, 25.2], [25.6, 28.6]]) {
-    louverBandX(g, -30.06, x1, x2, BASE + 0.45);
+    louverBandX(g, -30.66, x1, x2, BASE + 0.45);
   }
   for (const [z1, z2] of [[-26.8, -23.6], [-22.0, -18.8], [-17.2, -14.0], [-12.4, -9.2], [-7.6, -4.4], [-2.8, 0.4], [1.8, 5.0], [5.8, 8.2]]) {
-    louverBandZ(g, 29.76, z1, z2, BASE + 0.45);
+    louverBandZ(g, 30.36, z1, z2, BASE + 0.45);
   }
 
   /* Pitched roofs for the three upper wings */
   gableRoof(g, {
-    x1: -30, x2: -21.4, z1: -28, z2: -17.2, eaveY: 6.9, ridgeY: 9.35,
-    axis: 'z', overhang: 0.8, material: 'roof', rafterGap: 1.1, fill: true,
+    x1: -30, x2: -22.0, z1: -28, z2: -17.2, eaveY: 6.9, ridgeY: 9.35,
+    axis: 'z', overhang: 0.35, material: 'roof', rafterGap: 1.1, fill: true,
   });
   gableRoof(g, {
-    x1: -21.4, x2: 29.7, z1: -31.8, z2: -22, eaveY: 6.9, ridgeY: 9.25,
-    axis: 'x', overhang: 0.8, material: 'roof', rafterGap: 1.15, fill: true,
+    x1: -22.0, x2: 30.3, z1: -31.8, z2: -22, eaveY: 6.9, ridgeY: 9.25,
+    axis: 'x', overhang: 0.35, material: 'roof', rafterGap: 1.15, fill: true,
   });
   gableRoof(g, {
-    x1: 17.2, x2: 29.7, z1: -22, z2: 9.5, eaveY: 6.9, ridgeY: 9.35,
+    x1: 17.2, x2: 30.3, z1: -22, z2: 9.5, eaveY: 6.9, ridgeY: 9.35,
     axis: 'z', overhang: 0.8, material: 'roof', rafterGap: 1.1, fill: true,
   });
 

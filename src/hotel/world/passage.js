@@ -14,7 +14,7 @@ export function buildPassage(ctx) {
 
   floorSlab(g, x1, x2, z1, z2, 0.005, 'floorWood', { unit: 2.0 });
   ceiling(g, x1, x2, z1, z2, H, 'plasterWarm', { unit: 2.4 });
-  rug(g, -18.1, 0.008, -14.2, 1.15, 8.2);
+  rug(g, -18.3, 0.008, -14.9, 0.78, 7.2);
 
   // Walls: east corridor wall (full length) and the short wall beside the stair
   wallZ(g, x2 - 0.02, z1, z2, 0, H, { thick: 0.16, material: 'plasterWarm', rx: 1, ry: 3 });
@@ -56,12 +56,12 @@ export function buildPassage(ctx) {
   cyl(0.045, 0.045, 0.03, mat('brassDark'), -17.22, 1.2, -18.62, { parent: g, rx: Math.PI / 2, seg: 14, cast: false });
 
   /* East wall dressing: slatted screen, slim console, lamps */
-  slatScreen(g, { axis: 'z', x: -17.115, z: -13.6, width: 6.4, height: 1.9, y0: 0.98, count: 30, depth: 0.055, material: 'teak', cast: false });
-  box(0.38, 0.84, 2.0, mat('teak', 0.8, 2), -17.3, 0.42, -13.6, { parent: g });
-  box(0.44, 0.055, 2.12, mat('teakDark', 0.8, 2), -17.3, 0.87, -13.6, { parent: g });
-  tableLamp(g, -17.3, 0.9, -14.25, { scale: 0.9, base: 'ceramicDark' });
-  tableLamp(g, -17.3, 0.9, -12.95, { scale: 0.9, base: 'ceramicSage' });
-  ctx.addCollider(0, { x1: -17.52, x2: -17.1, z1: -14.75, z2: -12.45, tag: 'console' });
+  slatScreen(g, { axis: 'z', x: -17.13, z: -13.6, width: 6.4, height: 1.9, y0: 0.98, count: 30, depth: 0.055, material: 'teak', cast: false });
+  box(0.38, 0.84, 2.0, mat('teak', 0.8, 2), -17.29, 0.42, -13.6, { parent: g });
+  box(0.44, 0.055, 2.12, mat('teakDark', 0.8, 2), -17.32, 0.87, -13.6, { parent: g });
+  tableLamp(g, -17.32, 0.9, -14.25, { scale: 0.9, base: 'ceramicDark' });
+  tableLamp(g, -17.32, 0.9, -12.95, { scale: 0.9, base: 'ceramicSage' });
+  ctx.addCollider(0, { x1: -17.54, x2: -17.1, z1: -14.75, z2: -12.45, tag: 'console' });
 
   const art = createSignMaterial([
     { text: 'THE COVE', size: 64, spacing: 12, color: '#d8b37a' },
